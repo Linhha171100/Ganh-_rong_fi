@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NewEmptyCSharpScript
+public class NewEmptyCSharpScript : MonoBehaviour
 {
 
     bool isJumping = false;

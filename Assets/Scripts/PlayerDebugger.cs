@@ -9,7 +9,7 @@ public class PlayerDebugger : MonoBehaviour
         // Kiểm tra các component
         CharacterController cc = GetComponent<CharacterController>();
         Animator anim = GetComponent<Animator>();
-        ThirdPersonController controller = GetComponent<ThirdPersonController>();
+        Charactor_Controller controller = GetComponent<Charactor_Controller>();
         
         Debug.Log($"CharacterController: {cc != null}");
         Debug.Log($"Animator: {anim != null}");
