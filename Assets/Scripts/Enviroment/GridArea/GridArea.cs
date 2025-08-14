@@ -1,5 +1,5 @@
 using UnityEngine;
-using Ganh_Rong.Constants;
+//using Ganh_Rong.Constants;
 
 public class SidewalkArea : MonoBehaviour
 {
