@@ -1,7 +1,9 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using System;
+using System.Reflection;
 
 
 namespace TMPro
@@ -107,10 +109,23 @@ namespace TMPro
                 m_Canvas = gameObject.GetComponentInParent<Canvas>();
                 if (m_Canvas != null)
                 {
-                    if (m_Canvas.renderMode == RenderMode.ScreenSpaceOverlay)
-                        m_Camera = null;
+                    // Use reflection to access Canvas properties for compatibility
+                    var renderModeProperty = m_Canvas.GetType().GetProperty("renderMode");
+                    var worldCameraProperty = m_Canvas.GetType().GetProperty("worldCamera");
+                    
+                    if (renderModeProperty != null && worldCameraProperty != null)
+                    {
+                        var renderMode = (RenderMode)renderModeProperty.GetValue(m_Canvas, null);
+                        if (renderMode == RenderMode.ScreenSpaceOverlay)
+                            m_Camera = null;
+                        else
+                            m_Camera = (Camera)worldCameraProperty.GetValue(m_Canvas, null);
+                    }
                     else
-                        m_Camera = m_Canvas.worldCamera;
+                    {
+                        // Fallback for newer Unity versions
+                        m_Camera = Camera.main;
+                    }
                 }
             }
             else
