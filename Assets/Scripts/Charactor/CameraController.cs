@@ -2,7 +2,16 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
+/*
+    This file has a commented version with details about how each line works. 
+    The commented version contains code that is easier and simpler to read. This file is minified.
+*/
 
+/// <summary>
+/// Camera movement script for third person games.
+/// This Script should not be applied to the camera! It is attached to an empty object and inside
+/// it (as a child object) should be your game's MainCamera.
+/// </summary>
 public class CameraController : MonoBehaviour
 {
 
@@ -20,11 +29,6 @@ public class CameraController : MonoBehaviour
     [Tooltip("Tham chiếu trực tiếp đến player transform")]
     public Transform targetPlayer;
 
-   [Header("Smooth Settings")]
-    public float smoothSpeed = 5f;
-    Vector3 velocity = Vector3.zero; 
-
-
     float mouseX;
     float mouseY;
     float offsetDistanceY;
@@ -33,12 +37,14 @@ public class CameraController : MonoBehaviour
 
     void Start()
     {
+        // Ưu tiên sử dụng target được gán trực tiếp
         if (targetPlayer != null)
         {
             player = targetPlayer;
         }
         else
         {
+            // Fallback: tìm player theo tag
             GameObject foundPlayer = GameObject.FindWithTag("Player");
             if (foundPlayer != null)
             {
@@ -46,57 +52,57 @@ public class CameraController : MonoBehaviour
             }
         }
 
+        // Kiểm tra nếu tìm thấy player
         if (player != null)
         {
             offsetDistanceY = transform.position.y - player.position.y;
         }
         else
         {
-            Debug.LogWarning("CameraController: Không tìm thấy player!");
+            Debug.LogWarning("CameraController: Không tìm thấy player! Hãy gán targetPlayer trong Inspector hoặc đảm bảo có GameObject với tag 'Player'");
         }
 
+        // Lock and hide cursor with option isn't checked
         if (!clickToMoveCamera)
         {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+            UnityEngine.Cursor.visible = false;
         }
+
     }
 
-    void Update()
-    {
-        // chỉ xử lý input
-        if (clickToMoveCamera && Input.GetAxisRaw("Fire2") == 0)
+
+   
+    private void FixedUpdate() {
+        // Kiểm tra nếu player tồn tại
+        if (player == null)
+        {
             return;
+        }
 
-        mouseX += Input.GetAxis("Mouse X") * sensitivity;
-        mouseY += Input.GetAxis("Mouse Y") * sensitivity;
-        mouseY = Mathf.Clamp(mouseY, cameraLimit.x, cameraLimit.y);
+        // Follow player - camera offset
+        Vector3 targetPos = player.position + new Vector3(0, offsetDistanceY, 0);
+        transform.position = Vector3.Lerp(transform.position, targetPos, Time.deltaTime * 5f);
 
+
+        // Set camera zoom when mouse wheel is scrolled
         if (canZoom && Input.GetAxis("Mouse ScrollWheel") != 0)
             Camera.main.fieldOfView -= Input.GetAxis("Mouse ScrollWheel") * sensitivity * 2;
+        // You can use Mathf.Clamp to set limits on the field of view
+
+        // Checker for right click to move camera
+        if (clickToMoveCamera)
+            if (Input.GetAxisRaw("Fire2") == 0)
+                return;
+
+        // Calculate new position
+        mouseX += Input.GetAxis("Mouse X") * sensitivity;
+        mouseY += Input.GetAxis("Mouse Y") * sensitivity;
+        // Apply camera limts
+        mouseY = Mathf.Clamp(mouseY, cameraLimit.x, cameraLimit.y);
+
+        Quaternion targetRotation = Quaternion.Euler(-mouseY, mouseX, 0);
+        transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
     }
-
-    void LateUpdate()
-{
-    if (player == null) return;
-
-    // Follow player với SmoothDamp
-    Vector3 targetPos = player.position + new Vector3(0, offsetDistanceY, 0);
-    transform.position = Vector3.SmoothDamp(
-        transform.position,
-        targetPos,
-        ref velocity,
-        0.1f // smooth time, có thể chỉnh 0.05 - 0.2 cho mượt
-    );
-
-    // Rotation mượt với Lerp
-    Quaternion targetRotation = Quaternion.Euler(-mouseY, mouseX, 0);
-    transform.rotation = Quaternion.Lerp(
-        transform.rotation,
-        targetRotation,
-        Time.deltaTime * smoothSpeed
-    );
 }
 
-    
-}
