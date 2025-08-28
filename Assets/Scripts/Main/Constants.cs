@@ -1,16 +1,10 @@
-using UnityEngine;
-
-public class Constaint : MonoBehaviour
+namespace Ganh_Rong.Constants
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static class FoodTypes
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        public const string SugarcaneJuice = "SugarcaneJuice";
+        public const string Coffee = "Coffee";
+        public const string Tea = "Tea";
+        // Thêm các loại thực phẩm khác tại đây
     }
 }

@@ -1,4 +1,5 @@
 ﻿
+using Unity.VisualScripting;
 using UnityEngine;
 
 /*
@@ -23,7 +24,10 @@ public class CameraController : MonoBehaviour
     public float sensitivity = 5f;
 
     [Tooltip("Camera Y rotation limits. The X axis is the maximum it can go up and the Y axis is the maximum it can go down.")]
-    public Vector2 cameraLimit = new Vector2(-45, 40);
+    public Vector2 cameraLimit = new Vector2(-45, 50);
+
+    [Tooltip("Tham chiếu trực tiếp đến player transform")]
+    public Transform targetPlayer;
 
     float mouseX;
     float mouseY;
@@ -33,12 +37,33 @@ public class CameraController : MonoBehaviour
 
     void Start()
     {
+        // Ưu tiên sử dụng target được gán trực tiếp
+        if (targetPlayer != null)
+        {
+            player = targetPlayer;
+        }
+        else
+        {
+            // Fallback: tìm player theo tag
+            GameObject foundPlayer = GameObject.FindWithTag("Player");
+            if (foundPlayer != null)
+            {
+                player = foundPlayer.transform;
+            }
+        }
 
-        player = GameObject.FindWithTag("Player").transform;
-        offsetDistanceY = transform.position.y;
+        // Kiểm tra nếu tìm thấy player
+        if (player != null)
+        {
+            offsetDistanceY = transform.position.y - player.position.y;
+        }
+        else
+        {
+            Debug.LogWarning("CameraController: Không tìm thấy player! Hãy gán targetPlayer trong Inspector hoặc đảm bảo có GameObject với tag 'Player'");
+        }
 
         // Lock and hide cursor with option isn't checked
-        if ( ! clickToMoveCamera )
+        if (!clickToMoveCamera)
         {
             UnityEngine.Cursor.lockState = CursorLockMode.Locked;
             UnityEngine.Cursor.visible = false;
@@ -47,29 +72,37 @@ public class CameraController : MonoBehaviour
     }
 
 
-    void Update()
-    {
+   
+    private void FixedUpdate() {
+        // Kiểm tra nếu player tồn tại
+        if (player == null)
+        {
+            return;
+        }
 
         // Follow player - camera offset
-        transform.position = player.position + new Vector3(0, offsetDistanceY, 0);
+        Vector3 targetPos = player.position + new Vector3(0, offsetDistanceY, 0);
+        transform.position = Vector3.Lerp(transform.position, targetPos, Time.deltaTime * 5f);
+
 
         // Set camera zoom when mouse wheel is scrolled
-        if( canZoom && Input.GetAxis("Mouse ScrollWheel") != 0 )
+        if (canZoom && Input.GetAxis("Mouse ScrollWheel") != 0)
             Camera.main.fieldOfView -= Input.GetAxis("Mouse ScrollWheel") * sensitivity * 2;
         // You can use Mathf.Clamp to set limits on the field of view
 
         // Checker for right click to move camera
-        if ( clickToMoveCamera )
+        if (clickToMoveCamera)
             if (Input.GetAxisRaw("Fire2") == 0)
                 return;
-            
+
         // Calculate new position
         mouseX += Input.GetAxis("Mouse X") * sensitivity;
         mouseY += Input.GetAxis("Mouse Y") * sensitivity;
         // Apply camera limts
         mouseY = Mathf.Clamp(mouseY, cameraLimit.x, cameraLimit.y);
 
-        transform.rotation = Quaternion.Euler(-mouseY, mouseX, 0);
-
+        Quaternion targetRotation = Quaternion.Euler(-mouseY, mouseX, 0);
+        transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
     }
 }
+
