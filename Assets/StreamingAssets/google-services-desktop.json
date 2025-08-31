@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "240154627731",
+    "project_id": "ganhrongfi",
+    "storage_bucket": "ganhrongfi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:240154627731:android:69562c5bd933129e2b0766",
+        "android_client_info": {
+          "package_name": "com.ganhrong.ganhrongfi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCiVfOJnURFi5UTe1Ogmj0sYuuubCFdPI4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

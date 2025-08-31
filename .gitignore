@@ -48,3 +48,5 @@ crashlytics-build.properties
 .vscode/
 .idea/
 .DS_Store
+# Trong file .gitignore
+Assets/Firebase/Plugins/
