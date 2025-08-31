@@ -5,5 +5,5 @@ Firebase quá lớn nên **không được đưa vào repo**. import lại Fireb
 ### Bước 1: Import Firebase Auth
 Mở dự án trong Unity.
 tải file về kéo vào
-[Firebase Auth](https://files.catbox.moe/2dpzkh.unitypackage)
+[Firebase Auth](https://drive.google.com/file/d/1tgnQNtZGNEVvKpz0PCt5EqKD-TDu_inE/view?usp=sharing)
 để  repair lại file đã ẩn trong gitignore nha
