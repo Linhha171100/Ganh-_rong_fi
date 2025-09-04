@@ -1998,6 +1998,7 @@ GameObject:
   - component: {fileID: 420701009475947938}
   - component: {fileID: 2540370084381165488}
   - component: {fileID: 4779493946241789648}
+  - component: {fileID: -4545771261266126677}
   m_Layer: 0
   m_Name: PLayer
   m_TagString: Player
@@ -2136,6 +2137,18 @@ MonoBehaviour:
   SyncParent: 0
   _autoAOIOverride: 1
   DisableSharedModeInterpolation: 0
+--- !u!114 &-4545771261266126677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5343579358620280883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62c5d53bc828836458daed52e76b0e96, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5559246065140718852
 GameObject:
   m_ObjectHideFlags: 0
