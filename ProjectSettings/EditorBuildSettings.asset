@@ -11,7 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SceneDemo.unity
     guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Scene_home.unity
     guid: d4724abfa6ffabc4f953df0e68a6331a
   - enabled: 0
