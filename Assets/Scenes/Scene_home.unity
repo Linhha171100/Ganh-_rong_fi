@@ -7176,6 +7176,14 @@ PrefabInstance:
       propertyPath: SortKey
       value: 1027459913
       objectReference: {fileID: 0}
+    - target: {fileID: 2540370084381165488, guid: 0c7d8b9fec9cb644d8835573041ca2b1, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4779493946241789648, guid: 0c7d8b9fec9cb644d8835573041ca2b1, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5343579358620280883, guid: 0c7d8b9fec9cb644d8835573041ca2b1, type: 3}
       propertyPath: m_Name
       value: PLayer

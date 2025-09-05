@@ -50,3 +50,4 @@ crashlytics-build.properties
 .DS_Store
 # Trong file .gitignore
 Assets/Firebase/Plugins/
+/Assets/Asset import/Firebase/

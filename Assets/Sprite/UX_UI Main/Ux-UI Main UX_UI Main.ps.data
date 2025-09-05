@@ -1,0 +1,159 @@
+{
+"canvas":{"width":1920,"height":1080},
+"pngdata":{
+	"root/":
+	[
+	],
+	"/UX_UI Main/":
+	[
+		{"pngname":"Sence UX-UI","id":5378,"index":0,"x":960,"y":540,"width":1920,"height":1080}
+	],
+	"/UX_UI Main/PlayerProfilePanel/":
+	[
+		{"pngname":"PlayerName_Text","id":5399,"index":20,"x":303,"y":1016,"width":136,"height":28},
+		{"pngname":"PlayerName_BG","id":9096,"index":19,"x":376.5,"y":1017,"width":295,"height":40},
+		{"pngname":"ExpBar_Value_Text","id":5397,"index":18,"x":463.5,"y":979,"width":111,"height":16},
+		{"pngname":"ExpLabel_Text","id":5396,"index":17,"x":258,"y":979.5,"width":40,"height":15},
+		{"pngname":"EnergyIcon","id":5395,"index":16,"x":235,"y":939.5,"width":30,"height":43},
+		{"pngname":"PlayerLevel_Text","id":9338,"index":9,"x":195,"y":1003.5,"width":20,"height":49},
+		{"pngname":"PlayerLevel_BG","id":9339,"index":8,"x":195,"y":1007,"width":50,"height":50},
+		{"pngname":"PlayerLevel_Frame","id":5390,"index":7,"x":195,"y":1007,"width":56,"height":56},
+		{"pngname":"VIP_Icon","id":5389,"index":6,"x":173.5,"y":889.5,"width":75,"height":53},
+		{"pngname":"EnergyBar_Fill","id":5388,"index":5,"x":376,"y":941.5,"width":294,"height":25},
+		{"pngname":"ExpBar_Fill","id":5387,"index":4,"x":296,"y":979,"width":134,"height":26},
+		{"pngname":"ExpBar_BG","id":5386,"index":3,"x":376.5,"y":979,"width":295,"height":26},
+		{"pngname":"AvatarBG","id":9065,"index":2,"x":127.5,"y":953.5,"width":181,"height":181},
+		{"pngname":"PlayerProfileBG","id":9068,"index":1,"x":277,"y":954.5,"width":516,"height":217}
+	],
+	"/UX_UI Main/PlayerProfilePanel/MoneyUI/":
+	[
+		{"pngname":"MoneyAmount_Text","id":9333,"index":12,"x":315,"y":884.5,"width":26,"height":15},
+		{"pngname":"BtnTopupMoney","id":9309,"index":11,"x":345.5,"y":884.5,"width":17,"height":17},
+		{"pngname":"MoneyUI_BG","id":9332,"index":10,"x":290,"y":882,"width":140,"height":54}
+	],
+	"/UX_UI Main/PlayerProfilePanel/DiamondUI/":
+	[
+		{"pngname":"DiamondAmount_Text","id":9335,"index":15,"x":468.5,"y":884.5,"width":27,"height":15},
+		{"pngname":"BtnTopupDiamond","id":9257,"index":14,"x":499.5,"y":884.5,"width":17,"height":17},
+		{"pngname":"DiamondUI_BG","id":9334,"index":13,"x":447.5,"y":883.5,"width":133,"height":49}
+	],
+	"/UX_UI Main/ManagementPanel/":
+	[
+		{"pngname":"Icon_Mailbox","id":5406,"index":25,"x":177,"y":45.5,"width":82,"height":85},
+		{"pngname":"Icon_Inventory","id":5405,"index":24,"x":151,"y":141.5,"width":84,"height":85},
+		{"pngname":"Icon_Character","id":5404,"index":23,"x":54.5,"y":176.5,"width":83,"height":85},
+		{"pngname":"ManagementHidden_BG","id":9327,"index":22,"x":54.5,"y":59.5,"width":109,"height":119},
+		{"pngname":"ManagementPanel_BG","id":9328,"index":21,"x":93.5,"y":88.5,"width":187,"height":177}
+	],
+	"/UX_UI Main/HotkeyPanel_Group/":
+	[
+		{"pngname":"Title_Hotkey_Text","id":5414,"index":32,"x":960,"y":139.5,"width":108,"height":17},
+		{"pngname":"HotkeySlot_01_BG","id":9147,"index":31,"x":1144,"y":81,"width":78,"height":78},
+		{"pngname":"HotkeySlot_02_BG","id":9146,"index":30,"x":1053,"y":81,"width":78,"height":78},
+		{"pngname":"HotkeySlot_03_BG","id":9145,"index":29,"x":962,"y":81,"width":78,"height":78},
+		{"pngname":"HotkeySlot_04_BG","id":9144,"index":28,"x":871,"y":81,"width":78,"height":78},
+		{"pngname":"HotkeySlot_05_BG","id":9143,"index":27,"x":780,"y":81,"width":78,"height":78},
+		{"pngname":"Panel_BG","id":9148,"index":26,"x":960,"y":93.5000000000002,"width":456,"height":113}
+	],
+	"/UX_UI Main/QuickAccessPanel/":
+	[
+		{"pngname":"BtnRecharge","id":9168,"index":35,"x":1328.5,"y":1009,"width":117,"height":118},
+		{"pngname":"BtnRecipe","id":9169,"index":34,"x":1423,"y":1010,"width":118,"height":118},
+		{"pngname":"BtnSettings","id":9170,"index":33,"x":1513,"y":1010,"width":118,"height":118}
+	],
+	"/UX_UI Main/Map/MapPanel/":
+	[
+		{"pngname":"LocationPin_Icon","id":9154,"index":38,"x":1744,"y":817,"width":52,"height":48},
+		{"pngname":"MapBackground","id":9156,"index":37,"x":1747.5,"y":909.5,"width":273,"height":273},
+		{"pngname":"LocationFrame","id":9329,"index":36,"x":1747,"y":909,"width":308,"height":308}
+	],
+	"/UX_UI Main/Map/Map Location/":
+	[
+		{"pngname":"LocationLabel_Text","id":9161,"index":40,"x":1747,"y":731.5,"width":126,"height":17},
+		{"pngname":"LocationLabel_BG","id":9163,"index":39,"x":1747,"y":732.5,"width":168,"height":33}
+	],
+	"/UX_UI Main/MainStatus/BtnNhiemVu/":
+	[
+		{"pngname":"BtnNhiemVu_Text","id":5482,"index":42,"x":171.5,"y":751,"width":109,"height":24},
+		{"pngname":"BtnNhiemVu_BG","id":9340,"index":41,"x":171.5,"y":751,"width":187,"height":40}
+	],
+	"/UX_UI Main/MainStatus/BtnGanhRong/":
+	[
+		{"pngname":"BtnGanhRong_Text","id":5486,"index":44,"x":381,"y":749.5,"width":128,"height":25},
+		{"pngname":"BtnGanhRong_BG","id":5485,"index":43,"x":382.5,"y":751,"width":187,"height":40}
+	],
+	"/UX_UI Main/MainStatus/CornCartPanel/":
+	[
+		{"pngname":"ScrollButoon","id":5491,"index":47,"x":457.5,"y":642.5,"width":13,"height":61},
+		{"pngname":"CroollBg","id":5490,"index":46,"x":457.5,"y":492.5,"width":13,"height":367},
+		{"pngname":"CornCartPanelBG","id":5489,"index":45,"x":277.5,"y":492.5,"width":397,"height":455}
+	],
+	"/UX_UI Main/MainStatus/CornCartPanel/ConcartDetailPanel/":
+	[
+		{"pngname":"BtnGoToStation_Text","id":9113,"index":62,"x":138.5,"y":649.5,"width":83,"height":13},
+		{"pngname":"SafeZoneLabel_Text","id":9106,"index":55,"x":140.5,"y":578.5,"width":87,"height":13},
+		{"pngname":"StatusLabel_Text","id":9105,"index":54,"x":131,"y":610.5,"width":68,"height":13},
+		{"pngname":"IncomeLabel_Text","id":9104,"index":53,"x":127,"y":547.5,"width":60,"height":13},
+		{"pngname":"Xe Nước Bắp","id":9103,"index":52,"x":363,"y":649.5,"width":92,"height":17},
+		{"pngname":"ConcarLocation_Text","id":9102,"index":51,"x":422,"y":541.5,"width":18,"height":23},
+		{"pngname":"ConcarLocation_BG","id":9101,"index":50,"x":421.5,"y":542,"width":39,"height":38},
+		{"pngname":"CorncartIcon","id":9120,"index":49,"x":380,"y":593,"width":106,"height":90},
+		{"pngname":"Corncart_BG","id":9117,"index":48,"x":259,"y":599,"width":338,"height":132}
+	],
+	"/UX_UI Main/MainStatus/CornCartPanel/ConcartDetailPanel/IncomeBar/":
+	[
+		{"pngname":"IncomeLabel_Text","id":9110,"index":57,"x":251,"y":548,"width":58,"height":10},
+		{"pngname":"IncomeLabel_BG","id":9121,"index":56,"x":251.5,"y":548,"width":127,"height":22}
+	],
+	"/UX_UI Main/MainStatus/CornCartPanel/ConcartDetailPanel/StatusValueBar/":
+	[
+		{"pngname":"StatusValue_Text","id":9111,"index":59,"x":251,"y":612.5,"width":88,"height":13},
+		{"pngname":"StatusValue_BG","id":9123,"index":58,"x":251.5,"y":613,"width":127,"height":22}
+	],
+	"/UX_UI Main/MainStatus/CornCartPanel/ConcartDetailPanel/SafeZoneValue_Bar/":
+	[
+		{"pngname":"SafeZoneValue_Text","id":9112,"index":61,"x":251,"y":578,"width":92,"height":14},
+		{"pngname":"SafeZoneValue_BG","id":9122,"index":60,"x":251.5,"y":578.5,"width":127,"height":21}
+	],
+	"/UX_UI Main/MainStatus/CornCartPanel/GanhRongCount_Panel/":
+	[
+		{"pngname":"GanhRongCount_Text","id":5496,"index":64,"x":178.5,"y":694,"width":169,"height":14},
+		{"pngname":"GanhRongCount_BG","id":5492,"index":63,"x":180,"y":695,"width":180,"height":26}
+	],
+	"/UX_UI Main/MainStatus/MissionPanel/":
+	[
+		{"pngname":"Scroll Bar Tractor","id":9141,"index":67,"x":457.5,"y":647.5,"width":13,"height":61},
+		{"pngname":"Scroll bar BG","id":9142,"index":66,"x":457.5,"y":497.5,"width":13,"height":367},
+		{"pngname":"MissionPanelBG","id":9171,"index":65,"x":277.5,"y":491.5,"width":397,"height":455}
+	],
+	"/UX_UI Main/MainStatus/MissionPanel/Icons Nhiệm Vụ/":
+	[
+		{"pngname":"ProgressLabel_Text","id":9132,"index":74,"x":128.5,"y":580,"width":47,"height":14},
+		{"pngname":"MissionType_Text","id":9131,"index":73,"x":166.5,"y":654.5,"width":123,"height":13},
+		{"pngname":"MissionDetail_Text","id":9130,"index":72,"x":237.5,"y":611.5,"width":267,"height":29},
+		{"pngname":"MissionDescription_Text","id":9129,"index":71,"x":260,"y":638.5,"width":310,"height":21},
+		{"pngname":"MissionTitle_Text","id":9128,"index":70,"x":157,"y":682.5,"width":104,"height":15},
+		{"pngname":"MissionIcon","id":9127,"index":69,"x":66,"y":673.5,"width":74,"height":73},
+		{"pngname":"MissionBG","id":9140,"index":68,"x":265.5,"y":631.5,"width":339,"height":133}
+	],
+	"/UX_UI Main/MainStatus/MissionPanel/Icons Nhiệm Vụ/MissionStatus _Bar/":
+	[
+		{"pngname":"MissionStatus _Text","id":9134,"index":76,"x":275,"y":579,"width":66,"height":14},
+		{"pngname":"MissionStatus_Bar","id":9133,"index":75,"x":275,"y":579.5,"width":94,"height":23}
+	],
+	"/UX_UI Main/MainStatus/MissionPanel/Icons Nhiệm Vụ/BtnGoToMission_Bar/":
+	[
+		{"pngname":"BtnGoToMission_Text","id":9136,"index":78,"x":377,"y":579.5,"width":38,"height":11},
+		{"pngname":"BtnGoToMission_BG","id":9135,"index":77,"x":377,"y":579.5,"width":94,"height":23}
+	],
+	"/UX_UI Main/MainStatus/MissionPanel/Icons Nhiệm Vụ/ProgressCount_Button/":
+	[
+		{"pngname":"ProgressCount_Text","id":9138,"index":80,"x":188,"y":579.5,"width":22,"height":13},
+		{"pngname":"ProgressCount_Bar","id":9137,"index":79,"x":188,"y":579,"width":62,"height":24}
+	],
+	"/UX_UI Main/MainStatus/":
+	[
+		{"pngname":"BtnHiddenBar","id":9341,"index":81,"x":45,"y":751,"width":40,"height":40}
+	]
+}
+}
