@@ -1,5 +1,7 @@
 fileFormatVersion: 2
 guid: 796ebeb43ac59594fb2a3ea725f13633
+labels:
+- FusionDefaultGlobal
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 11400000
