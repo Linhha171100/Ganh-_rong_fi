@@ -10,6 +10,7 @@ namespace stater.ThirdPersonCharacter
     public class Charactor_Controller : NetworkBehaviour
     {
 
+
         [Tooltip("Speed ​​at which the character moves. It is not affected by gravity or jumping.")]
         public float velocity = 5f;
         [Tooltip("This value is added to the speed value while the character is sprinting.")]
@@ -21,9 +22,7 @@ namespace stater.ThirdPersonCharacter
         [Space]
         [Tooltip("Force that pulls the player down. Changing this value causes all movement, jumping and falling to be changed as well.")]
         public float gravity = 9.8f;
-
         float jumpElapsedTime = 0;
-        public Text myText;
         // Player states
         bool isJumping = false;
         bool isSprinting = false;
@@ -38,30 +37,6 @@ namespace stater.ThirdPersonCharacter
         bool inputSprint;
         bool inputTake;
 
-        public float Exp = 0f;
-
-
-
-        // Player Exp
-        public float ExpBase = 100f;
-        public float ExpNext = 1f;
-        public float ExpMax = 0f;
-        public int Level = 1;
-        public float Klevel = 1f;
-        public float KlevelMax = 100f;
-        public float KlevelNext = 1f;
-
-        //PLayer Money
-        public float Money = 0f;
-        public float USD = 0f;
-
-
-        //player attributes
-        public float strength = 100f;
-        public float beauty = 100f;
-        public float intelligence = 100f;
-
-
         Animator animator;
         CharacterController cc;
 
@@ -69,12 +44,34 @@ namespace stater.ThirdPersonCharacter
 
         private GameObject targetObject = null;
 
+
+        // Biến lưu vị trí trước đó để tính quãng đường di chuyển
+        private Vector3 lastPosition;
+        // Tổng quãng đường đã di chuyển (tích lũy)
+        private float distanceTraveled = 0f;
+
+        // Hàm trừ năng lượng khi di chuyển đủ 100m
+        private void ConsumeEnergyByDistance()
+        {
+            float distance = Vector3.Distance(transform.position, lastPosition);
+            distanceTraveled += distance;
+            lastPosition = transform.position;
+            if (distanceTraveled >= CharacterManager.Instance.Distance)
+            {
+                if (CharacterManager.Instance != null)
+                {
+                    CharacterManager.Instance.Enegy -= CharacterManager.Instance.EnegyConsumptionRate;
+                }
+                distanceTraveled -= CharacterManager.Instance.Distance;
+            }
+        }
+
         void Start()
         {
             cc = GetComponent<CharacterController>();
             animator = GetComponentInChildren<Animator>();
 
-
+            lastPosition = transform.position;
 
             if (animator == null)
                 Debug.LogWarning("Hey buddy, you don't have the Animator component in your player. Without it, the animations won't work.");
@@ -84,37 +81,18 @@ namespace stater.ThirdPersonCharacter
 
         void Update()
         {
-
-            NextToLevel();
-            //display the text
-
-
-            //myText.text = "Money: " + Money.ToString("F0");
-            //myText.text = "Exp : " + Exp.ToString("F0") + "\n" + myText.text;
-            //myText.text = "Level: " + Level.ToString("F0") + "\n" + myText.text;
-            //myText.text = "ExpMax: " + ExpMax.ToString("F0") + "\n" + myText.text;
-            //myText.text = "ExpNext: " + ExpBase.ToString("F0") + "\n" + myText.text;
-
-
             // Input checkers
             inputHorizontal = Input.GetAxis("Horizontal");
             inputVertical = Input.GetAxis("Vertical");
             inputJump = Input.GetAxis("Jump") == 1f;
             inputSprint = Input.GetAxis("Fire3") == 1f;
 
-
             inputCrouch = Input.GetKeyDown(KeyCode.LeftControl) || Input.GetKeyDown(KeyCode.JoystickButton1);
             inputTake = Input.GetKeyDown(KeyCode.E);
             CheckForNearbyObjects();
 
-            if (inputTake && targetObject != null)
-            {
-                Destroy(targetObject);
-                Money += 1f;
-                Exp += 2f;
-                targetObject = null;
-            }
-
+            // Gọi hàm trừ năng lượng khi di chuyển
+            ConsumeEnergyByDistance();
 
             // Check if you pressed the crouch input key and change the player's state
             if (inputCrouch)
@@ -127,7 +105,6 @@ namespace stater.ThirdPersonCharacter
             // If dont have animator component, this block wont run
             if (cc.isGrounded && animator != null)
             {
-
                 // Crouch
                 // Note: The crouch animation does not shrink the character's collider
                 animator.SetBool("crouch", isCrouching);
@@ -141,15 +118,11 @@ namespace stater.ThirdPersonCharacter
                 animator.SetBool("sprint", isSprinting);
 
                 animator.SetBool("Take", isTakeing);
-
             }
 
             // Jump animation
             if (animator != null)
                 animator.SetBool("air", cc.isGrounded == false);
-
-
-
 
             // Handle can jump or not
             if (inputJump && cc.isGrounded)
@@ -160,7 +133,6 @@ namespace stater.ThirdPersonCharacter
             }
 
             HeadHittingDetect();
-
         }
 
 
@@ -280,25 +252,6 @@ namespace stater.ThirdPersonCharacter
         }
 
         // funtion Next to level
-        void NextToLevel()
-        {
-            if (Exp >= ExpBase)
-            {
-                ExpNext = ExpBase * Mathf.Pow(Level, Klevel);
-                ExpMax += ExpNext;
-
-
-            }
-            if (Exp >= ExpMax)
-            {
-                Exp -= ExpMax;
-                Level++;
-                ExpBase += Klevel;
-                ExpMax = 0f;
-                Money += 10f;
-            }
-
-
-        }
+       
     }
 }

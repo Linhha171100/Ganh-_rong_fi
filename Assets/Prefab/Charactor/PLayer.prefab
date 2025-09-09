@@ -1995,10 +1995,10 @@ GameObject:
   - component: {fileID: 6850727503735874871}
   - component: {fileID: 4190527790110028757}
   - component: {fileID: 6112242358550548218}
+  - component: {fileID: 5284222843273922513}
   - component: {fileID: 420701009475947938}
   - component: {fileID: 2540370084381165488}
   - component: {fileID: 4779493946241789648}
-  - component: {fileID: -4545771261266126677}
   m_Layer: 0
   m_Name: PLayer
   m_TagString: Player
@@ -2061,20 +2061,30 @@ MonoBehaviour:
   jumpTime: 0.85
   gravity: 9.8
   myText: {fileID: 0}
+  takeRange: 1
+--- !u!114 &5284222843273922513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5343579358620280883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4b1ce121e442e64d858bc7958b2ae86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Username: 
+  Level: 0
   Exp: 0
   ExpBase: 100
   ExpNext: 1
-  ExpMax: 0
-  Level: 1
-  Klevel: 1
-  KlevelMax: 100
-  KlevelNext: 1
-  Money: 0
+  K: 1
+  Money: 100
   USD: 0
-  strength: 100
-  beauty: 100
-  intelligence: 100
-  takeRange: 1
+  Strength: 100
+  Beauty: 100
+  Intelligence: 100
 --- !u!143 &420701009475947938
 CharacterController:
   m_ObjectHideFlags: 0
@@ -2137,18 +2147,6 @@ MonoBehaviour:
   SyncParent: 0
   _autoAOIOverride: 1
   DisableSharedModeInterpolation: 0
---- !u!114 &-4545771261266126677
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5343579358620280883}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62c5d53bc828836458daed52e76b0e96, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &5559246065140718852
 GameObject:
   m_ObjectHideFlags: 0

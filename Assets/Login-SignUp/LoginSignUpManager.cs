@@ -97,6 +97,7 @@ public class LoginSignUpManager : MonoBehaviour
     /// </summary>
     private void LoadGameScene()
     {
+        
         if (!string.IsNullOrEmpty(gameSceneName))
         {
             SceneManager.LoadScene(gameSceneName);
