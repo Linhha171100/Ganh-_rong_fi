@@ -1,7 +1,9 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
-public class UIManager : MonoBehaviour,IPointerEnterHandler, IPointerExitHandler
+using UnityEngine.SceneManagement;
+public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [Header("Panels")]
     public GameObject panelGanhRong;
@@ -21,6 +23,8 @@ public class UIManager : MonoBehaviour,IPointerEnterHandler, IPointerExitHandler
 
     public Button BtnPanelQuick;
 
+    public Button BtnShowInventory;
+
     void Start()
     {
         // Gán sự kiện click
@@ -31,12 +35,22 @@ public class UIManager : MonoBehaviour,IPointerEnterHandler, IPointerExitHandler
         btnHidenBar.onClick.AddListener(HidenBar);
 
         BtnPanelQuick.onClick.AddListener(ShowPanelQuick);
+        BtnShowInventory.onClick.AddListener(ShowInventoryScene);
 
         // Mặc định hiển thị Panel GanhRong
         ShowBar();
         ShowGanhRong();
         HidePanelQuick();
 
+    }
+    void Update()
+    {
+        // Nếu đang ở scene Inventory_Scene và bấm phím Esc thì quay lại scene trước (hoặc tắt inventory)
+        if (SceneManager.GetActiveScene().name == "Inventory_Scene" && Input.GetKeyDown(KeyCode.Escape))
+        {
+            // Ví dụ: quay lại scene Main, bạn có thể đổi tên scene tùy ý
+            SceneManager.LoadScene("Scene_home");
+        }
     }
 
     void ShowGanhRong()
@@ -69,7 +83,7 @@ public class UIManager : MonoBehaviour,IPointerEnterHandler, IPointerExitHandler
     {
         panelQuick.SetActive(true);
     }
-    
+
     public void HidePanelQuick()
     {
         panelQuick.SetActive(false);
@@ -82,5 +96,11 @@ public class UIManager : MonoBehaviour,IPointerEnterHandler, IPointerExitHandler
     public void OnPointerExit(PointerEventData eventData)
     {
         HidePanelQuick();
+    }
+    
+        // Hiển thị Inventory Scene hoặc Panel
+    public void ShowInventoryScene()
+    {
+        SceneManager.LoadScene("Inventory_Scene", LoadSceneMode.Single);
     }
 }

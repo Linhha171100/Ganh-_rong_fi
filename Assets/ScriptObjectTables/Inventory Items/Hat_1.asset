@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 605eec8f47374294592e314d515e7784, type: 3}
+  m_Name: Hat_1
+  m_EditorClassIdentifier: 
+  tile: {fileID: 0}
+  size: {x: 3, y: 3}
+  itemName: "M\u0169 "
+  image: {fileID: 21300000, guid: a1ababac3c6370247a15b9b231342ba3, type: 3}
+  prefab3D: {fileID: 0}
+  TypeCategory: 0
+  stackable: 1
+  maxStack: 1
+  equipmentSlot: 1
+  description: "N\xF3n \u0111\u1EA7u b\u1EBFp"
