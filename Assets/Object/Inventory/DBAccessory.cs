@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using Game.Inventory;
 
+// Data phụ kiện (quần, áo, tóc, mũ, v.v.)
 [CreateAssetMenu(fileName = "DBAccessory", menuName = "Game/DB/DBAccessory")]
 public class DBAccessory : ScriptableObject
 {
