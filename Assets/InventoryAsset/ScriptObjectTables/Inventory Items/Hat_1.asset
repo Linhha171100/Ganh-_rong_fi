@@ -10,15 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 605eec8f47374294592e314d515e7784, type: 3}
-  m_Name: EXP Star
+  m_Name: Hat_1
   m_EditorClassIdentifier: 
-  tile: {fileID: 0}
-  size: {x: 3, y: 3}
-  itemName: EXP Star
-  image: {fileID: 21300000, guid: bd42f12f67917864d900eb2fbaac3439, type: 3}
-  prefab3D: {fileID: 0}
+  id: 2
+  itemName: "M\u0169 "
+  image: {fileID: 21300000, guid: a1ababac3c6370247a15b9b231342ba3, type: 3}
   TypeCategory: 0
-  stackable: 0
+  stackable: 1
   maxStack: 1
-  equipmentSlot: 0
-  description: 
+  equipmentSlot: 1
+  description: "N\xF3n \u0111\u1EA7u b\u1EBFp"

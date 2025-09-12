@@ -230,24 +230,7 @@ namespace stater.ThirdPersonCharacter
 
             foreach (var hit in hitColliders)
             {
-                if (hit.CompareTag("object"))
-                {
-                    targetObject = hit.gameObject;
-
-                    break;
-                }
-                if (hit.CompareTag("item"))
-                {
-                    targetObject = hit.gameObject;
-
-                    break;
-                }
-                if (hit.CompareTag("pickup"))
-                {
-                    targetObject = hit.gameObject;
-
-                    break;
-                }
+                
             }
         }
 
