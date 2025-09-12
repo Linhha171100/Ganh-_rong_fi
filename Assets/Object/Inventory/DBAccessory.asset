@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9256665b34e8059478617879d056230d, type: 3}
+  m_Name: DBAccessory
+  m_EditorClassIdentifier: 
+  accessories:
+  - id: hat_001
+    displayName: "M\u0169 Ho\xE0ng Kim"
+    prefab: {fileID: 1850164175448786974, guid: a1fcda16972c5fb4a85d1ff5776ff8b3, type: 3}
+    thumbnail: {fileID: 21300000, guid: bd42f12f67917864d900eb2fbaac3439, type: 3}
+    accessorySlot: 3
+    maxStack: 10
