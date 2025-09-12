@@ -9,16 +9,11 @@ public enum EquipmentSlot { None, Hat, Shirt, Pants, Shoes, Tool }
 [CreateAssetMenu(fileName = "New Item", menuName = "Inventory/Item")]
 public class Item : ScriptableObject
 {
-    [Header("Only Gameplay")]
-    public TileBase tile;      // Tile để đặt xuống thế giới (nếu có)
-    public ActionType Action; // Hành động khi sử dụng item
-
-    public Vector2Int size = new Vector2Int(3, 3);  // Kích thước trong inventory (1x1, 1x2, 2x2...
 
     [Header("Thông tin cơ bản")]
+    public int id;                   // ID duy nhất của vật phẩm
     public string itemName;            // Tên vật phẩm
     public Sprite image;               // Icon hiển thị
-    public GameObject prefab3D;        // Prefab 3D của vật phẩm
 
     public ItemCategory TypeCategory;  // Loại item
 

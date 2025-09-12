@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class InventoryManagers : MonoBehaviour
 {
+    public static InventoryManagers Instance { get; private set;}
     public List<inventorySlots> slots = new List<inventorySlots>();
     public GameObject inventoryItemPrefab;
 
@@ -46,6 +47,16 @@ public class InventoryManagers : MonoBehaviour
         }
     }
 
-    
+    private void Awake()
+    {
+        if (Instance == null || Instance == this)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
 }
