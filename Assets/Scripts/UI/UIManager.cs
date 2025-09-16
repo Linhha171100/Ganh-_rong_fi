@@ -13,6 +13,8 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
 
     public GameObject panelQuick;
 
+    public GameObject panelInventory;
+
     [Header("Buttons")]
     public Button btnGanhRong;
     public Button btnMission;
@@ -24,6 +26,8 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     public Button BtnPanelQuick;
 
     public Button BtnShowInventory;
+
+    public Button BtnCloseInventory;
 
     void Start()
     {
@@ -37,20 +41,18 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         BtnPanelQuick.onClick.AddListener(ShowPanelQuick);
         BtnShowInventory.onClick.AddListener(ShowInventoryScene);
 
+        BtnCloseInventory.onClick.AddListener(HideInventoryPanel);
+
         // Mặc định hiển thị Panel GanhRong
         ShowBar();
         ShowGanhRong();
         HidePanelQuick();
+        HideInventoryPanel();
 
     }
     void Update()
     {
-        // Nếu đang ở scene Inventory_Scene và bấm phím Esc thì quay lại scene trước (hoặc tắt inventory)
-        if (SceneManager.GetActiveScene().name == "Inventory_Scene" && Input.GetKeyDown(KeyCode.Escape))
-        {
-            // Ví dụ: quay lại scene Main, bạn có thể đổi tên scene tùy ý
-            SceneManager.LoadScene("Scene_home");
-        }
+
     }
 
     void ShowGanhRong()
@@ -97,10 +99,15 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     {
         HidePanelQuick();
     }
-    
-        // Hiển thị Inventory Scene hoặc Panel
+
+    // Hiển thị Inventory Scene hoặc Panel
     public void ShowInventoryScene()
     {
-        SceneManager.LoadScene("Inventory_Scene", LoadSceneMode.Single);
+        panelInventory.SetActive(true);
+    }
+    
+    public void HideInventoryPanel()
+    {
+        panelInventory.SetActive(false);
     }
 }

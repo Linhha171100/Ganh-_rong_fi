@@ -9,6 +9,8 @@ namespace Game.Inventory
     {
         Accessory,   // Phụ kiện
         Material     // Nguyên liệu
+
+        
     }
 
     // 6 loại phụ kiện
