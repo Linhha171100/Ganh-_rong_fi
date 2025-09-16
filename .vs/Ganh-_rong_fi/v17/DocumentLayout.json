@@ -1,12 +1,37 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "E:\\duantamthoi\\Unity Test\\Ganh-_rong_fi\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{122CB0A0-42B8-2784-1BC5-13B41DBC6444}|Assembly-CSharp.csproj|e:\\duantamthoi\\unity test\\ganh-_rong_fi\\assets\\hieudeptrai_nodeleted\\celfauxlighturp.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{122CB0A0-42B8-2784-1BC5-13B41DBC6444}|Assembly-CSharp.csproj|solutionrelative:assets\\hieudeptrai_nodeleted\\celfauxlighturp.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CelFauxLightURP.shader",
+              "DocumentMoniker": "E:\\duantamthoi\\Unity Test\\Ganh-_rong_fi\\Assets\\HieuDepTrai_NoDeleted\\CelFauxLightURP.shader",
+              "RelativeDocumentMoniker": "Assets\\HieuDepTrai_NoDeleted\\CelFauxLightURP.shader",
+              "ToolTip": "E:\\duantamthoi\\Unity Test\\Ganh-_rong_fi\\Assets\\HieuDepTrai_NoDeleted\\CelFauxLightURP.shader",
+              "RelativeToolTip": "Assets\\HieuDepTrai_NoDeleted\\CelFauxLightURP.shader",
+              "ViewState": "AgIAADoAAAAAAAAAAAAmwIkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2025-09-16T15:45:21.025Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }
