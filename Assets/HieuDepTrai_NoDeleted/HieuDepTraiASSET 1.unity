@@ -300,8 +300,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 999
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
-  m_sharedMaterial: {fileID: 2140474, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -529,7 +529,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: f4393471e191e3c41929b3c94d74c95b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 93.82
+      value: 84.66
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f4393471e191e3c41929b3c94d74c95b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2345,7 +2345,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 0f13c76f0e555054dbf21c0aa5205855, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 100.1706
+      value: 90.44
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0f13c76f0e555054dbf21c0aa5205855, type: 3}
       propertyPath: m_LocalPosition.y
@@ -5764,8 +5764,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
-  m_sharedMaterial: {fileID: 2140474, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6613,8 +6613,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 1
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
-  m_sharedMaterial: {fileID: 2140474, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8014,8 +8014,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 999
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
-  m_sharedMaterial: {fileID: 2140474, guid: 8a89fa14b10d46a99122fd4f73fca9a2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9790,12 +9790,14 @@ MonoBehaviour:
   panelMission: {fileID: 243010543}
   panelTableLeft: {fileID: 1520619406}
   panelQuick: {fileID: 1088483550}
+  panelInventory: {fileID: 0}
   btnGanhRong: {fileID: 871536100}
   btnMission: {fileID: 515851878}
   btnShowBar: {fileID: 1704368779}
   btnHidenBar: {fileID: 1554974351}
   BtnPanelQuick: {fileID: 2107889078}
   BtnShowInventory: {fileID: 1301936149}
+  BtnCloseInventory: {fileID: 0}
 --- !u!114 &1249601829
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15082,8 +15084,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Linhha
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -15909,7 +15911,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c0c7e003890e44439c8fafc2ea8eec9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cellSize: 1
+  placePoints: []
 --- !u!4 &2058555157
 Transform:
   m_ObjectHideFlags: 0
