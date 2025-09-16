@@ -15,11 +15,12 @@ MonoBehaviour:
   userItems:
   - itemId: hat1
     quantity: 2
-    lastUpdated: 2024-01-01 00:00:00
   - itemId: Sua1
     quantity: 5
-    lastUpdated: 2024-01-01 00:00:00
-  userCarts: []
+  userCarts:
+  - cartId: 
+    isUnlocked: 0
+    currentDurability: 0
   playerLevel: 1
   totalCoins: 1000
   totalGems: 100

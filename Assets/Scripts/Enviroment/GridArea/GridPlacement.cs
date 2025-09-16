@@ -47,7 +47,7 @@ public class GridPlacement : MonoBehaviour
             // Lấy vị trí chuột raycast
             Vector3 mousePos = hit.point;
             int nearest = gridManager.GetNearestFreePoint(mousePos);
-            float snapDistance = 5.0f; // khoảng cách snap vào point
+            float snapDistance = 2.0f; // khoảng cách snap vào point
             bool snapped = false;
             if (nearest != -1)
             {
