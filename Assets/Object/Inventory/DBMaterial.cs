@@ -12,14 +12,23 @@ public class DBMaterial : ScriptableObject
         [Header("Basic Info")]
         public string id;                    // Unique ID (e.g., "sugarcane_001")
         public string displayName;           // Tên hiển thị
-        
+
         [Header("Visual")]
         public GameObject prefab;           // Prefab của nguyên liệu
         public Sprite thumbnail;            // Ảnh thumbnail
-        
+
         [Header("Material Settings")]
         public int maxStack = 99;           // Số lượng tối đa có thể stack (99 cho nguyên liệu)
         public List<CartKind> compatibleCarts; // Các loại xe có thể sử dụng nguyên liệu này
+
+        [Header("Value Material")]
+        public int EXPMaterial;             // EXP của nguyên liệu
+        public int priceMaterial;           // Giá gốc của nguyên liệu
+        public int ProfitMaterial;          // lợi nhuận
+
+        
+
+
     }
     
     [Header("Material Definitions")]

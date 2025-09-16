@@ -17,6 +17,12 @@ public class GridPlacement : MonoBehaviour
         HandleItemSelection();
         HandlePreview();
         HandlePlacement();
+        // Thêm nút ESC để tắt preview
+        if (previewObj != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        {
+            Destroy(previewObj);
+            previewObj = null;
+        }
     }
 
     void HandleItemSelection()
@@ -97,7 +103,6 @@ public class GridPlacement : MonoBehaviour
         if (previewObj == null) return;
         if (Mouse.current.leftButton.wasPressedThisFrame && !EventSystem.current.IsPointerOverGameObject())
         {
-            // Kiểm tra xem preview đang snap vào point nào
             int nearest = -1;
             float minDist = float.MaxValue;
             for (int i = 0; i < gridManager.placePoints.Count; i++)
@@ -112,6 +117,8 @@ public class GridPlacement : MonoBehaviour
             if (nearest != -1 && minDist < 1.0f && gridManager.CanPlaceAtPoint(nearest))
             {
                 gridManager.PlaceAtPoint(nearest, itemPrefabs[selectedIndex]);
+                Destroy(previewObj); // Reset preview sau khi đặt
+                previewObj = null;
             }
         }
     }
