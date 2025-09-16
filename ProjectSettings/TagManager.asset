@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Object
   - object
+  - Cart
   layers:
   - Default
   - TransparentFX

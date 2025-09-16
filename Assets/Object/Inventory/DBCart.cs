@@ -27,7 +27,7 @@ public class DBCart : ScriptableObject
         public int EXPCart;               // EXP của xe hàng
         public int priceCart;             // Giá mua của xe hàng
 
-        public int MoneyCart;              // Tiền thu hoạch được
+        public int TimeCart;              // Thời gian thu hoạch
 
     
     }
