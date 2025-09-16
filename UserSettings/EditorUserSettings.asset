@@ -6,34 +6,44 @@ EditorUserSettings:
   serializedVersion: 4
   m_ConfigSettings:
     GraphicsSettingsInspector_UserSettings:
-      value: 18134705175a055722080a3115371d4a0d55006876786860616b0471b8b07a68ffab74f9ee2a3a30300cea1a11320d0beb1a0c25f7060f494b4cc80018eb09361fc211cb1f862d19c51d19dcc413d6ade0d8ddfcddf9f4d9d29195fcfde6ebeae6f0a9c9afa6f8c5b89ff7a1aacececac4eba4d7c9d28bda
+      value: 18134705175a055722080a3115371d4a0d55006876786860616b0471b8b07a68ffab74f9ee2a3a30300cea1a11320d0beb1a0c25f7060f494b4cdf1b18f3045e38cb5ad8
       flags: 0
     RecentlyUsedSceneGuid-0:
-
+      value: 0557565706045a5d0f5c087b147a0b4444154c7f7a7975667a7a4d6ab5e2663a
+      flags: 0
+    RecentlyUsedSceneGuid-1:
+      value: 5a08575f5207595a0f5d59741173094444164f7d7d2a23317c7a4465bbe1646d
+      flags: 0
+    RecentlyUsedSceneGuid-2:
+      value: 5a5757560101590a5d0c0e24427b5d44434e4c7a7b7a23677f2b4565b7b5353a
+      flags: 0
+    RecentlyUsedSceneGuid-3:
+      value: 5003025003040c0a540b5f70167b5a4414154b727f7871327f2a4562bbb9656a
+      flags: 0
+    RecentlyUsedSceneGuid-4:
+      value: 0601575501020c0d0e0f5b7242760d4443161979757a2363287f4532bab0353b
       flags: 0
     RecentlyUsedSceneGuid-5:
-      value: 050650575c515e08080d0a74127b5b4417154a797f7922652b7d4a30b3b3356d
-      flags: 0
-    RecentlyUsedSceneGuid-6:
-      flags: 0
-    RecentlyUsedSceneGuid-8:
-      value: 050850055c01510a555e0e7646215a4444164a2f287e25662f7c4860e3b43268
-      flags: 0
-    RecentlyUsedSceneGuid-9:
       value: 0705035451540b5d0c580a2411215c44104e4d79282e76357b711c65b1b36539
       flags: 0
-    vcSharedLogLevel:
-      value: 0d5e400f0650
+    RecentlyUsedSceneGuid-6:
+      value: 50090d550350595f0c5b5c23117a064415164c2e2f7f70652b2d4b60b0b8666b
+      flags: 0
+    RecentlyUsedSceneGuid-7:
+      value: 050850055c01510a555e0e7646215a4444164a2f287e25662f7c4860e3b43268
+      flags: 0
+    RecentlyUsedSceneGuid-8:
+      value: 050650575c515e08080d0a74127b5b4417154a797f7922652b7d4a30b3b3356d
       flags: 0
     RecentlyUsedSceneGuid-9:
-      value: 050650575c515e08080d0a74127b5b4417154a797f7922652b7d4a30b3b3356d
+      value: 5006035153535d0f5e57587a42735a44414e4e787d7a7266747c4a35bbe26068
       flags: 0
   m_VCAutomaticAdd: 1
   m_VCDebugCom: 0
   m_VCDebugCmd: 0
   m_VCDebugOut: 0
   m_SemanticMergeMode: 2
-  m_DesiredImportWorkerCount: 8
+  m_DesiredImportWorkerCount: 5
   m_StandbyImportWorkerCount: 2
   m_IdleImportWorkerShutdownDelay: 60000
   m_VCShowFailedCheckout: 1
