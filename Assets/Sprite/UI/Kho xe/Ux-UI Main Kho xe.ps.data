@@ -1,0 +1,73 @@
+{
+"canvas":{"width":1920,"height":1080},
+"pngdata":{
+	"root/":
+	[
+	],
+	"/Kho xe/":
+	[
+		{"pngname":"KHO XE","id":6973,"index":43,"x":1407,"y":805.5,"width":150,"height":31},
+		{"pngname":"Icon Kho Xe","id":8958,"index":42,"x":1360.5,"y":806.5,"width":365,"height":83},
+		{"pngname":"Cụm sắp xếp","id":8946,"index":41,"x":1496.5,"y":211.5,"width":259,"height":93},
+		{"pngname":"Nút Exit","id":8959,"index":20,"x":1816,"y":786,"width":96,"height":98},
+		{"pngname":"Biểu tượng quen thuộc của văn hóa đường phố Việt Nam, xe nước m","id":7002,"index":19,"x":474.5,"y":571.5,"width":453,"height":155},
+		{"pngname":"Tốc độ thu hoạch 2KNgười","id":6997,"index":18,"x":400.5,"y":450.5,"width":211,"height":29},
+		{"pngname":"Mức năng lượng tiêu thụ 2","id":6993,"index":17,"x":397,"y":425,"width":200,"height":28},
+		{"pngname":"Thời gian hoạt động 8h Lượt","id":6992,"index":16,"x":411,"y":400,"width":224,"height":28},
+		{"pngname":"Xe Nước mía thần thánh","id":6999,"index":15,"x":357,"y":634.5,"width":220,"height":31},
+		{"pngname":"Thông số Gánh Rong","id":6996,"index":14,"x":354.5,"y":470.5,"width":189,"height":25},
+		{"pngname":"Nguyên liệu cần dùng","id":6991,"index":13,"x":368.5,"y":357.5,"width":197,"height":31},
+		{"pngname":"Kho xe khóa","id":8960,"index":12,"x":1625,"y":338.5,"width":148,"height":141},
+		{"pngname":"Kho xe 6","id":8109,"index":11,"x":1446,"y":338.5,"width":148,"height":141},
+		{"pngname":"Kho xe 5","id":8108,"index":10,"x":1268,"y":338.5,"width":148,"height":141},
+		{"pngname":"Kho xe 4","id":8107,"index":9,"x":1089,"y":338.5,"width":148,"height":141},
+		{"pngname":"Kho xe 3","id":8106,"index":8,"x":1625,"y":625.5,"width":148,"height":141},
+		{"pngname":"Kho xe 2","id":6968,"index":7,"x":1446,"y":625.5,"width":148,"height":141},
+		{"pngname":"ClipBoard","id":8954,"index":6,"x":482,"y":564,"width":634,"height":832},
+		{"pngname":"Kho xe 1","id":6967,"index":5,"x":1268,"y":625.5,"width":148,"height":141},
+		{"pngname":"ICon tiền lùi","id":8945,"index":2,"x":908,"y":497.5,"width":86,"height":109},
+		{"pngname":"Icon tiến tới","id":8944,"index":1,"x":1803,"y":497.5,"width":86,"height":109},
+		{"pngname":"BG Kho xe","id":8105,"index":0,"x":1357.5,"y":510.5,"width":979,"height":631}
+	],
+	"/Kho xe/Kho xe vật phẩm /":
+	[
+		{"pngname":"2","id":8131,"index":4,"x":1140.5,"y":577,"width":25,"height":30},
+		{"pngname":"Xe Ganh Rong copy","id":8961,"index":3,"x":1089,"y":625.5,"width":160,"height":153}
+	],
+	"/Kho xe/Name tag chính/":
+	[
+		{"pngname":"Group 45","id":8948,"index":21,"x":355,"y":728,"width":228,"height":154}
+	],
+	"/Kho xe/Name tag chính/Name Tag/":
+	[
+		{"pngname":"XE NƯỚC MÍA","id":8154,"index":23,"x":575,"y":748.5,"width":140,"height":29},
+		{"pngname":"Group 39","id":8956,"index":22,"x":558,"y":740,"width":236,"height":68}
+	],
+	"/Kho xe/Icon /":
+	[
+		{"pngname":"Rectangle 752 copy 15","id":8161,"index":27,"x":462,"y":313,"width":60,"height":58},
+		{"pngname":"Copilot_20250831_065937","id":8953,"index":26,"x":394,"y":308,"width":66,"height":64},
+		{"pngname":"Copilot_20250831_065753","id":8952,"index":25,"x":326,"y":302,"width":66,"height":64},
+		{"pngname":"Layer 1085 copy","id":8156,"index":24,"x":540.5,"y":540,"width":1081,"height":1080}
+	],
+	"/Kho xe/Group 44/":
+	[
+		{"pngname":"+20k","id":8177,"index":36,"x":681,"y":331.5,"width":34,"height":11},
+		{"pngname":"+2k","id":8176,"index":35,"x":574,"y":323.5,"width":26,"height":11},
+		{"pngname":"Layer 1089","id":8175,"index":34,"x":638.5,"y":327.5,"width":27,"height":27},
+		{"pngname":"Compound Path - Pixel Layer copy","id":8174,"index":33,"x":533.5,"y":319.5,"width":23,"height":23},
+		{"pngname":"Layer 1085 copy","id":8173,"index":32,"x":542.5,"y":540,"width":1085,"height":1080},
+		{"pngname":"Rectangle 1114 copy","id":8172,"index":31,"x":639,"y":328,"width":32,"height":30},
+		{"pngname":"Rectangle 1114","id":8171,"index":30,"x":666,"y":330,"width":86,"height":34},
+		{"pngname":"Rectangle 1114 copy","id":8170,"index":29,"x":534.5,"y":320,"width":33,"height":30},
+		{"pngname":"Rectangle 1114","id":8169,"index":28,"x":561,"y":322,"width":86,"height":34}
+	],
+	"/Kho xe/Cụm Kho đồ/":
+	[
+		{"pngname":"13","id":6960,"index":40,"x":1201.5,"y":211.5,"width":91,"height":43},
+		{"pngname":"Rectangle 721 copy 5","id":6959,"index":39,"x":1311.5,"y":249.5,"width":33,"height":33},
+		{"pngname":"Rectangle 910 copy 7","id":6958,"index":38,"x":1311.5,"y":250.5,"width":43,"height":43},
+		{"pngname":"Rectangle 910 copy 7","id":6956,"index":37,"x":1201.5,"y":211.5,"width":229,"height":93}
+	]
+}
+}

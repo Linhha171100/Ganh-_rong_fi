@@ -24,6 +24,8 @@ public class CharactorView : MonoBehaviour
     public TextMeshProUGUI beautyText;
     public TextMeshProUGUI intelligenceText;
 
+    public TextMeshProUGUI pointsText;
+
 
     void Update()
     {
@@ -46,13 +48,16 @@ public class CharactorView : MonoBehaviour
             moneyText.text = $"{character.Money}";
 
         if (strengthText != null)
-            strengthText.text = $"Strength: {character.Strength}";
+            strengthText.text = $"{character.Strength}";
 
         if (beautyText != null)
-            beautyText.text = $"Beauty: {character.Beauty}";
+            beautyText.text = $"{character.Beauty}";
 
         if (intelligenceText != null)
-            intelligenceText.text = $"Intelligence: {character.Intelligence}";
+            intelligenceText.text = $"{character.Intelligence}";
+
+        if (pointsText != null)
+            pointsText.text = $"{character.Points}";
 
         // Cập nhật EXP Bar dạng Filled
         if (expBarImage != null && character.ExpNext > 0)
