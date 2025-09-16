@@ -1,0 +1,23 @@
+{
+    "inventorySlots": [
+        {
+            "itemId": 1,
+            "quantity": 1
+        },
+        {
+            "itemId": 2,
+            "quantity": 1
+        },
+        {
+            "itemId": 3,
+            "quantity": 1
+        }
+    ],
+    "quickSlots": [
+        0,
+        0,
+        0,
+        0,
+        0
+    ]
+}

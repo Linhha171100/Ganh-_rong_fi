@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f59adf5f62b340f448a1330c8147e111, type: 3}
+  m_Name: ItemDatabase
+  m_EditorClassIdentifier: 
+  items:
+  - id: 1
+    itemName: Xe 1
+    itemIcon: {fileID: 21300000, guid: 7424819d6462f3546b509291e1e483c5, type: 3}
+    itemType: 0
+    canBeEquipped: 1
+    description: "Xe h\xE0ng l\xE0m t\u1EEB g\u1ED7, c\xF3 th\u1EC3 trang b\u1ECB
+      \u0111\u1EC3 v\u1EADn chuy\u1EC3n."
+  - id: 2
+    itemName: Qua
+    itemIcon: {fileID: 21300000, guid: 92c36bcfae0cd49458477d966762cd9f, type: 3}
+    itemType: 1
+    canBeEquipped: 0
+    description: "B\xE1nh m\xEC t\u01B0\u01A1i ngon, h\u1ED3i ph\u1EE5c s\u1EE9c
+      kh\u1ECFe."
+  - id: 3
+    itemName: Coin
+    itemIcon: {fileID: 21300000, guid: a6d848576eddf80408ba79ce71525514, type: 3}
+    itemType: 2
+    canBeEquipped: 0
+    description: Coin
