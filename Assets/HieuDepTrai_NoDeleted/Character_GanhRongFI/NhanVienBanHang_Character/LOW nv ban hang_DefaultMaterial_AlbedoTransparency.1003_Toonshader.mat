@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: LOW nv ban hang_DefaultMaterial_AlbedoTransparency.1003_Toonshader
+  m_Name: LOW nv ban hang_DefaultMaterial_AlbedoTransparency.1003_ToonShader
   m_Shader: {fileID: 4800000, guid: b84aef8bddac3d14788c059a7cdc10f9, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -72,8 +72,8 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _Main_Texture:
         m_Texture: {fileID: 2800000, guid: 84f14eb08fb4dac44ad5f720560113ef, type: 3}
-        m_Scale: {x: 1.02, y: 1.01}
-        m_Offset: {x: 1.05, y: 11.05}
+        m_Scale: {x: 1.02, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -160,7 +160,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 0.94609153, g: 0.94609153, b: 0.94609153, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _RimColor: {r: 0.8274932, g: 0.8196866, b: 0.8196866, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
