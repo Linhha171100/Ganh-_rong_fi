@@ -51,3 +51,4 @@ crashlytics-build.properties
 # Trong file .gitignore
 Assets/Firebase/Plugins/
 /Assets/Asset import/Firebase/
+/Assets/Proxy Games

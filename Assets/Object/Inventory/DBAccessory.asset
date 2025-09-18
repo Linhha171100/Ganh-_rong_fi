@@ -15,7 +15,7 @@ MonoBehaviour:
   accessories:
   - id: hat_001
     displayName: "M\u0169 Ho\xE0ng Kim"
-    prefab: {fileID: 1850164175448786974, guid: a1fcda16972c5fb4a85d1ff5776ff8b3, type: 3}
+    prefab: {fileID: 2999651780451188011, guid: 95c7dd3d2648e5f49a1b8c331e476746, type: 3}
     thumbnail: {fileID: 21300000, guid: bd42f12f67917864d900eb2fbaac3439, type: 3}
     accessorySlot: 3
     maxStack: 10
