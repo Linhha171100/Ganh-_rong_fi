@@ -25,11 +25,14 @@ public class DBCart : ScriptableObject
         [Header("Value Cart")]
 
         public int EXPCart;               // EXP của xe hàng
-        public int priceCart;             // Giá mua của xe hàng
+        public float priceCart;             // Giá mua của xe hàng
 
-        public int TimeCart;              // Thời gian thu hoạch
+        public float TimeCart;              // Thời gian thu hoạch
 
-    
+        public float AfterMoneyCart;       // Tiền sau khi thu hoạch
+
+        public int AfterEXPCart;          // EXP sau khi thu hoạch
+
     }
 
     [Header("Cart Definitions")]
@@ -45,4 +48,6 @@ public class DBCart : ScriptableObject
     {
         return carts.FindAll(cart => cart.cartKind == slot);
     }
+
+    
 }

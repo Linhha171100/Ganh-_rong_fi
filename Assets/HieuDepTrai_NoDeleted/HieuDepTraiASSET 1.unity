@@ -270,7 +270,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4696769311174377770, guid: 5d9e9c985f18fb543909c1156690b1e7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18.960007
+
       objectReference: {fileID: 0}
     - target: {fileID: 4696769311174377770, guid: 5d9e9c985f18fb543909c1156690b1e7, type: 3}
       propertyPath: m_LocalPosition.y
@@ -278,11 +278,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4696769311174377770, guid: 5d9e9c985f18fb543909c1156690b1e7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 166.64
+
       objectReference: {fileID: 0}
     - target: {fileID: 4696769311174377770, guid: 5d9e9c985f18fb543909c1156690b1e7, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 0.15609913
       objectReference: {fileID: 0}
     - target: {fileID: 4696769311174377770, guid: 5d9e9c985f18fb543909c1156690b1e7, type: 3}
       propertyPath: m_LocalRotation.x
@@ -290,7 +290,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4696769311174377770, guid: 5d9e9c985f18fb543909c1156690b1e7, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0.9877414
       objectReference: {fileID: 0}
     - target: {fileID: 4696769311174377770, guid: 5d9e9c985f18fb543909c1156690b1e7, type: 3}
       propertyPath: m_LocalRotation.z
@@ -302,17 +302,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4696769311174377770, guid: 5d9e9c985f18fb543909c1156690b1e7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+
       objectReference: {fileID: 0}
     - target: {fileID: 4696769311174377770, guid: 5d9e9c985f18fb543909c1156690b1e7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5d9e9c985f18fb543909c1156690b1e7, type: 3}
+
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

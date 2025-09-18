@@ -46,7 +46,7 @@ public class UserInventoryDatabase : ScriptableObject
     public int playerLevel = 1;
     public int totalCoins = 1000;
     public int totalGems = 100;
-    
+
     // Item management methods
     public void AddItem(string itemId, int quantity = 1)
     {
@@ -60,8 +60,15 @@ public class UserInventoryDatabase : ScriptableObject
         {
             userItems.Add(new InventoryItem(itemId, quantity));
         }
+
+        RefreshInventory();
     }
-    
+
+    public void RefreshInventory()
+    {
+        userItems.RemoveAll(item => item.quantity <= 0);
+    }
+
     public bool RemoveItem(string itemId, int quantity = 1)
     {
         var existingItem = userItems.Find(item => item.itemId == itemId);
