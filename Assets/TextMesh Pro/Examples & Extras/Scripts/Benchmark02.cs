@@ -1,7 +1,5 @@
 using UnityEngine;
-using UnityEngine.UI;
 using System.Collections;
-using System.Reflection;
 
 
 namespace TMPro.Examples
@@ -73,12 +71,7 @@ namespace TMPro.Examples
                     // Canvas WorldSpace Camera
                     GameObject go = new GameObject();
                     Canvas canvas = go.AddComponent<Canvas>();
-                    // Use reflection to access Canvas properties for compatibility
-                    var worldCameraProperty = canvas.GetType().GetProperty("worldCamera");
-                    if (worldCameraProperty != null)
-                    {
-                        worldCameraProperty.SetValue(canvas, Camera.main, null);
-                    }
+                    canvas.worldCamera = Camera.main;
 
                     go.transform.localScale = new Vector3(0.1f, 0.1f, 0.1f);
                     go.transform.position = new Vector3(Random.Range(-95f, 95f), 5f, Random.Range(-95f, 95f));

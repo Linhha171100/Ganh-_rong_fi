@@ -1,10 +1,8 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
-using System.Reflection;
 
 
 #pragma warning disable 0618 // Disabled warning due to SetVertices being deprecated until new release with SetMesh() is available.
@@ -44,23 +42,10 @@ namespace TMPro.Examples
             m_Canvas = gameObject.GetComponentInParent<Canvas>();
 
             // Get a reference to the camera if Canvas Render Mode is not ScreenSpace Overlay.
-            // Use reflection to access Canvas properties for compatibility
-            var renderModeProperty = m_Canvas.GetType().GetProperty("renderMode");
-            var worldCameraProperty = m_Canvas.GetType().GetProperty("worldCamera");
-            
-            if (renderModeProperty != null && worldCameraProperty != null)
-            {
-                var renderMode = (RenderMode)renderModeProperty.GetValue(m_Canvas, null);
-                if (renderMode == RenderMode.ScreenSpaceOverlay)
-                    m_Camera = null;
-                else
-                    m_Camera = (Camera)worldCameraProperty.GetValue(m_Canvas, null);
-            }
+            if (m_Canvas.renderMode == RenderMode.ScreenSpaceOverlay)
+                m_Camera = null;
             else
-            {
-                // Fallback for newer Unity versions
-                m_Camera = Camera.main;
-            }
+                m_Camera = m_Canvas.worldCamera;
 
             // Create pop-up text object which is used to show the link information.
             m_TextPopup_RectTransform = Instantiate(TextPopup_Prefab_01) as RectTransform;
