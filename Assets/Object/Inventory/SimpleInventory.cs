@@ -6,35 +6,51 @@ using TMPro;
 using System.Collections.Generic;
 using Game.Inventory;
 
+
+// Đặt nút hiển thị UI cho từng InventoryTab trong inventory Charactor
 public class SimpleInventory : MonoBehaviour
 {
     [Header("Database References")]
     public DBAccessory accessoryDB;
     public DBMaterial materialDB;
+    public DBCart cartDB;                  // Database xe hàng
     public UserInventoryDatabase userInventory;
-    
+
     [Header("UI References")]
     public RectTransform accessoryPanel;   // Panel chứa accessoryGrid
     public RectTransform materialPanel;    // Panel chứa materialGrid
+    public RectTransform cartPanel;        // Panel chứa cartGrid
     public RectTransform accessoryGrid;    // Grid cho phụ kiện
     public RectTransform materialGrid;     // Grid cho nguyên liệu
+    public RectTransform cartGrid;         // Grid cho xe hàng
     public GameObject slotPrefab;          // Prefab slot chung
-    
+
     [Header("Tab Buttons")]
     public Button accessoryTabButton;      // Button chuyển sang phụ kiện
     public Button materialTabButton;       // Button chuyển sang nguyên liệu
-    
+    public Button cartTabButton;           // Button chuyển sang xe hàng
+
     [Header("Settings")]
     public int accessorySlots = 20;        // Số ô phụ kiện
     public int materialSlots = 30;         // Số ô nguyên liệu
-    
+    public int cartSlots = 1;             // Số ô xe hàng
+
     // Singleton
     public static SimpleInventory Instance { get; private set; }
-    
-    private List<ItemSlot> accessorySlotsList = new List<ItemSlot>();
-    private List<ItemSlot> materialSlotsList = new List<ItemSlot>();
-    private bool isShowingAccessories = true; // Hiện tại đang hiển thị phụ kiện
-    
+
+    // Tab management
+    public enum InventoryTab
+    {
+        Accessories,
+        Materials,
+        Carts
+    }
+
+    private InventoryTab currentTab = InventoryTab.Accessories;
+    private List<InventoryItemAccess> accessorySlotsList = new List<InventoryItemAccess>();
+    private List<InventoryItemAccess> materialSlotsList = new List<InventoryItemAccess>();
+    private List<InventoryItemAccess> cartSlotsList = new List<InventoryItemAccess>();
+
     void Awake()
     {
         if (Instance == null)
@@ -47,7 +63,7 @@ public class SimpleInventory : MonoBehaviour
             Destroy(gameObject);
         }
     }
-    
+
     void Start()
     {
         if (userInventory != null)
@@ -58,7 +74,7 @@ public class SimpleInventory : MonoBehaviour
         SetupGrids();
         RefreshInventory();
     }
-    
+
     void SetupTabButtons()
     {
         if (accessoryTabButton != null)
@@ -70,36 +86,49 @@ public class SimpleInventory : MonoBehaviour
         {
             materialTabButton.onClick.AddListener(() => ShowMaterials());
         }
-    }
-    
-    public void ShowAccessories()
+        
+        if (cartTabButton != null)
+        {
+            cartTabButton.onClick.AddListener(() => ShowCarts());
+        }
+    }    public void ShowAccessories()
     {
-        isShowingAccessories = true;
+        currentTab = InventoryTab.Accessories;
         UpdatePanelVisibility();
         RefreshInventory();
     }
-    
+
     public void ShowMaterials()
     {
-        isShowingAccessories = false;
+        currentTab = InventoryTab.Materials;
         UpdatePanelVisibility();
         RefreshInventory();
     }
     
+    public void ShowCarts()
+    {
+        currentTab = InventoryTab.Carts;
+        UpdatePanelVisibility();
+        RefreshInventory();
+    }
+
     void UpdatePanelVisibility()
     {
         if (accessoryPanel != null)
         {
-            accessoryPanel.gameObject.SetActive(isShowingAccessories);
+            accessoryPanel.gameObject.SetActive(currentTab == InventoryTab.Accessories);
         }
         
         if (materialPanel != null)
         {
-            materialPanel.gameObject.SetActive(!isShowingAccessories);
+            materialPanel.gameObject.SetActive(currentTab == InventoryTab.Materials);
         }
-    }
-    
-    void SetupGrids()
+        
+        if (cartPanel != null)
+        {
+            cartPanel.gameObject.SetActive(currentTab == InventoryTab.Carts);
+        }
+    }    void SetupGrids()
     {
         // Setup accessory grid
         if (accessoryGrid != null)
@@ -113,14 +142,14 @@ public class SimpleInventory : MonoBehaviour
                 grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
                 grid.constraintCount = 5;
             }
-            
+
             // Create accessory slots
             for (int i = 0; i < accessorySlots; i++)
             {
-                CreateSlot(accessoryGrid, true);
+                CreateSlot(accessoryGrid, InventoryCategory.Accessories);
             }
         }
-        
+
         // Setup material grid
         if (materialGrid != null)
         {
@@ -133,80 +162,114 @@ public class SimpleInventory : MonoBehaviour
                 grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
                 grid.constraintCount = 5;
             }
-            
+
             // Create material slots
             for (int i = 0; i < materialSlots; i++)
             {
-                CreateSlot(materialGrid, false);
+                CreateSlot(materialGrid, InventoryCategory.Materials);
+            }
+        }
+        
+        // Setup cart grid
+        if (cartGrid != null)
+        {
+            var grid = cartGrid.GetComponent<GridLayoutGroup>();
+            if (grid == null)
+            {
+                grid = cartGrid.gameObject.AddComponent<GridLayoutGroup>();
+                grid.cellSize = new Vector2(80, 80);
+                grid.spacing = new Vector2(5, 5);
+                grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+                grid.constraintCount = 3; // Ít cart hơn nên 3 cột
+            }
+
+            // Create cart slots
+            for (int i = 0; i < cartSlots; i++)
+            {
+                CreateSlot(cartGrid, InventoryCategory.Carts);
             }
         }
     }
-    
-    void CreateSlot(RectTransform parent, bool isAccessory)
+    int index = 0;
+    void CreateSlot(RectTransform parent, InventoryCategory category)
     {
         if (slotPrefab == null) return;
-        
+
         GameObject slotObj = Instantiate(slotPrefab, parent);
-        ItemSlot slot = slotObj.GetComponent<ItemSlot>();
-        
+        slotObj.name = "InventorySlot" + (index++);
+        InventoryItemAccess slot = slotObj.GetComponent<InventoryItemAccess>();
+
         if (slot == null)
         {
-            slot = slotObj.AddComponent<ItemSlot>();
+            slot = slotObj.AddComponent<InventoryItemAccess>();
         }
-        
-        slot.isAccessorySlot = isAccessory;
+
+        // Set slot properties based on category
+        slot.isAccessorySlot = (category == InventoryCategory.Accessories);
         slot.inventory = this;
-        
-        if (isAccessory)
+
+        // Add to appropriate list
+        switch (category)
         {
-            accessorySlotsList.Add(slot);
-        }
-        else
-        {
-            materialSlotsList.Add(slot);
+            case InventoryCategory.Accessories:
+                accessorySlotsList.Add(slot);
+                break;
+            case InventoryCategory.Materials:
+                materialSlotsList.Add(slot);
+                break;
+            case InventoryCategory.Carts:
+                cartSlotsList.Add(slot);
+                break;
         }
     }
-    
+
     public void RefreshInventory()
     {
         // Clear all slots first
         ClearAllSlots();
         
-        // Load items based on current panel
-        if (isShowingAccessories)
+        // Load items based on current tab
+        switch (currentTab)
         {
-            LoadAccessories();
+            case InventoryTab.Accessories:
+                LoadAccessories();
+                break;
+            case InventoryTab.Materials:
+                LoadMaterials();
+                break;
+            case InventoryTab.Carts:
+                LoadCarts();
+                break;
         }
-        else
-        {
-            LoadMaterials();
-        }
-    }
-    
-    void ClearAllSlots()
+    }    void ClearAllSlots()
     {
         foreach (var slot in accessorySlotsList)
         {
             slot.ClearSlot();
         }
-        
+
         foreach (var slot in materialSlotsList)
         {
             slot.ClearSlot();
         }
+        
+        foreach (var slot in cartSlotsList)
+        {
+            slot.ClearSlot();
+        }
     }
-    
+
     void LoadAccessories()
     {
         if (accessoryDB == null) return;
-        
+
         var accessories = accessoryDB.accessories;
         int slotIndex = 0;
-        
+
         foreach (var accessory in accessories)
         {
             if (slotIndex >= accessorySlotsList.Count) break;
-            
+
             int quantity = GetItemQuantity(accessory.id);
             if (quantity > 0)
             {
@@ -215,7 +278,7 @@ public class SimpleInventory : MonoBehaviour
             }
         }
     }
-    
+
     void LoadMaterials()
     {
         if (materialDB == null) return;
@@ -236,11 +299,29 @@ public class SimpleInventory : MonoBehaviour
         }
     }
     
-    // Item management
+    void LoadCarts()
+    {
+        if (cartDB == null || userInventory == null) return;
+        
+        var carts = cartDB.carts;
+        int slotIndex = 0;
+        
+        foreach (var cart in carts)
+        {
+            if (slotIndex >= cartSlotsList.Count) break;
+            
+            // Check if cart is unlocked
+            if (userInventory.IsCartUnlocked(cart.id))
+            {
+                cartSlotsList[slotIndex].SetupCart(cart, 1);
+                slotIndex++;
+            }
+        }
+    }    // Item management
     public bool AddItem(string itemId, int quantity = 1)
     {
         if (userInventory == null) return false;
-        
+
         // Check if it's an accessory
         if (accessoryDB != null)
         {
@@ -253,7 +334,7 @@ public class SimpleInventory : MonoBehaviour
                 return true;
             }
         }
-        
+
         // Check if it's a material
         if (materialDB != null)
         {
@@ -267,14 +348,27 @@ public class SimpleInventory : MonoBehaviour
             }
         }
         
+        // Check if it's a cart (unlock cart)
+        if (cartDB != null)
+        {
+            var cart = cartDB.GetCartById(itemId);
+            if (cart != null)
+            {
+                userInventory.UnlockCart(itemId);
+                Debug.Log($"Unlocked cart: {itemId}");
+                RefreshInventory();
+                return true;
+            }
+        }
+
         Debug.LogWarning($"Item '{itemId}' not found in any database!");
         return false;
     }
-    
+
     public bool RemoveItem(string itemId, int quantity = 1)
     {
         if (userInventory == null) return false;
-        
+
         bool success = userInventory.RemoveItem(itemId, quantity);
         if (success)
         {
@@ -283,17 +377,17 @@ public class SimpleInventory : MonoBehaviour
         }
         return success;
     }
-    
+
     public int GetItemQuantity(string itemId)
     {
         return userInventory != null ? userInventory.GetItemQuantity(itemId) : 0;
     }
-    
+
     public bool HasItem(string itemId, int requiredQuantity = 1)
     {
         return userInventory != null && userInventory.HasItem(itemId, requiredQuantity);
     }
-    
+
     public void ClearAllUserData()
     {
         if (userInventory != null)
@@ -302,7 +396,7 @@ public class SimpleInventory : MonoBehaviour
             RefreshInventory();
         }
     }
-    
+
     // Save/Load
     public void SaveData()
     {
@@ -311,7 +405,7 @@ public class SimpleInventory : MonoBehaviour
             userInventory.SaveData();
         }
     }
-    
+
     void OnDestroy()
     {
         SaveData();

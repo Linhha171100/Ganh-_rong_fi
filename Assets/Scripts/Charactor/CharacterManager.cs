@@ -30,16 +30,23 @@ public class CharacterManager : MonoBehaviour
 
     // Attributes Player
     [Header("Attributes")]
-    public float Strength = 1f;      // Sức mạnh
-    public float Beauty = 1f;        // Sắc đẹp
-    public float Intelligence = 1f;  // Trí tuệ
+    public float Strength = 100f;
+    public float Beauty = 100f;
+    public float Intelligence = 100f;
+    public float Points = 10f; 
 
-    public float Points = 10f;        // Điểm phân bổ thuộc tính
-
-    void Update()
+    void update()
     {
         NextToLevel();
-
+        
+        
+        // if (inputTake && targetObject != null)
+        // {
+        //     Destroy(targetObject);
+        //     Money += 1f;
+        //     Exp += 2f;
+        //     targetObject = null;
+        // }
     }
     private void Awake()
     {
@@ -53,14 +60,6 @@ public class CharacterManager : MonoBehaviour
     }
      void NextToLevel()
         {
-            // Kiểm tra lên level
-            if (Exp >= ExpNext)
-            {
-                Level++;
-                Exp -= ExpNext;
-                ExpNext = ExpBase * Mathf.Pow(K, Level); // Tính lại exp cần cho level tiếp theo
-                Points += 1; // Cộng thêm 1 điểm khi lên level
-                // Có thể thêm hiệu ứng/thông báo lên level ở đây
-            }
+           
         }
 }

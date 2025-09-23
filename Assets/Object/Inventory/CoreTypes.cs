@@ -8,32 +8,27 @@ namespace Game.Inventory
     public enum ItemKind
     {
         Accessory,   // Phụ kiện
-        Material     // Nguyên liệu
-
-        
+        Material,    // Nguyên liệu
+        Cart         // Xe hàng
     }
 
-    // 6 loại phụ kiện
+    // 6 loại phụ kiện theo yêu cầu
     public enum AccessorySlot
     {
-        Pants,       // Quần
-        Shirt,       // Áo
-        Shoes,       // Giày
         Hat,         // Mũ
-        Hair,        // Tóc
-        Wings        // Cánh
+        Shirt,       // Áo  
+        Pants,       // Quần
+        Shoes,       // Giày
+        Accessory,   // Phụ kiện tổng quát (vòng cổ, nhẫn...)
+        Weapon       // Vũ khí/công cụ
     }
 
-    // Loại xe hàng (bạn có thể thêm/bớt)
+    // 3 kiểu phương tiện kinh doanh chính
     public enum CartKind
     {
-        Generic,     // Xe hàng chung
-        DrinkCart,   // Xe bán nước
-        SnackCart,   // Xe bán đồ ăn vặt
-        FruitCart,   // Xe bán trái cây
-        NoodleCart,  // Xe bán mì
-        IceCreamCart,// Xe bán kem
-        CoffeeCart   // Xe bán cà phê
+        GanhType,        // Kiểu gánh (để bán hàng truyền thống)
+        XeChoType,       // Kiểu xe chở (để vận chuyển và bán hàng)
+        XeEpNuocType     // Kiểu xe ép nước (để chế biến và bán nước ép)
     }
     
     // Rarity levels for items
