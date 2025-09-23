@@ -35,6 +35,9 @@ public class CharacterManager : MonoBehaviour
     public float Intelligence = 100f;
     public float Points = 10f; 
 
+    [Header("Environment")]
+    public string Environment = "Khu Phố";
+
     void update()
     {
         NextToLevel();

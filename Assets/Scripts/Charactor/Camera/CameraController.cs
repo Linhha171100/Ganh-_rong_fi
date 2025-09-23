@@ -29,9 +29,16 @@ public class CameraController : MonoBehaviour
     [Tooltip("Tham chiếu trực tiếp đến player transform")]
     public Transform targetPlayer;
 
+    [Header("Cursor Control")]
+    [Tooltip("Phím để toggle hiển thị/ẩn chuột")]
+    public KeyCode toggleCursorKey = KeyCode.Tab;
+    [Tooltip("Chế độ giữ phím: true = giữ phím để hiển thị cursor, false = nhấn để toggle")]
+    public bool holdToShowCursor = false;
+
     float mouseX;
     float mouseY;
     float offsetDistanceY;
+    bool isCursorVisible = false; // Trạng thái hiển thị chuột
 
     Transform player;
 
@@ -65,10 +72,61 @@ public class CameraController : MonoBehaviour
         // Lock and hide cursor with option isn't checked
         if (!clickToMoveCamera)
         {
+            SetCursorState(false); // Sử dụng method mới
+        }
+
+    }
+
+    // Method để toggle trạng thái cursor
+    void ToggleCursor()
+    {
+        isCursorVisible = !isCursorVisible;
+        SetCursorState(isCursorVisible);
+        Debug.Log($"Cursor visible: {isCursorVisible}");
+    }
+
+    // Method để set trạng thái cursor
+    void SetCursorState(bool visible)
+    {
+        isCursorVisible = visible;
+        if (visible)
+        {
+            UnityEngine.Cursor.lockState = CursorLockMode.None;
+            UnityEngine.Cursor.visible = true;
+        }
+        else
+        {
             UnityEngine.Cursor.lockState = CursorLockMode.Locked;
             UnityEngine.Cursor.visible = false;
         }
+    }
 
+    void Update()
+    {
+        if (holdToShowCursor)
+        {
+            // Chế độ giữ phím: hiển thị cursor khi giữ phím, ẩn khi thả
+            bool isKeyHeld = Input.GetKey(toggleCursorKey);
+            
+            if (isKeyHeld && !isCursorVisible)
+            {
+                SetCursorState(true);
+                Debug.Log("Cursor shown (holding key)");
+            }
+            else if (!isKeyHeld && isCursorVisible)
+            {
+                SetCursorState(false);
+                Debug.Log("Cursor hidden (released key)");
+            }
+        }
+        else
+        {
+            // Chế độ toggle: nhấn phím để chuyển đổi trạng thái
+            if (Input.GetKeyDown(toggleCursorKey))
+            {
+                ToggleCursor();
+            }
+        }
     }
 
 
@@ -94,6 +152,12 @@ public class CameraController : MonoBehaviour
         if (clickToMoveCamera)
             if (Input.GetAxisRaw("Fire2") == 0)
                 return;
+
+        // Chỉ cho phép di chuyển camera khi cursor không hiển thị
+        if (isCursorVisible)
+            return;
+
+        
 
         // Calculate new position
         mouseX += Input.GetAxis("Mouse X") * sensitivity;
