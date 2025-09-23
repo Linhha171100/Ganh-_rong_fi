@@ -21,6 +21,9 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     public GameObject panelInventoryCraft;
 
     public GameObject panelCharacter;
+    
+    [Header("Inventory Sync")]
+    public InventoryMaterialSync materialSyncManager; // Reference tới sync manager
 
     [Header("Buttons")]
     public Button btnGanhRong;
@@ -131,11 +134,23 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     public void ShowInventoryScene()
     {
         panelInventory.SetActive(true);
+        
+        // Sync material inventory khi hiện Panel Inventory
+        if (materialSyncManager != null)
+        {
+            materialSyncManager.ShowInInventoryPanel();
+        }
     }
 
     public void HideInventoryPanel()
     {
         panelInventory.SetActive(false);
+        
+        // Sync lại khi ẩn Panel Inventory
+        if (materialSyncManager != null)
+        {
+            materialSyncManager.ForceSyncNow();
+        }
     }
     private void HideInventoryCraft()
     {
@@ -152,11 +167,23 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     private void HideInventoryCart()
     {
         panelInventoryCart.SetActive(false);
+        
+        // Sync lại khi ẩn Panel Kho Hàng
+        if (materialSyncManager != null)
+        {
+            materialSyncManager.ForceSyncNow();
+        }
     }
 
     private void ShowInventoryCart()
     {
         panelInventoryCart.SetActive(true);
+        
+        // Tự động sync material inventory khi mở Panel Kho Hàng
+        if (materialSyncManager != null)
+        {
+            materialSyncManager.ShowInKhoHangPanel();
+        }
     }
     
 }

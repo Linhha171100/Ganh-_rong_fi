@@ -21,11 +21,12 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     private Transform originalParent;
     private Canvas canvas;
     private GraphicRaycaster raycaster;
+    private Transform parentAfterDrag;
 
     void Awake()
     {
-        canvas = GetComponentInParent<Canvas>();
-        raycaster = canvas.GetComponent<GraphicRaycaster>();
+    canvas = GetComponentInParent<Canvas>();
+    raycaster = canvas.GetComponent<GraphicRaycaster>();
     }
 
     public void SetupAccessory(DBAccessory.AccessoryDefinition accessory, int quantity)
@@ -91,36 +92,30 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     // Drag & Drop
     public void OnBeginDrag(PointerEventData eventData)
     {
-        if (currentItem == null) return;
-
-        originalParent = transform.parent;
-        transform.SetParent(canvas.transform);
-        transform.SetAsLastSibling();
-
-        var canvasGroup = GetComponent<CanvasGroup>();
-        if (canvasGroup == null)
-            canvasGroup = gameObject.AddComponent<CanvasGroup>();
-        canvasGroup.alpha = 0.6f;
-        canvasGroup.blocksRaycasts = false;
+        if (currentItem == null || itemIcon == null) return;
+        
+        // Chỉ tắt raycast, không thay đổi parent
+        itemIcon.raycastTarget = false;
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        if (currentItem == null) return;
-        transform.position = eventData.position;
+        if (currentItem == null || itemIcon == null) return;
+        // Di chuyển icon theo chuột
+        itemIcon.transform.position = eventData.position;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        if (currentItem == null) return;
+        if (currentItem == null || itemIcon == null) return;
 
-        var canvasGroup = GetComponent<CanvasGroup>();
-        if (canvasGroup != null)
-        {
-            canvasGroup.alpha = 1f;
-            canvasGroup.blocksRaycasts = true;
-        }
+        // Bật lại raycast
+        itemIcon.raycastTarget = true;
+        
+        // Trả icon về vị trí ban đầu trong slot
+        itemIcon.transform.localPosition = Vector3.zero;
 
+        // Tìm slot đích
         var results = new List<RaycastResult>();
         raycaster.Raycast(eventData, results);
 
@@ -132,18 +127,29 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
                 break;
         }
 
-        if (targetSlot != null && CanDropOnSlot(targetSlot))
+        // Chỉ chuyển dữ liệu nếu thả vào slot khác và slot đó trống
+        if (targetSlot != null && targetSlot.currentItem == null && CanDropOnSlot(targetSlot))
         {
-            SwapItems(targetSlot);
+            // Chuyển dữ liệu sang slot mới
+            if (currentItem is DBAccessory.AccessoryDefinition accessory)
+            {
+                targetSlot.SetupAccessory(accessory, currentQuantity);
+            }
+            else if (currentItem is DBMaterial.MaterialDefinition material)
+            {
+                targetSlot.SetupMaterial(material, currentQuantity);
+            }
+            
+            // Clear slot cũ
+            ClearSlot();
         }
-        else
-        {
-            transform.SetParent(originalParent);
-            transform.localPosition = Vector3.zero;
-        }
+        // Nếu không thả vào slot hợp lệ, giữ nguyên - không cần làm gì thêm
     }
 
-    public void OnDrop(PointerEventData eventData) { }
+    public void OnDrop(PointerEventData eventData) {
+        
+    }
+    // OnDrop không cần xử lý gì, logic đã nằm trong OnEndDrag
 
     bool CanDropOnSlot(ItemSlot targetSlot)
     {
