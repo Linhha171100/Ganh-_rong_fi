@@ -58,7 +58,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Exposure: 1.51
-    - _Rotation: 360
+    - _Rotation: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Tint: {r: 0.89757407, g: 0.33113807, b: 0.16330518, a: 1}
