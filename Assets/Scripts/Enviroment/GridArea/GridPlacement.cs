@@ -75,7 +75,7 @@ public class GridPlacement : MonoBehaviour
         // Đặt preview trước mặt player theo trục Z (forward)
         Vector3 targetPos = playerTransform.position + playerTransform.forward * 6f; // Giảm từ 7f xuống 2f để khớp với placement
         // Điều chỉnh Y để đặt trên mặt đất (có thể cần điều chỉnh tùy theo setup)
-        targetPos.y = playerTransform.position.y - 2f; // Hạ xuống 1m so với player
+        targetPos.y = playerTransform.position.y - 0f; // Hạ xuống 4m so với player
         
         // Tìm grid point gần nhất với vị trí target
         int nearest = gridManager.GetNearestFreePoint(targetPos);
@@ -144,7 +144,7 @@ public class GridPlacement : MonoBehaviour
             
             // Target position trước mặt player theo trục Z
             Vector3 targetPos = playerTransform.position + playerTransform.forward * 6f; // Giảm từ 3f xuống 2f để gần grid points hơn
-            targetPos.y = playerTransform.position.y - 1f;
+            targetPos.y = playerTransform.position.y - 2f;
             Debug.Log($"Target position: {targetPos}");
             
             int nearest = gridManager.GetNearestFreePoint(targetPos);
