@@ -26,6 +26,8 @@ public class CharactorView : MonoBehaviour
 
     public TextMeshProUGUI pointsText;
 
+    [Header("Environment")]
+    public TextMeshProUGUI environmentText;
 
     void Update()
     {
@@ -62,9 +64,12 @@ public class CharactorView : MonoBehaviour
         // Cập nhật EXP Bar dạng Filled
         if (expBarImage != null && character.ExpNext > 0)
             expBarImage.fillAmount = Mathf.Clamp01(character.Exp / character.ExpNext);
-            
+
         // Cập nhật Enegy Bar dạng Filled 
         if (enegyBarImage != null && character.EnegyMax > 0)
             enegyBarImage.fillAmount = Mathf.Clamp01(character.Enegy / character.EnegyMax);
+            
+        if (environmentText != null)
+            environmentText.text = $"{character.Environment}";
     }
 }
