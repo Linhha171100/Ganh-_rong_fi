@@ -49,13 +49,22 @@ public class SignUpPanel : MonoBehaviour
         
         // Gán event listeners
         if (usernameInput != null)
+        {
             usernameInput.onValueChanged.AddListener(OnUsernameChanged);
+            usernameInput.onEndEdit.AddListener(OnUsernameEndEdit);
+        }
             
         if (emailInput != null)
+        {
             emailInput.onValueChanged.AddListener(OnEmailChanged);
+            emailInput.onEndEdit.AddListener(OnEmailEndEdit);
+        }
             
         if (passwordInput != null)
+        {
             passwordInput.onValueChanged.AddListener(OnPasswordChanged);
+            passwordInput.onEndEdit.AddListener(OnPasswordEndEdit);
+        }
         // Button events
         if (signUpButton != null)
             signUpButton.onClick.AddListener(OnSignUpClicked);
@@ -76,13 +85,22 @@ public class SignUpPanel : MonoBehaviour
         
         // Remove input listeners
         if (usernameInput != null)
+        {
             usernameInput.onValueChanged.RemoveListener(OnUsernameChanged);
+            usernameInput.onEndEdit.RemoveListener(OnUsernameEndEdit);
+        }
             
         if (emailInput != null)
+        {
             emailInput.onValueChanged.RemoveListener(OnEmailChanged);
+            emailInput.onEndEdit.RemoveListener(OnEmailEndEdit);
+        }
             
         if (passwordInput != null)
+        {
             passwordInput.onValueChanged.RemoveListener(OnPasswordChanged);
+            passwordInput.onEndEdit.RemoveListener(OnPasswordEndEdit);
+        }
         // Remove button listeners
         if (signUpButton != null)
             signUpButton.onClick.RemoveListener(OnSignUpClicked);
@@ -427,6 +445,85 @@ private IEnumerator ValidateEmailDelayed(string email)
         
         ClearAllStatus();
         InitializeUI();
+    }
+    
+    /// <summary>
+    /// Update để xử lý Tab key navigation
+    /// </summary>
+    void Update()
+    {
+        // Kiểm tra nếu đang focus vào username input và người dùng nhấn Tab
+        if (usernameInput != null && usernameInput.isFocused && Input.GetKeyDown(KeyCode.Tab))
+        {
+            // Chuyển focus sang email input
+            MoveToEmailField();
+        }
+        // Kiểm tra nếu đang focus vào email input và người dùng nhấn Tab
+        else if (emailInput != null && emailInput.isFocused && Input.GetKeyDown(KeyCode.Tab))
+        {
+            // Chuyển focus sang password input
+            MoveToPasswordField();
+        }
+        // Kiểm tra nếu đang focus vào password input và người dùng nhấn Enter
+        else if (passwordInput != null && passwordInput.isFocused && Input.GetKeyDown(KeyCode.Return))
+        {
+            // Thực hiện sign up
+            if (signUpButton != null && signUpButton.interactable)
+            {
+                OnSignUpClicked();
+            }
+        }
+    }
+    
+    /// <summary>
+    /// Xử lý khi kết thúc edit username (onEndEdit event)
+    /// </summary>
+    private void OnUsernameEndEdit(string value)
+    {
+        // Không cần xử lý gì đặc biệt ở đây, 
+        // vì Tab key đã được xử lý trong Update()
+    }
+    
+    /// <summary>
+    /// Xử lý khi kết thúc edit email (onEndEdit event)
+    /// </summary>
+    private void OnEmailEndEdit(string value)
+    {
+        // Không cần xử lý gì đặc biệt ở đây, 
+        // vì Tab key đã được xử lý trong Update()
+    }
+    
+    /// <summary>
+    /// Xử lý khi kết thúc edit password (onEndEdit event)
+    /// </summary>
+    private void OnPasswordEndEdit(string value)
+    {
+        // Không cần xử lý gì đặc biệt ở đây, 
+        // vì Tab key đã được xử lý trong Update()
+    }
+    
+    /// <summary>
+    /// Chuyển focus từ username sang email field
+    /// </summary>
+    private void MoveToEmailField()
+    {
+        if (emailInput != null)
+        {
+            emailInput.Select();
+            emailInput.ActivateInputField();
+        }
+    }
+    
+    /// <summary>
+    /// Chuyển focus từ email sang password field
+    /// </summary>
+    private void MoveToPasswordField()
+    {
+        if (passwordInput != null)
+        {
+            passwordInput.Select();
+            passwordInput.ActivateInputField();
+        }
     }
     
     #endregion
