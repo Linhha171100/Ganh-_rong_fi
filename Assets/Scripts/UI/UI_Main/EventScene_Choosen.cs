@@ -74,8 +74,8 @@ public class EventScene_Choosen : MonoBehaviour
     
     private void HandleMouseClick()
     {
-        // Chỉ xử lý khi bấm chuột trái
-        if (Input.GetMouseButtonDown(0))
+        // Chỉ xử lý khi bấm chuột trái và không có animation nào đang chạy
+        if (Input.GetMouseButtonDown(0) && !isCameraMoving && !isPanelAnimating)
         {
             // Tạo ray từ camera theo vị trí chuột
             Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);
@@ -96,6 +96,10 @@ public class EventScene_Choosen : MonoBehaviour
                     OnPlayerBoyClicked_Internal();
                 }
             }
+        }
+        else if (Input.GetMouseButtonDown(0) && (isCameraMoving || isPanelAnimating))
+        {
+            Debug.Log("⏳ Vui lòng chờ animation hoàn thành...");
         }
     }
     
@@ -129,11 +133,8 @@ public class EventScene_Choosen : MonoBehaviour
     {
         Debug.Log(" Player Girl được chọn!");
         
-        // Di chuyển camera đến Girl
+        // Chỉ di chuyển camera, panel sẽ được hiển thị trong MoveCameraToGirl()
         MoveCameraToGirl();
-        
-        // Hiển thị Panel Left, ẩn Panel Right
-        ShowPanelLeft();
         
         // Gọi UnityEvent
         OnPlayerGirlClicked?.Invoke();
@@ -146,11 +147,8 @@ public class EventScene_Choosen : MonoBehaviour
     {
         Debug.Log(" Player Boy được chọn!");
         
-        // Di chuyển camera đến Boy
+        // Chỉ di chuyển camera, panel sẽ được hiển thị trong MoveCameraToBoy()
         MoveCameraToBoy();
-        
-        // Hiển thị Panel Right, ẩn Panel Left
-        ShowPanelRight();
         
         // Gọi UnityEvent
         OnPlayerBoyClicked?.Invoke();
@@ -187,12 +185,26 @@ public class EventScene_Choosen : MonoBehaviour
     /// </summary>
     public void SelectPlayerGirl()
     {
-        OnPlayerGirlClicked_Internal();
+        if (!isCameraMoving && !isPanelAnimating)
+        {
+            OnPlayerGirlClicked_Internal();
+        }
+        else
+        {
+            Debug.Log("⏳ Không thể chọn Girl - animation đang chạy...");
+        }
     }
     
     public void SelectPlayerBoy()
     {
-        OnPlayerBoyClicked_Internal();
+        if (!isCameraMoving && !isPanelAnimating)
+        {
+            OnPlayerBoyClicked_Internal();
+        }
+        else
+        {
+            Debug.Log("⏳ Không thể chọn Boy - animation đang chạy...");
+        }
     }
     
     #region Button Management
@@ -308,7 +320,14 @@ public class EventScene_Choosen : MonoBehaviour
     /// </summary>
     public void OnBackLeftButtonClicked()
     {
-        MoveCameraToNormal();
+        if (!isCameraMoving && !isPanelAnimating)
+        {
+            MoveCameraToNormal();
+        }
+        else
+        {
+            Debug.Log("⏳ Không thể Back - animation đang chạy...");
+        }
     }
     
     /// <summary>
@@ -316,7 +335,14 @@ public class EventScene_Choosen : MonoBehaviour
     /// </summary>
     public void OnBackRightButtonClicked()
     {
-        MoveCameraToNormal();
+        if (!isCameraMoving && !isPanelAnimating)
+        {
+            MoveCameraToNormal();
+        }
+        else
+        {
+            Debug.Log("⏳ Không thể Back - animation đang chạy...");
+        }
     }
     
     /// <summary>
@@ -324,7 +350,14 @@ public class EventScene_Choosen : MonoBehaviour
     /// </summary>
     public void OnSelectGirlButtonClicked()
     {
-        SelectPlayerGirl();
+        if (!isCameraMoving && !isPanelAnimating)
+        {
+            SelectCharacterAndLoadScene("Girl");
+        }
+        else
+        {
+            Debug.Log("⏳ Không thể Select Girl - animation đang chạy...");
+        }
     }
     
     /// <summary>
@@ -332,7 +365,14 @@ public class EventScene_Choosen : MonoBehaviour
     /// </summary>
     public void OnSelectBoyButtonClicked()
     {
-        SelectPlayerBoy();
+        if (!isCameraMoving && !isPanelAnimating)
+        {
+            SelectCharacterAndLoadScene("Boy");
+        }
+        else
+        {
+            Debug.Log("⏳ Không thể Select Boy - animation đang chạy...");
+        }
     }
     
     /// <summary>
@@ -383,9 +423,8 @@ public class EventScene_Choosen : MonoBehaviour
         }
         else
         {
-            MoveCameraToPosition(girlCameraPosition, "Girl");
-            // Hiển thị Panel Left khi camera di chuyển đến Girl
-            ShowPanelLeft();
+            // Bắt đầu sequence: Camera → Panel
+            StartCoroutine(SelectGirlSequence());
         }
     }
     
@@ -401,9 +440,8 @@ public class EventScene_Choosen : MonoBehaviour
         }
         else
         {
-            MoveCameraToPosition(boyCameraPosition, "Boy");
-            // Hiển thị Panel Right khi camera di chuyển đến Boy
-            ShowPanelRight();
+            // Bắt đầu sequence: Camera → Panel
+            StartCoroutine(SelectBoySequence());
         }
     }
     
@@ -412,10 +450,8 @@ public class EventScene_Choosen : MonoBehaviour
     /// </summary>
     public void MoveCameraToNormal()
     {
-        MoveCameraToPosition(normalCameraPosition, "");
-        
-        // Ẩn tất cả panels khi về vị trí ban đầu
-        HideAllPanels();
+        // Bắt đầu sequence: Ẩn Panel → Camera về vị trí ban đầu
+        StartCoroutine(BackToNormalSequence());
     }
     
     /// <summary>
@@ -505,6 +541,30 @@ public class EventScene_Choosen : MonoBehaviour
     }
     
     /// <summary>
+    /// Kiểm tra có animation nào đang chạy không
+    /// </summary>
+    public bool IsAnyAnimationRunning()
+    {
+        return isCameraMoving || isPanelAnimating;
+    }
+    
+    /// <summary>
+    /// Chọn nhân vật và chuyển scene
+    /// </summary>
+    /// <param name="characterType">"Girl" hoặc "Boy"</param>
+    private void SelectCharacterAndLoadScene(string characterType)
+    {
+        // Lưu lựa chọn nhân vật
+        CharacterSpawner.SetSelectedCharacter(characterType);
+        
+        // Log thông tin
+        Debug.Log($"🎮 Đã chọn nhân vật: {characterType}");
+        
+        // Chuyển đến Scene_home_1
+        CharacterSpawner.LoadSceneWithCharacter("Scene_home_1");
+    }
+    
+    /// <summary>
     /// Reset camera về trạng thái ban đầu
     /// </summary>
     [ContextMenu("Reset Camera")]
@@ -578,6 +638,57 @@ public class EventScene_Choosen : MonoBehaviour
         yield return new WaitForSeconds(panelAnimationDuration + 0.5f);
         
         Debug.Log(" Test panel animation hoàn thành!");
+    }
+    
+    /// <summary>
+    /// Sequence đồng bộ: Di chuyển camera đến Girl → Hiển thị Panel Left
+    /// </summary>
+    private IEnumerator SelectGirlSequence()
+    {
+        // Bước 1: Di chuyển camera
+        MoveCameraToPosition(girlCameraPosition, "Girl");
+        
+        // Bước 2: Đợi camera di chuyển xong
+        yield return new WaitWhile(() => isCameraMoving);
+        
+        // Bước 3: Hiển thị Panel Left
+        ShowPanelLeft();
+        
+        Debug.Log("✅ Girl selection sequence hoàn thành");
+    }
+    
+    /// <summary>
+    /// Sequence đồng bộ: Di chuyển camera đến Boy → Hiển thị Panel Right
+    /// </summary>
+    private IEnumerator SelectBoySequence()
+    {
+        // Bước 1: Di chuyển camera
+        MoveCameraToPosition(boyCameraPosition, "Boy");
+        
+        // Bước 2: Đợi camera di chuyển xong
+        yield return new WaitWhile(() => isCameraMoving);
+        
+        // Bước 3: Hiển thị Panel Right
+        ShowPanelRight();
+        
+        Debug.Log("✅ Boy selection sequence hoàn thành");
+    }
+    
+    /// <summary>
+    /// Sequence đồng bộ: Ẩn Panel → Di chuyển camera về vị trí ban đầu
+    /// </summary>
+    private IEnumerator BackToNormalSequence()
+    {
+        // Bước 1: Ẩn tất cả panels trước
+        HideAllPanels();
+        
+        // Bước 2: Đợi panel animation hoàn thành
+        yield return new WaitWhile(() => isPanelAnimating);
+        
+        // Bước 3: Di chuyển camera về vị trí ban đầu
+        MoveCameraToPosition(normalCameraPosition, "");
+        
+        Debug.Log("✅ Back to normal sequence hoàn thành");
     }
     
     #endregion
