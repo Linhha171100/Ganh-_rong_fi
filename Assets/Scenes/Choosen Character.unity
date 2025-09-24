@@ -2540,6 +2540,54 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 97a8923b9315ff645be9d14dc6f41280, type: 3}
+--- !u!1 &642896099
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 642896101}
+  - component: {fileID: 642896100}
+  m_Layer: 0
+  m_Name: CharactorSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &642896100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642896099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9216e1dcfa56d74e9f007507d756120, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerGirlPrefab: {fileID: 2250687933937424977, guid: 5a85a8baca0c82441b975ff34d74f3cb, type: 3}
+  playerBoyPrefab: {fileID: 5343579358620280883, guid: 0c7d8b9fec9cb644d8835573041ca2b1, type: 3}
+  spawnPosition: {x: 100, y: 1.2, z: 120}
+  spawnRotation: {x: 0, y: 0, z: 0}
+--- !u!4 &642896101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 642896099}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1036.9431, y: 360.44748, z: 5.8842344}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &774452613
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4749,3 +4797,4 @@ SceneRoots:
   - {fileID: 352476257}
   - {fileID: 1538046795}
   - {fileID: 159498037}
+  - {fileID: 642896101}
