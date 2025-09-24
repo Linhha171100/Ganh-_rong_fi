@@ -19,58 +19,60 @@ public class LoginPanel : MonoBehaviour
     
     void Start()
     {
-        Debug.Log("LoginPanel Start() called");
+        Debug.Log("LoginPanel Start() đã được gọi");
         
         firebaseManager = FirebaseManager.Instance;
         if (firebaseManager == null)
         {
-            Debug.LogError("FirebaseManager not found! Make sure FirebaseManager is in the scene.");
+            Debug.LogError("Không tìm thấy FirebaseManager! Đảm bảo FirebaseManager có trong scene.");
             ShowStatus("Lỗi: FirebaseManager không tìm thấy!", errorColor);
             return;
         }
         
-        Debug.Log("FirebaseManager found successfully");
+        Debug.Log("Tìm thấy FirebaseManager thành công");
         
         // Gán event listeners
         if (loginButton != null)
         {
             loginButton.onClick.AddListener(OnLoginButtonClicked);
-            Debug.Log("Login button listener added");
+            Debug.Log("Đã thêm listener cho nút đăng nhập");
         }
         else
         {
-            Debug.LogError("Login button is null!");
+            Debug.LogError("Nút đăng nhập là null!");
         }
             
         if (usernameInput != null)
         {
             usernameInput.onValueChanged.AddListener(OnInputChanged);
-            Debug.Log("Username input listener added");
+            // Thêm listener để xử lý phím Tab
+            usernameInput.onEndEdit.AddListener(OnUsernameEndEdit);
+            Debug.Log("Đã thêm listener cho ô nhập tên đăng nhập");
         }
         else
         {
-            Debug.LogError("Username input is null!");
+            Debug.LogError("Ô nhập tên đăng nhập là null!");
         }
             
         if (passwordInput != null)
         {
             passwordInput.onValueChanged.AddListener(OnInputChanged);
-            Debug.Log("Password input listener added");
+            Debug.Log("Đã thêm listener cho ô nhập mật khẩu");
         }
         else
         {
-            Debug.LogError("Password input is null!");
+            Debug.LogError("Ô nhập mật khẩu là null!");
         }
         
         // Đăng ký event từ FirebaseManager
         firebaseManager.OnLoginResult += OnLoginResult;
-        Debug.Log("OnLoginResult event subscribed");
+        Debug.Log("Đã đăng ký sự kiện OnLoginResult");
         
         // Khởi tạo UI
         ClearStatus();
         UpdateLoginButtonState();
         
-        Debug.Log("LoginPanel initialization completed");
+        Debug.Log("Khởi tạo LoginPanel hoàn tất");
     }
     
     void OnDestroy()
@@ -82,7 +84,10 @@ public class LoginPanel : MonoBehaviour
             loginButton.onClick.RemoveListener(OnLoginButtonClicked);
             
         if (usernameInput != null)
+        {
             usernameInput.onValueChanged.RemoveListener(OnInputChanged);
+            usernameInput.onEndEdit.RemoveListener(OnUsernameEndEdit);
+        }
             
         if (passwordInput != null)
             passwordInput.onValueChanged.RemoveListener(OnInputChanged);
@@ -95,7 +100,7 @@ public class LoginPanel : MonoBehaviour
     {
         if (firebaseManager == null) 
         {
-            Debug.LogError("FirebaseManager is null!");
+            Debug.LogError("FirebaseManager là null!");
             ShowStatus("Lỗi: FirebaseManager không tìm thấy!", errorColor);
             return;
         }
@@ -103,7 +108,7 @@ public class LoginPanel : MonoBehaviour
         string username = usernameInput != null ? usernameInput.text.Trim() : "";
         string password = passwordInput != null ? passwordInput.text : "";
         
-        Debug.Log($"Attempting login with username: '{username}' and password length: {password.Length}");
+        Debug.Log($"Đang thử đăng nhập với tên đăng nhập: '{username}' và độ dài mật khẩu: {password.Length}");
         
         // Kiểm tra input
         if (string.IsNullOrEmpty(username))
@@ -118,13 +123,13 @@ public class LoginPanel : MonoBehaviour
             return;
         }
         
-        // Disable button và hiển thị trạng thái đang xử lý
+        // Vô hiệu hóa nút và hiển thị trạng thái đang xử lý
         SetLoginButtonState(false);
         ShowStatus("Đang đăng nhập...", warningColor);
         
-        Debug.Log("Calling FirebaseManager.LoginWithUsername...");
+        Debug.Log("Đang gọi FirebaseManager.LoginWithUsername...");
         
-        // Gọi Firebase login với username
+        // Gọi Firebase đăng nhập với tên đăng nhập
         firebaseManager.LoginWithUsername(username, password);
     }
     
@@ -133,13 +138,13 @@ public class LoginPanel : MonoBehaviour
     /// </summary>
     private void OnLoginResult(bool success, string message)
     {
-        Debug.Log($"Login result received - Success: {success}, Message: {message}");
+        Debug.Log($"Nhận kết quả đăng nhập - Thành công: {success}, Thông báo: {message}");
         
         if (success)
         {
             ShowStatus(message, successColor);
             // Có thể chuyển sang scene game hoặc panel khác ở đây
-            Debug.Log("Login successful, redirecting to game...");
+            Debug.Log("Đăng nhập thành công, đang chuyển hướng đến game...");
             
             // TODO: Chuyển sang scene game hoặc panel khác
             // SceneManager.LoadScene("GameScene");
@@ -148,7 +153,7 @@ public class LoginPanel : MonoBehaviour
         {
             ShowStatus(message, errorColor);
             SetLoginButtonState(true);
-            Debug.LogError($"Login failed: {message}");
+            Debug.LogError($"Đăng nhập thất bại: {message}");
         }
     }
     
@@ -162,7 +167,51 @@ public class LoginPanel : MonoBehaviour
     }
     
     /// <summary>
-    /// Cập nhật trạng thái button login
+    /// Update để xử lý phím Tab
+    /// </summary>
+    void Update()
+    {
+        // Kiểm tra nếu đang focus vào ô nhập tên đăng nhập và người dùng nhấn Tab
+        if (usernameInput != null && usernameInput.isFocused && Input.GetKeyDown(KeyCode.Tab))
+        {
+            // Chuyển focus sang ô nhập mật khẩu
+            MoveToPasswordField();
+        }
+        
+        // Kiểm tra nếu đang focus vào ô nhập mật khẩu và người dùng nhấn Enter
+        if (passwordInput != null && passwordInput.isFocused && Input.GetKeyDown(KeyCode.Return))
+        {
+            // Thực hiện đăng nhập
+            if (loginButton != null && loginButton.interactable)
+            {
+                OnLoginButtonClicked();
+            }
+        }
+    }
+    
+    /// <summary>
+    /// Xử lý khi kết thúc chỉnh sửa tên đăng nhập (sự kiện onEndEdit)
+    /// </summary>
+    private void OnUsernameEndEdit(string value)
+    {
+        // Không cần xử lý gì đặc biệt ở đây, 
+        // vì phím Tab đã được xử lý trong Update()
+    }
+    
+    /// <summary>
+    /// Chuyển focus từ ô tên đăng nhập sang ô mật khẩu
+    /// </summary>
+    private void MoveToPasswordField()
+    {
+        if (passwordInput != null)
+        {
+            passwordInput.Select();
+            passwordInput.ActivateInputField();
+        }
+    }
+    
+    /// <summary>
+    /// Cập nhật trạng thái nút đăng nhập
     /// </summary>
     private void UpdateLoginButtonState()
     {
@@ -173,7 +222,7 @@ public class LoginPanel : MonoBehaviour
     }
     
     /// <summary>
-    /// Set trạng thái button login
+    /// Thiết lập trạng thái nút đăng nhập
     /// </summary>
     private void SetLoginButtonState(bool interactable)
     {
@@ -182,7 +231,7 @@ public class LoginPanel : MonoBehaviour
     }
     
     /// <summary>
-    /// Hiển thị status text
+    /// Hiển thị văn bản trạng thái
     /// </summary>
     private void ShowStatus(string message, Color color)
     {
@@ -194,7 +243,7 @@ public class LoginPanel : MonoBehaviour
     }
     
     /// <summary>
-    /// Xóa status text
+    /// Xóa văn bản trạng thái
     /// </summary>
     private void ClearStatus()
     {
@@ -205,7 +254,7 @@ public class LoginPanel : MonoBehaviour
     }
     
     /// <summary>
-    /// Kiểm tra email format
+    /// Kiểm tra định dạng email
     /// </summary>
     private bool IsValidEmail(string email)
     {
@@ -221,7 +270,7 @@ public class LoginPanel : MonoBehaviour
     }
     
     /// <summary>
-    /// Reset form về trạng thái ban đầu
+    /// Đặt lại form về trạng thái ban đầu
     /// </summary>
     public void ResetForm()
     {
@@ -236,48 +285,48 @@ public class LoginPanel : MonoBehaviour
     }
     
     /// <summary>
-    /// Test method để kiểm tra Firebase connection
+    /// Phương thức kiểm tra để thử kết nối Firebase
     /// </summary>
-    [ContextMenu("Test Firebase Connection")]
+    [ContextMenu("Kiểm tra kết nối Firebase")]
     public void TestFirebaseConnection()
     {
         if (firebaseManager == null)
         {
-            Debug.LogError("FirebaseManager is null!");
+            Debug.LogError("FirebaseManager là null!");
             ShowStatus("FirebaseManager không tìm thấy!", errorColor);
             return;
         }
         
-        Debug.Log("Testing Firebase connection...");
-        ShowStatus("Đang test Firebase connection...", warningColor);
+        Debug.Log("Đang kiểm tra kết nối Firebase...");
+        ShowStatus("Đang kiểm tra kết nối Firebase...", warningColor);
         
-        // Gọi test method từ FirebaseManager
+        // Gọi phương thức kiểm tra từ FirebaseManager
         firebaseManager.TestFirebaseConnection();
     }
     
     /// <summary>
-    /// Test method để kiểm tra username availability
+    /// Phương thức kiểm tra để thử kiểm tra tính khả dụng của tên đăng nhập
     /// </summary>
-    [ContextMenu("Test Username Check")]
+    [ContextMenu("Kiểm tra tên đăng nhập")]
     public async void TestUsernameCheck()
     {
         if (firebaseManager == null)
         {
-            Debug.LogError("FirebaseManager is null!");
+            Debug.LogError("FirebaseManager là null!");
             return;
         }
         
         string testUsername = "testuser123";
-        Debug.Log($"Testing username check for: {testUsername}");
+        Debug.Log($"Đang kiểm tra tên đăng nhập: {testUsername}");
         
         try
         {
             bool exists = await firebaseManager.CheckUsernameExists(testUsername);
-            Debug.Log($"Username '{testUsername}' exists: {exists}");
+            Debug.Log($"Tên đăng nhập '{testUsername}' tồn tại: {exists}");
         }
         catch (System.Exception e)
         {
-            Debug.LogError($"Error testing username check: {e.Message}");
+            Debug.LogError($"Lỗi khi kiểm tra tên đăng nhập: {e.Message}");
         }
     }
 }
