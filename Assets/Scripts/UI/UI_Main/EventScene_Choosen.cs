@@ -220,7 +220,7 @@ public class EventScene_Choosen : MonoBehaviour
         // Setup Select buttons  
         SetupSelectButtons();
         
-        Debug.Log("✅ Button Events đã được thiết lập");
+        
     }
     
     /// <summary>
@@ -326,7 +326,7 @@ public class EventScene_Choosen : MonoBehaviour
         }
         else
         {
-            Debug.Log("⏳ Không thể Back - animation đang chạy...");
+       
         }
     }
     
@@ -341,7 +341,7 @@ public class EventScene_Choosen : MonoBehaviour
         }
         else
         {
-            Debug.Log("⏳ Không thể Back - animation đang chạy...");
+            Debug.Log(" Không thể Back - animation đang chạy...");
         }
     }
     
@@ -356,7 +356,7 @@ public class EventScene_Choosen : MonoBehaviour
         }
         else
         {
-            Debug.Log("⏳ Không thể Select Girl - animation đang chạy...");
+            Debug.Log(" Không thể Select Girl - animation đang chạy...");
         }
     }
     
@@ -371,7 +371,7 @@ public class EventScene_Choosen : MonoBehaviour
         }
         else
         {
-            Debug.Log("⏳ Không thể Select Boy - animation đang chạy...");
+            Debug.Log(" Không thể Select Boy - animation đang chạy...");
         }
     }
     
@@ -671,7 +671,7 @@ public class EventScene_Choosen : MonoBehaviour
         // Bước 3: Hiển thị Panel Right
         ShowPanelRight();
         
-        Debug.Log("✅ Boy selection sequence hoàn thành");
+        Debug.Log("Boy selection sequence hoàn thành");
     }
     
     /// <summary>
@@ -819,7 +819,7 @@ public class EventScene_Choosen : MonoBehaviour
             }
             
             panelRight.transform.localScale = originalScale;
-            Debug.Log("✅ Panel Right đã hiển thị với animation");
+            Debug.Log(" Panel Right đã hiển thị với animation");
         }
         
         isPanelAnimating = false;

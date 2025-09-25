@@ -1,0 +1,31 @@
+{
+"canvas":{"width":17912,"height":27778},
+"pngdata":{
+	"root/":
+	[
+		{"pngname":"1","id":502,"index":22,"x":3795,"y":9161.5,"width":900,"height":889},
+		{"pngname":"2","id":501,"index":21,"x":6139,"y":9172,"width":868,"height":868},
+		{"pngname":"3","id":500,"index":20,"x":4938,"y":9161,"width":878,"height":868},
+		{"pngname":"4","id":466,"index":19,"x":10066,"y":9426,"width":382,"height":382},
+		{"pngname":"5","id":499,"index":18,"x":8467.5,"y":9198.5,"width":1863,"height":921},
+		{"pngname":"6","id":498,"index":17,"x":12569,"y":9431.5,"width":3588,"height":519},
+		{"pngname":"7","id":497,"index":16,"x":10520.5,"y":13405,"width":5693,"height":5546},
+		{"pngname":"8","id":495,"index":15,"x":13982,"y":13506,"width":742,"height":5726},
+		{"pngname":"9","id":496,"index":14,"x":5234.5,"y":13135.5,"width":4499,"height":5875},
+		{"pngname":"10","id":503,"index":13,"x":9446,"y":23204.5,"width":1450,"height":3027},
+		{"pngname":"11","id":504,"index":12,"x":13854,"y":18882,"width":1080,"height":1132},
+		{"pngname":"12","id":505,"index":11,"x":12525.5,"y":18903,"width":1069,"height":1132},
+		{"pngname":"13","id":506,"index":10,"x":11192.5,"y":18929.5,"width":1069,"height":1143},
+		{"pngname":"14","id":507,"index":9,"x":13891,"y":17511,"width":1090,"height":1164},
+		{"pngname":"15","id":508,"index":8,"x":12483,"y":17511,"width":1090,"height":1164},
+		{"pngname":"16","id":509,"index":7,"x":11213,"y":17564,"width":1090,"height":1164},
+		{"pngname":"17","id":510,"index":6,"x":12367,"y":21538,"width":370,"height":370},
+		{"pngname":"18","id":171,"index":5,"x":12451.5,"y":23200,"width":3695,"height":2128},
+		{"pngname":"19","id":172,"index":4,"x":11784.5,"y":24792.5,"width":2277,"height":593},
+		{"pngname":"20","id":173,"index":3,"x":13509,"y":21466,"width":1188,"height":614},
+		{"pngname":"21","id":174,"index":2,"x":13510,"y":20289,"width":1472,"height":520},
+		{"pngname":"22","id":511,"index":1,"x":11287,"y":21496,"width":836,"height":836},
+		{"pngname":"23","id":512,"index":0,"x":5233,"y":21739,"width":5704,"height":7228}
+	]
+}
+}
