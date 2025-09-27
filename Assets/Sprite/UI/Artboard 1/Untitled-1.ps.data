@@ -1,0 +1,28 @@
+{
+"canvas":{"width":5625,"height":3705},
+"pngdata":{
+	"root/":
+	[
+		{"pngname":"41","id":837,"index":19,"x":4497.5,"y":934,"width":1057,"height":1208},
+		{"pngname":"42","id":835,"index":18,"x":4748.5,"y":2180.5,"width":257,"height":213},
+		{"pngname":"43","id":833,"index":17,"x":4358,"y":1887.5,"width":524,"height":519},
+		{"pngname":"44","id":831,"index":16,"x":3515.5,"y":1272.5,"width":65,"height":65},
+		{"pngname":"45","id":829,"index":15,"x":3603.5,"y":1403.5,"width":403,"height":107},
+		{"pngname":"46","id":827,"index":14,"x":3604,"y":1537.5,"width":404,"height":107},
+		{"pngname":"47","id":825,"index":13,"x":2811.5,"y":1109,"width":837,"height":56},
+		{"pngname":"48","id":823,"index":12,"x":2812.5,"y":1210,"width":881,"height":66},
+		{"pngname":"49","id":821,"index":11,"x":2790,"y":1334,"width":880,"height":66},
+		{"pngname":"50","id":819,"index":10,"x":2812,"y":1456.5,"width":836,"height":55},
+		{"pngname":"51","id":817,"index":9,"x":2779.5,"y":1630,"width":995,"height":140},
+		{"pngname":"52","id":813,"index":8,"x":908.000000000001,"y":2258.5,"width":994,"height":139},
+		{"pngname":"53","id":811,"index":7,"x":908.000000000001,"y":2005,"width":994,"height":138},
+		{"pngname":"54","id":805,"index":6,"x":3276.5,"y":729.5,"width":323,"height":279},
+		{"pngname":"55","id":801,"index":5,"x":1575.5,"y":814,"width":1567,"height":428},
+		{"pngname":"56","id":809,"index":4,"x":986.500000000001,"y":363,"width":293,"height":290},
+		{"pngname":"57","id":797,"index":3,"x":1641,"y":1537.5,"width":472,"height":473},
+		{"pngname":"58","id":793,"index":2,"x":2012,"y":2327.5,"width":270,"height":265},
+		{"pngname":"59","id":789,"index":1,"x":1666.5,"y":2327.5,"width":265,"height":265},
+		{"pngname":"60","id":795,"index":0,"x":3168,"y":2327.5,"width":1818,"height":783}
+	]
+}
+}

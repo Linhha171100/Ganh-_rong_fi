@@ -139,5 +139,63 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1197096661595382744, guid: 796e85a7622adb04697c2d35bbc562c2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 751639821532191291}
+    - targetCorrespondingSourceObject: {fileID: -7046613062614526147, guid: 796e85a7622adb04697c2d35bbc562c2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8182953190569395005}
   m_SourcePrefab: {fileID: 100100000, guid: 796e85a7622adb04697c2d35bbc562c2, type: 3}
+--- !u!1 &4635621648263661917 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1197096661595382744, guid: 796e85a7622adb04697c2d35bbc562c2, type: 3}
+  m_PrefabInstance: {fileID: 5821456973520906885}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &751639821532191291
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4635621648263661917}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.4613345, y: 24.315308, z: 1.9954133}
+  m_Center: {x: -0.00012207033, y: 0.005578995, z: 0.0000001192093}
+--- !u!1 &5691598332432285112 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -7046613062614526147, guid: 796e85a7622adb04697c2d35bbc562c2, type: 3}
+  m_PrefabInstance: {fileID: 5821456973520906885}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &8182953190569395005
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5691598332432285112}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.1746483, y: 0.9600258, z: 2.1746547}
+  m_Center: {x: 0.000020980835, y: -0.05258107, z: -0.0000038146973}

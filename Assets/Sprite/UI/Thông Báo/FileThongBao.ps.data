@@ -1,0 +1,12 @@
+{
+"canvas":{"width":8000,"height":4500},
+"pngdata":{
+	"root/":
+	[
+		{"pngname":"Continue","id":134,"index":3,"x":5079,"y":1389.5,"width":384,"height":155},
+		{"pngname":"Chat","id":133,"index":2,"x":3804.5,"y":1319.5,"width":1901,"height":653},
+		{"pngname":"Exit","id":132,"index":1,"x":5331.5,"y":2973,"width":263,"height":264},
+		{"pngname":"Thongbao","id":131,"index":0,"x":3781,"y":2504,"width":2438,"height":1818}
+	]
+}
+}

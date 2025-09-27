@@ -1,5 +1,7 @@
 
 //using UnityEditor.VersionControl;
+using System.Collections;
+using System.Collections.Generic;
 using Fusion;
 using TMPro.Examples;
 using UnityEngine;
@@ -35,7 +37,8 @@ namespace stater.ThirdPersonCharacter
         bool inputJump;
         bool inputCrouch;
         bool inputSprint;
-        bool inputTake;
+        private bool inputTake;
+        private bool inputInteract;
 
         Animator animator;
         CharacterController cc;
@@ -43,6 +46,26 @@ namespace stater.ThirdPersonCharacter
         public float takeRange = 1f;
 
         private GameObject targetObject = null;
+
+        [Header("NPC Interaction")]
+        [SerializeField] private KeyCode interactionKey = KeyCode.F;
+        [SerializeField] private TutorialManager tutorialManager;
+        [SerializeField] private GameObject interactionPrompt; // UI hiển thị "Press F to interact"
+
+        [SerializeField] private GameObject interactionPromptE; // UI hiển thị "Press E to interact"
+
+        [SerializeField] private GameObject interactionPromptArrow; // UI hiển thị "Press W,A,S,D to move"
+
+        [SerializeField] private GameObject interactionPromptMouse; // UI hiển thị "Hold ALT  Button to interact"
+
+        [SerializeField] private GameObject interactionPromptSIRO; // UI hiển thị 
+        
+        private string currentNPCTag = null;
+        private bool isNearNPC = false;
+        
+        // Ganh Rong interaction
+        private bool isNearGanhRong = false;
+        private string currentGanhRongTag = null;
 
 
         // Biến lưu vị trí trước đó để tính quãng đường di chuyển
@@ -75,6 +98,25 @@ namespace stater.ThirdPersonCharacter
 
             if (animator == null)
                 Debug.LogWarning("Hey buddy, you don't have the Animator component in your player. Without it, the animations won't work.");
+                
+            // Validation cho TutorialManager
+            if (tutorialManager == null)
+            {
+                Debug.LogWarning("[Charactor_Controller] ⚠️ TutorialManager chưa được gán! Hãy kéo TutorialManager GameObject vào field trong Inspector.");
+            }
+            else
+            {
+                Debug.Log("[Charactor_Controller] ✓ TutorialManager đã được kết nối.");
+            }
+            
+            // Hiển thị prompt arrow trong 5 giây khi bắt đầu game
+            StartCoroutine(ShowMovementPromptOnStart());
+            
+            // Hiển thị prompt mouse sau 20 giây
+            StartCoroutine(ShowMousePromptMouse());
+            
+            // Hiển thị prompt SIRO sau 11 giây, trong 5 giây rồi tắt
+            StartCoroutine(ShowSIROPromptAfter11s());
         }
 
 
@@ -89,7 +131,22 @@ namespace stater.ThirdPersonCharacter
 
             inputCrouch = Input.GetKeyDown(KeyCode.LeftControl) || Input.GetKeyDown(KeyCode.JoystickButton1);
             inputTake = Input.GetKeyDown(KeyCode.E);
+            inputInteract = Input.GetKeyDown(interactionKey);
+            
+            // Debug input detection
+            if (inputInteract)
+            {
+                Debug.Log($"[Charactor_Controller] F key pressed! isNearNPC: {isNearNPC}");
+            }
+            
+            if (inputTake)
+            {
+                Debug.Log($"[Charactor_Controller] E key pressed! isNearGanhRong: {isNearGanhRong}");
+            }
+            
             CheckForNearbyObjects();
+            CheckForNearbyNPC();
+            CheckForNearbyGanhRong();
 
             // Gọi hàm trừ năng lượng khi di chuyển
             ConsumeEnergyByDistance();
@@ -235,6 +292,319 @@ namespace stater.ThirdPersonCharacter
         }
 
         // funtion Next to level
+
+        #region Movement Prompt Coroutine
+        System.Collections.IEnumerator ShowMovementPromptOnStart()
+        {
+            Debug.Log("[Charactor_Controller]  Hiển thị hướng dẫn di chuyển trong 5 giây...");
+            
+            // Hiển thị prompt arrow
+            if (interactionPromptArrow != null)
+            {
+                interactionPromptArrow.SetActive(true);
+                Debug.Log("[Charactor_Controller] ✓ Đã hiển thị prompt: Press W,A,S,D to move");
+            }
+            else
+            {
+                Debug.LogWarning("[Charactor_Controller]  interactionPromptArrow chưa được gán!");
+            }
+            
+            // Chờ 5 giây
+            yield return new WaitForSeconds(5f);
+            
+            // Ẩn prompt arrow
+            if (interactionPromptArrow != null)
+            {
+                interactionPromptArrow.SetActive(false);
+                Debug.Log("[Charactor_Controller] ✓ Đã ẩn prompt di chuyển sau 5 giây");
+            }
+        }
+        
+        System.Collections.IEnumerator ShowMousePromptMouse()
+        {
+            Debug.Log("[Charactor_Controller]  Chờ 20 giây để hiển thị hướng dẫn mouse...");
+            
+            // Chờ 20 giây
+            yield return new WaitForSeconds(10f);
+            
+            // Hiển thị prompt mouse
+            if (interactionPromptMouse != null)
+            {
+                interactionPromptMouse.SetActive(true);
+                Debug.Log("[Charactor_Controller] ✓ Đã hiển thị prompt: Hold ALT Button to interact");
+            }
+            else
+            {
+                Debug.LogWarning("[Charactor_Controller]  interactionPromptMouse chưa được gán!");
+            }
+            
+            yield return new WaitForSeconds(5f);
+            
+            // Ẩn prompt arrow
+            if (interactionPromptMouse != null)
+            {
+                interactionPromptMouse.SetActive(false);
+                Debug.Log("[Charactor_Controller] ✓ Đã ẩn prompt di chuyển sau 5 giây");
+            }
+        }
+        
+        System.Collections.IEnumerator ShowSIROPromptAfter11s()
+        {
+            Debug.Log("[Charactor_Controller] 👤 Chờ 11 giây để hiển thị hướng dẫn SIRO...");
+            
+            // Chờ 11 giây
+            yield return new WaitForSeconds(15f);
+            
+            // Hiển thị prompt SIRO
+            if (interactionPromptSIRO != null)
+            {
+                interactionPromptSIRO.SetActive(true);
+                Debug.Log("[Charactor_Controller] ✓ Đã hiển thị prompt SIRO sau 11 giây");
+            }
+            else
+            {
+                Debug.LogWarning("[Charactor_Controller]  interactionPromptSIRO chưa được gán!");
+            }
+            
+            // Chờ 5 giây rồi ẩn
+            yield return new WaitForSeconds(15f);
+            
+            // Ẩn prompt SIRO
+            if (interactionPromptSIRO != null)
+            {
+                interactionPromptSIRO.SetActive(false);
+                Debug.Log("[Charactor_Controller] ✓ Đã ẩn prompt SIRO sau 5 giây hiển thị");
+            }
+        }
+        #endregion
+
+        #region NPC Interaction Methods
+        void CheckForNearbyNPC()
+        {
+            if (isNearNPC && inputInteract)
+            {
+                Debug.Log($"[Charactor_Controller] ✓ Nhấn F - Hiển thị tutorial cho NPC: {currentNPCTag}");
+                ShowTutorialPanel();
+            }
+        }
+        
+        void CheckForNearbyGanhRong()
+        {
+            if (isNearGanhRong && inputTake)
+            {
+                Debug.Log($"[Charactor_Controller] ✓ Nhấn E - Tương tác với Ganh Rong: {currentGanhRongTag}");
+                InteractWithGanhRong();
+            }
+        }
+
+        void ShowTutorialPanel()
+        {
+            if (tutorialManager == null)
+            {
+                Debug.LogError("[Charactor_Controller]  TutorialManager chưa được gán!");
+                return;
+            }
+            
+            if (string.IsNullOrEmpty(currentNPCTag))
+            {
+                Debug.LogError("[Charactor_Controller]  Không có NPC tag!");
+                return;
+            }
+            
+            // Hiển thị tutorial
+            tutorialManager.ShowTutorialByTag(currentNPCTag);
+            
+            // Ẩn interaction prompt
+            if (interactionPrompt != null)
+            {
+                interactionPrompt.SetActive(false);
+            }
+        }
+        
+        void InteractWithGanhRong()
+        {
+            Debug.Log($"[Charactor_Controller] ✓ Tương tác với Ganh Rong: {currentGanhRongTag}");
+            
+            // Ẩn prompt E
+            if (interactionPromptE != null)
+            {
+                interactionPromptE.SetActive(false);
+            }
+            
+            // TODO: Thêm logic tương tác với Ganh Rong ở đây
+            // Ví dụ: mở inventory, pickup items, etc.
+            HandleGanhRongInteraction();
+        }
+        
+        void HandleGanhRongInteraction()
+        {
+            // Logic xử lý tương tác với Ganh Rong
+            Debug.Log("[Charactor_Controller]  Mở Ganh Rong - Hiển thị inventory/items");
+            
+            // TODO: Thêm code specific cho Ganh Rong ở đây
+            // Ví dụ:
+            // - Mở UI inventory
+            // - Hiển thị items có thể lấy
+            // - Trigger animation pickup
+            // - Play sound effects
+        }
+
+        // Phương thức để NPC gọi từ bên ngoài
+        public void InteractWithNPC()
+        {
+            ShowTutorialPanel();
+        }
+
+        // Collision detection methods for NPC interaction
+        private void OnTriggerEnter(Collider other)
+        {
+            Debug.Log($"[Charactor_Controller] Va chạm với: {other.name} (Tag: {other.tag})");
+            
+            // Kiểm tra tag NPC
+            if (other.tag.StartsWith("NPC_"))
+            {
+                isNearNPC = true;
+                currentNPCTag = other.tag;
+                Debug.Log($"[Charactor_Controller] ✓ Gần NPC '{other.tag}' - Nhấn F để tương tác");
+                
+                // Hiển thị prompt F
+                if (interactionPrompt != null)
+                {
+                    interactionPrompt.SetActive(true);
+                }
+            }
+            // Kiểm tra tag Ganh_Rong
+            else if (other.CompareTag("Ganh_Rong"))
+            {
+                isNearGanhRong = true;
+                currentGanhRongTag = other.tag;
+                Debug.Log($"[Charactor_Controller] ✓ Gần Ganh Rong '{other.tag}' - Nhấn E để tương tác");
+                
+                // Hiển thị prompt E
+                if (interactionPromptE != null)
+                {
+                    interactionPromptE.SetActive(true);
+                }
+            }
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            Debug.Log($"[Charactor_Controller] Rời khỏi: {other.name} (Tag: {other.tag})");
+            
+            // Kiểm tra rời NPC
+            if (other.tag.StartsWith("NPC_") && currentNPCTag == other.tag)
+            {
+                isNearNPC = false;
+                currentNPCTag = null;
+                Debug.Log($"[Charactor_Controller] ✓ Rời khỏi NPC '{other.tag}'");
+                
+                // Ẩn prompt F
+                if (interactionPrompt != null)
+                {
+                    interactionPrompt.SetActive(false);
+                }
+                
+                // Đóng tutorial
+                if (tutorialManager != null)
+                {
+                    tutorialManager.HideTutorial();
+                }
+            }
+            // Kiểm tra rời Ganh_Rong
+            else if (other.CompareTag("Ganh_Rong") && currentGanhRongTag == other.tag)
+            {
+                isNearGanhRong = false;
+                currentGanhRongTag = null;
+                Debug.Log($"[Charactor_Controller] ✓ Rời khỏi Ganh Rong '{other.tag}'");
+                
+                // Ẩn prompt E
+                if (interactionPromptE != null)
+                {
+                    interactionPromptE.SetActive(false);
+                }
+            }
+        }
+
+
+        // Public methods for tag-based NPC system
+        public bool IsNearAnyNPC()
+        {
+            return isNearNPC && !string.IsNullOrEmpty(currentNPCTag);
+        }
+        
+        public string GetCurrentNPCTag()
+        {
+            return currentNPCTag;
+        }
+        
+        // Public methods for Ganh Rong system
+        public bool IsNearGanhRong()
+        {
+            return isNearGanhRong && !string.IsNullOrEmpty(currentGanhRongTag);
+        }
+        
+        public string GetCurrentGanhRongTag()
+        {
+            return currentGanhRongTag;
+        }
+
+        [ContextMenu("Test Tutorial NPC_SIRO")]
+        void TestTutorialSiro()
+        {
+            if (tutorialManager != null)
+            {
+                tutorialManager.ShowTutorialByTag("NPC_SIRO");
+            }
+        }
+        
+        [ContextMenu("Test Ganh Rong Interaction")]
+        void TestGanhRongInteraction()
+        {
+            Debug.Log("[Charactor_Controller] Testing Ganh Rong interaction...");
+            
+            // Giả lập va chạm với Ganh Rong
+            isNearGanhRong = true;
+            currentGanhRongTag = "Ganh_Rong";
+            
+            // Test interaction
+            InteractWithGanhRong();
+        }
+        
+        [ContextMenu("Debug Interaction State")]
+        void DebugInteractionState()
+        {
+            Debug.Log($"[Charactor_Controller] ========== INTERACTION STATE ==========");
+            Debug.Log($"[Charactor_Controller] NPC: isNear={isNearNPC}, tag='{currentNPCTag}'");
+            Debug.Log($"[Charactor_Controller] Ganh Rong: isNear={isNearGanhRong}, tag='{currentGanhRongTag}'");
+            Debug.Log($"[Charactor_Controller] Prompts: F={interactionPrompt?.activeSelf}, E={interactionPromptE?.activeSelf}");
+            Debug.Log($"[Charactor_Controller] Movement Arrow: {interactionPromptArrow?.activeSelf}");
+            Debug.Log($"[Charactor_Controller] Mouse Prompt: {interactionPromptMouse?.activeSelf}");
+            Debug.Log($"[Charactor_Controller] SIRO Prompt: {interactionPromptSIRO?.activeSelf}");
+            Debug.Log($"[Charactor_Controller] ========================================");
+        }
+        
+        [ContextMenu("Test Movement Prompt")]
+        void TestMovementPrompt()
+        {
+            Debug.Log("[Charactor_Controller] Testing movement prompt for 5 seconds...");
+            StartCoroutine(ShowMovementPromptOnStart());
+        }
+        
+        [ContextMenu("Test Mouse Prompt")]
+        void TestMousePrompt()
+        {
+            Debug.Log("[Charactor_Controller] Testing mouse prompt after 20 seconds...");
+            StartCoroutine(ShowMousePromptMouse());
+        }
+        
+        [ContextMenu("Test SIRO Prompt")]
+        void TestSIROPrompt()
+        {
+            Debug.Log("[Charactor_Controller] Testing SIRO prompt: 11s delay + 5s display...");
+            StartCoroutine(ShowSIROPromptAfter11s());
+        }
+        #endregion
        
     }
 }

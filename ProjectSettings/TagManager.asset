@@ -8,6 +8,10 @@ TagManager:
   - object
   - Cart
   - PlayerSpawn
+  - NPC_SIRO
+  - NPC_MERCHANT
+  - NPC_GUARD
+  - Ganh_Rong
   layers:
   - Default
   - TransparentFX

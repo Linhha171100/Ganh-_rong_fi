@@ -71,7 +71,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Main_Texture:
-        m_Texture: {fileID: 2800000, guid: 7f2887e80f99ea4478e9233c7512d588, type: 3}
+        m_Texture: {fileID: 2800000, guid: 05740b417fedc05479a00cdd3716c30b, type: 3}
         m_Scale: {x: 1.02, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -130,10 +130,10 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _LightAzimuth: 243
+    - _LightAzimuth: 232
     - _LightElevation: 61.8
     - _Metallic: 0
-    - _NormalIntensity: 0
+    - _NormalIntensity: 0.16
     - _OcclusionStrength: 1
     - _Offset: 0
     - _Parallax: 0.005
@@ -141,7 +141,7 @@ Material:
     - _ReadMask: 255
     - _ReceiveShadows: 1
     - _RimOutput: 0.544
-    - _ShadingFalloff: 0.353
+    - _ShadingFalloff: 0.416
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1

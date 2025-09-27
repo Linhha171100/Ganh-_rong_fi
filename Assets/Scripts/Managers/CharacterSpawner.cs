@@ -45,7 +45,7 @@ public class CharacterSpawner : MonoBehaviour
         PlayerPrefs.SetString("SelectedCharacter", characterType);
         PlayerPrefs.Save();
         
-        Debug.Log($"✅ Đã lưu lựa chọn nhân vật: {characterType}");
+        Debug.Log($" Đã lưu lựa chọn nhân vật: {characterType}");
     }
     
     /// <summary>
@@ -54,7 +54,7 @@ public class CharacterSpawner : MonoBehaviour
     public static void LoadSelectedCharacter()
     {
         SelectedCharacterType = PlayerPrefs.GetString("SelectedCharacter", "");
-        Debug.Log($"📖 Đã tải lựa chọn nhân vật: {SelectedCharacterType}");
+        Debug.Log($"Đã tải lựa chọn nhân vật: {SelectedCharacterType}");
     }
     
     /// <summary>
@@ -64,7 +64,7 @@ public class CharacterSpawner : MonoBehaviour
     {
         if (string.IsNullOrEmpty(SelectedCharacterType))
         {
-            Debug.LogError("❌ Chưa chọn nhân vật!");
+            Debug.LogError(" Chưa chọn nhân vật!");
             return;
         }
         
@@ -85,13 +85,13 @@ public class CharacterSpawner : MonoBehaviour
                 prefabToSpawn = playerBoyPrefab;
                 break;
             default:
-                Debug.LogError($"❌ Loại nhân vật không hợp lệ: {SelectedCharacterType}");
+                Debug.LogError($" Loại nhân vật không hợp lệ: {SelectedCharacterType}");
                 return;
         }
         
         if (prefabToSpawn == null)
         {
-            Debug.LogError($"❌ Prefab cho {SelectedCharacterType} chưa được assign!");
+            Debug.LogError($" Prefab cho {SelectedCharacterType} chưa được assign!");
             return;
         }
         
@@ -102,7 +102,7 @@ public class CharacterSpawner : MonoBehaviour
         CurrentCharacter = Instantiate(prefabToSpawn, worldSpawnPosition, worldSpawnRotation);
         CurrentCharacter.name = $"Player_{SelectedCharacterType}";
         
-        Debug.Log($"✅ Đã tạo nhân vật {SelectedCharacterType} tại vị trí {worldSpawnPosition}");
+        Debug.Log($" Đã tạo nhân vật {SelectedCharacterType} tại vị trí {worldSpawnPosition}");
     }
     
     /// <summary>
@@ -113,11 +113,11 @@ public class CharacterSpawner : MonoBehaviour
     {
         if (string.IsNullOrEmpty(SelectedCharacterType))
         {
-            Debug.LogError("❌ Chưa chọn nhân vật!");
+            Debug.LogError(" Chưa chọn nhân vật!");
             return;
         }
         
-        Debug.Log($"🚀 Chuyển đến scene {sceneName} với nhân vật {SelectedCharacterType}");
+        Debug.Log($" Chuyển đến scene {sceneName} với nhân vật {SelectedCharacterType}");
         SceneManager.LoadScene(sceneName);
     }
     
@@ -175,6 +175,6 @@ public class CharacterSpawner : MonoBehaviour
             CurrentCharacter = null;
         }
         
-        Debug.Log("🗑️ Đã xóa dữ liệu nhân vật");
+        Debug.Log(" Đã xóa dữ liệu nhân vật");
     }
 }

@@ -1,0 +1,20 @@
+{
+"canvas":{"width":4992,"height":3128},
+"pngdata":{
+	"root/":
+	[
+		{"pngname":"31","id":591,"index":11,"x":3761.5,"y":2311,"width":441,"height":440},
+		{"pngname":"32","id":592,"index":10,"x":3785,"y":2814,"width":440,"height":440},
+		{"pngname":"33","id":593,"index":9,"x":3797,"y":1802.5,"width":442,"height":443},
+		{"pngname":"34","id":594,"index":8,"x":3809.5,"y":1287,"width":443,"height":442},
+		{"pngname":"35","id":595,"index":7,"x":3296.5,"y":1296.5,"width":443,"height":443},
+		{"pngname":"36","id":596,"index":6,"x":3287.5,"y":1815,"width":443,"height":442},
+		{"pngname":"37","id":597,"index":5,"x":3252.5,"y":2311.5,"width":443,"height":443},
+		{"pngname":"38","id":598,"index":4,"x":3265,"y":2807,"width":442,"height":442},
+		{"pngname":"39","id":599,"index":3,"x":909.999999999999,"y":1357.5,"width":408,"height":1063},
+		{"pngname":"40","id":600,"index":2,"x":330.500000000001,"y":1371,"width":397,"height":1044},
+		{"pngname":"41","id":603,"index":1,"x":1423,"y":2541,"width":730,"height":1052},
+		{"pngname":"42","id":606,"index":0,"x":572.000000000001,"y":2541,"width":730,"height":1052}
+	]
+}
+}
