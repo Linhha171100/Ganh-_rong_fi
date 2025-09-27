@@ -26,6 +26,8 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     public InventoryMaterialSync materialSyncManager; // Reference tới sync manager
 
     [Header("Buttons")]
+
+    [Header("Button Scene Main Menu")]
     public Button btnGanhRong;
     public Button btnMission;
 
@@ -47,6 +49,15 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
 
     public Button BtnCloseInventoryCraft;
 
+
+    [Header("Buttons Scene Inventory")]
+
+    public Button BtnAddBeauty;
+
+    public Button BtnAddIntelligence;
+
+    public Button BtnAddStrength;
+
     void Start()
     {
         // Gán sự kiện click
@@ -67,7 +78,10 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         BtnShowInventoryCraft.onClick.AddListener(ShowInventoryCraft);
         BtnCloseInventoryCraft.onClick.AddListener(HideInventoryCraft);
 
-
+        // Gán sự kiện cho buttons tăng chỉ số
+        BtnAddBeauty.onClick.AddListener(AddBeauty);
+        BtnAddIntelligence.onClick.AddListener(AddIntelligence);
+        BtnAddStrength.onClick.AddListener(AddStrength);
 
         // Mặc định hiển thị Panel GanhRong
         ShowBar();
@@ -76,6 +90,9 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         HideInventoryPanel();
         HideInventoryCart();
         HideInventoryCraft();
+        
+        // Khởi tạo UI character stats
+        RefreshCharacterUI();
 
     }
 
@@ -140,6 +157,9 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         {
             materialSyncManager.ShowInInventoryPanel();
         }
+        
+        // Refresh character UI khi mở inventory
+        RefreshCharacterUI();
     }
 
     public void HideInventoryPanel()
@@ -162,6 +182,9 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     {
         panelInventoryCraft.SetActive(true);
         panelCharacter.SetActive(false);
+        
+        // Refresh character UI khi mở craft panel
+        RefreshCharacterUI();
     }
 
     private void HideInventoryCart()
@@ -185,5 +208,115 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
             materialSyncManager.ShowInKhoHangPanel();
         }
     }
+    
+    #region Character Stats Methods
+    /// <summary>
+    /// Tăng chỉ số Beauty
+    /// </summary>
+    public void AddBeauty()
+    {
+        if (CharacterManager.Instance == null)
+        {
+            Debug.LogError("[UIManager] CharacterManager.Instance không tồn tại!");
+            return;
+        }
+        
+        // Kiểm tra có đủ Points không
+        if (CharacterManager.Instance.Points >= 1f)
+        {
+            // Tăng Beauty và trừ Points
+            CharacterManager.Instance.Beauty += 1f;
+            CharacterManager.Instance.Points -= 1f;
+            
+            Debug.Log($"[UIManager] ✓ Tăng Beauty! Beauty: {CharacterManager.Instance.Beauty}, Points còn lại: {CharacterManager.Instance.Points}");
+            
+            // Cập nhật UI
+            UpdateStatsUI();
+        }
+        else
+        {
+            Debug.LogWarning("[UIManager] ⚠️ Không đủ Points để tăng Beauty!");
+        }
+    }
+    
+    /// <summary>
+    /// Tăng chỉ số Intelligence
+    /// </summary>
+    public void AddIntelligence()
+    {
+        if (CharacterManager.Instance == null)
+        {
+            Debug.LogError("[UIManager] CharacterManager.Instance không tồn tại!");
+            return;
+        }
+        
+        // Kiểm tra có đủ Points không
+        if (CharacterManager.Instance.Points >= 1f)
+        {
+            // Tăng Intelligence và trừ Points
+            CharacterManager.Instance.Intelligence += 1f;
+            CharacterManager.Instance.Points -= 1f;
+            
+            Debug.Log($"[UIManager] ✓ Tăng Intelligence! Intelligence: {CharacterManager.Instance.Intelligence}, Points còn lại: {CharacterManager.Instance.Points}");
+            
+            // Cập nhật UI
+            UpdateStatsUI();
+        }
+        else
+        {
+            Debug.LogWarning("[UIManager] ⚠️ Không đủ Points để tăng Intelligence!");
+        }
+    }
+    
+    /// <summary>
+    /// Tăng chỉ số Strength
+    /// </summary>
+    public void AddStrength()
+    {
+        if (CharacterManager.Instance == null)
+        {
+            Debug.LogError("[UIManager] CharacterManager.Instance không tồn tại!");
+            return;
+        }
+        
+        // Kiểm tra có đủ Points không
+        if (CharacterManager.Instance.Points >= 1f)
+        {
+            // Tăng Strength và trừ Points
+            CharacterManager.Instance.Strength += 1f;
+            CharacterManager.Instance.Points -= 1f;
+            
+            Debug.Log($"[UIManager] ✓ Tăng Strength! Strength: {CharacterManager.Instance.Strength}, Points còn lại: {CharacterManager.Instance.Points}");
+            
+            // Cập nhật UI
+            UpdateStatsUI();
+        }
+        else
+        {
+            Debug.LogWarning("[UIManager] ⚠️ Không đủ Points để tăng Strength!");
+        }
+    }
+    
+    /// <summary>
+    /// Cập nhật UI hiển thị chỉ số - CharactorView.cs sẽ tự động cập nhật UI
+    /// </summary>
+    public void UpdateStatsUI()
+    {
+        // CharactorView.cs đã xử lý việc hiển thị UI trong Update()
+        // Method này giữ lại để tương thích với code hiện tại
+        Debug.Log("[UIManager] ✓ Chỉ số đã được cập nhật - UI sẽ tự động refresh qua CharactorView");
+    }
+    
+    /// <summary>
+    /// Gọi method này để cập nhật UI khi mở panel character
+    /// CharactorView.cs sẽ tự động handle việc hiển thị
+    /// </summary>
+    public void RefreshCharacterUI()
+    {
+        // CharactorView.cs tự động cập nhật UI trong Update()
+        // Method này giữ lại để tương thích
+        UpdateStatsUI();
+    }
+    #endregion
     
 }
