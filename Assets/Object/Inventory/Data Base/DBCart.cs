@@ -23,15 +23,25 @@ public class DBCart : ScriptableObject
         public int maxStack;           // Số lượng tối đa có thể stack (1 cho xe hàng)
 
         [Header("Value Cart")]
-
-        public int EXPCart;               // EXP của xe hàng
         public float priceCart;             // Giá mua của xe hàng
+        public int EXPCart;                 // EXP gốc của xe hàng
 
-        public float TimeCart;              // Thời gian thu hoạch
-
-        public float AfterMoneyCart;       // Tiền sau khi thu hoạch
-
-        public int AfterEXPCart;          // EXP sau khi thu hoạch
+        [Header("Calculated Values - Auto Updated")]
+        public float TimeCart;              // Thời gian thu hoạch (calculated)
+        public float AfterMoneyCart;        // Tiền sau khi thu hoạch (calculated)
+        public int AfterEXPCart;            // EXP sau khi thu hoạch (calculated)
+        
+        // Public methods to access calculated values
+        public void UpdateCalculatedValues(float time, float money, int exp)
+        {
+            TimeCart = time;
+            AfterMoneyCart = money;
+            AfterEXPCart = exp;
+        }
+        
+        public float GetTimeCart() => TimeCart;
+        public float GetAfterMoneyCart() => AfterMoneyCart;
+        public int GetAfterEXPCart() => AfterEXPCart;
 
     }
 

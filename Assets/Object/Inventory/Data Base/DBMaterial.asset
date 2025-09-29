@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: DBMaterial
   m_EditorClassIdentifier: 
   materials:
-  - id: Sua1
-    displayName: "S\u1EEFa B\xF2"
-    prefab: {fileID: 919132149155446097, guid: 6d502e67368b8ab4daecb1f97b5a1c06, type: 3}
-    thumbnail: {fileID: 21300000, guid: 92c36bcfae0cd49458477d966762cd9f, type: 3}
+  - id: Khoai_01
+    displayName: Khoai
+    thumbnail: {fileID: 21300000, guid: c2336f08c089438449bc5943185a87d6, type: 3}
     maxStack: 99
     compatibleCarts: 
+    EXPMaterial: 100
+    priceMaterial: 10
+    ProfitMaterial: 1.2

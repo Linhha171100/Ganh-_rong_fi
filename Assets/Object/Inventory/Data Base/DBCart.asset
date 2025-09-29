@@ -16,22 +16,22 @@ MonoBehaviour:
   - id: ganh_nuong_001
     displayName: "G\xE1nh n\u01B0\u1EDBng"
     prefab: {fileID: 2242000117576524387, guid: 1ea44feea233ac14789f110e496a24b5, type: 3}
-    thumbnail: {fileID: 0}
+    thumbnail: {fileID: 21300000, guid: d6a99774a98b3c74880729d598feaaef, type: 3}
     cartKind: 0
     maxStack: 1
-    EXPCart: 0
     priceCart: 0
-    TimeCart: 0
-    AfterMoneyCart: 0
-    AfterEXPCart: 0
+    EXPCart: 0
+    TimeCart: 0.5
+    AfterMoneyCart: 60.000004
+    AfterEXPCart: 600
   - id: nuocbap_001
     displayName: "Xe N\u01B0\u1EDBc b\u1EAFp"
     prefab: {fileID: 7955408810436959778, guid: 0d28fb0a91ac03f46bd9e9728d66c13a, type: 3}
     thumbnail: {fileID: 0}
     cartKind: 0
     maxStack: 1
-    EXPCart: 0
     priceCart: 0
+    EXPCart: 0
     TimeCart: 0
     AfterMoneyCart: 0
     AfterEXPCart: 0
@@ -41,8 +41,8 @@ MonoBehaviour:
     thumbnail: {fileID: 0}
     cartKind: 0
     maxStack: 1
-    EXPCart: 0
     priceCart: 0
+    EXPCart: 0
     TimeCart: 0
     AfterMoneyCart: 0
     AfterEXPCart: 0

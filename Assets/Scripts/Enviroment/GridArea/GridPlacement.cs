@@ -65,35 +65,45 @@ public class GridPlacement : MonoBehaviour
         Debug.Log($"Created preview for item {selectedIndex}: {itemPrefabs[selectedIndex].name}");
     }
 
-    void HandlePreview()
+    /// <summary>
+    /// ✅ Helper method để tính toán vị trí placement
+    /// </summary>
+    private (Vector3 targetPos, int nearestPoint, bool canPlace) GetPlacementInfo()
     {
-        if (previewObj == null || gridManager == null) return;
-        
-        // Sử dụng player position nếu có, không thì fallback về camera
         Transform playerTransform = player != null ? player : Camera.main.transform;
+        Vector3 targetPos = playerTransform.position + playerTransform.forward * 6f;
+        targetPos.y = playerTransform.position.y;
         
-        // Đặt preview trước mặt player theo trục Z (forward)
-        Vector3 targetPos = playerTransform.position + playerTransform.forward * 6f; // Giảm từ 7f xuống 2f để khớp với placement
-        // Điều chỉnh Y để đặt trên mặt đất (có thể cần điều chỉnh tùy theo setup)
-        targetPos.y = playerTransform.position.y - 0f; // Hạ xuống 4m so với player
-        
-        // Tìm grid point gần nhất với vị trí target
         int nearest = gridManager.GetNearestFreePoint(targetPos);
-        float snapDistance = 6.0f; // Tăng từ 4.0f lên 6.0f để khớp với HandlePlacement
-        bool snapped = false;
+        bool canPlace = false;
         
         if (nearest != -1 && gridManager.placePoints != null && nearest < gridManager.placePoints.Count)
         {
             float dist = Vector3.Distance(targetPos, gridManager.placePoints[nearest].position);
-            if (dist < snapDistance)
+            canPlace = dist < 6.0f && gridManager.CanPlaceAtPoint(nearest);
+        }
+        
+        return (targetPos, nearest, canPlace);
+    }
+
+    void HandlePreview()
+    {
+        if (previewObj == null || gridManager == null) return;
+        
+        var placementInfo = GetPlacementInfo();
+        bool snapped = false;
+        
+        if (placementInfo.nearestPoint != -1 && gridManager.placePoints != null && placementInfo.nearestPoint < gridManager.placePoints.Count)
+        {
+            float dist = Vector3.Distance(placementInfo.targetPos, gridManager.placePoints[placementInfo.nearestPoint].position);
+            if (dist < 6.0f)
             {
-                previewObj.transform.position = gridManager.placePoints[nearest].position;
+                previewObj.transform.position = gridManager.placePoints[placementInfo.nearestPoint].position;
                 previewObj.transform.rotation = Quaternion.Euler(0, 90, 0);
-                // Nếu point chưa bị chiếm thì màu xanh, ngược lại màu đỏ
-                if (gridManager.CanPlaceAtPoint(nearest))
-                    SetColor(previewObj, Color.green, 0.5f);
-                else
-                    SetColor(previewObj, Color.red, 0.5f);
+                
+                // ✅ Màu sắc dựa trên khả năng đặt
+                Color previewColor = placementInfo.canPlace ? Color.green : Color.red;
+                SetColor(previewObj, previewColor, 0.5f);
                 snapped = true;
             }
         }
@@ -101,9 +111,9 @@ public class GridPlacement : MonoBehaviour
         if (!snapped)
         {
             // Nếu không snap được, đặt tại vị trí target (trước mặt player)
-            previewObj.transform.position = targetPos;
+            previewObj.transform.position = placementInfo.targetPos;
             previewObj.transform.rotation = Quaternion.Euler(0, 90, 0);
-            SetColor(previewObj, Color.green, 0.5f); // Màu vàng cho vị trí tự do
+            SetColor(previewObj, Color.yellow, 0.5f); // ✅ Màu vàng cho vị trí tự do
         }
     }
 
@@ -127,7 +137,7 @@ public class GridPlacement : MonoBehaviour
             return;
         }
         
-        // Thêm debug để kiểm tra input
+        // ✅ Sử dụng InputSystem thay vì legacy Input
         if (Keyboard.current.eKey.wasPressedThisFrame)
         {
             Debug.Log("E key was pressed!");
@@ -138,39 +148,20 @@ public class GridPlacement : MonoBehaviour
                 return;
             }
             
-            // Sử dụng logic tương tự như HandlePreview
-            Transform playerTransform = player != null ? player : Camera.main.transform;
-            Debug.Log($"Using transform: {(player != null ? "Player" : "Camera")} at position {playerTransform.position}");
+            // ✅ Sử dụng helper method đã tạo
+            var placementInfo = GetPlacementInfo();
+            Debug.Log($"Placement info: nearestPoint={placementInfo.nearestPoint}, canPlace={placementInfo.canPlace}");
             
-            // Target position trước mặt player theo trục Z
-            Vector3 targetPos = playerTransform.position + playerTransform.forward * 6f; // Giảm từ 3f xuống 2f để gần grid points hơn
-            targetPos.y = playerTransform.position.y - 2f;
-            Debug.Log($"Target position: {targetPos}");
-            
-            int nearest = gridManager.GetNearestFreePoint(targetPos);
-            float snapDistance = 6.0f; // Tăng từ 2.0f lên 6.0f để dễ snap hơn
-            Debug.Log($"Nearest point index: {nearest}");
-            
-            if (nearest != -1)
+            if (placementInfo.nearestPoint != -1 && placementInfo.canPlace)
             {
-                float dist = Vector3.Distance(targetPos, gridManager.placePoints[nearest].position);
-                Debug.Log($"Distance to nearest point: {dist}, can place: {gridManager.CanPlaceAtPoint(nearest)}");
-                
-                if (dist < snapDistance && gridManager.CanPlaceAtPoint(nearest))
-                {
-                    gridManager.PlaceAtPoint(nearest, itemPrefabs[selectedIndex]);
-                    Destroy(previewObj);
-                    previewObj = null;
-                    Debug.Log($"Successfully placed item at point {nearest} using E key");
-                }
-                else
-                {
-                    Debug.Log($"Cannot place: distance {dist} > {snapDistance} or point occupied");
-                }
+                gridManager.PlaceAtPoint(placementInfo.nearestPoint, itemPrefabs[selectedIndex]);
+                Destroy(previewObj);
+                previewObj = null;
+                Debug.Log($"✅ Successfully placed item at point {placementInfo.nearestPoint}");
             }
             else
             {
-                Debug.Log("No free point found near player forward position");
+                Debug.Log("❌ Cannot place: point occupied or too far from grid");
             }
         }
     }
