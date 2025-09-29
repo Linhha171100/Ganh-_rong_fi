@@ -14,7 +14,6 @@ public class DBMaterial : ScriptableObject
         public string displayName;           // Tên hiển thị
 
         [Header("Visual")]
-        public GameObject prefab;           // Prefab của nguyên liệu
         public Sprite thumbnail;            // Ảnh thumbnail
 
         [Header("Material Settings")]
@@ -24,7 +23,7 @@ public class DBMaterial : ScriptableObject
         [Header("Value Material")]
         public int EXPMaterial;             // EXP của nguyên liệu
         public int priceMaterial;           // Giá gốc của nguyên liệu
-        public int ProfitMaterial;          // lợi nhuận
+        public float ProfitMaterial;          // lợi nhuận
 
     
     }

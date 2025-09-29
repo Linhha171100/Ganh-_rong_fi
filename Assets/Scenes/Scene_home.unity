@@ -181,7 +181,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &33299179
 Transform:
   m_ObjectHideFlags: 0
@@ -319,7 +319,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &62897408
 Transform:
   m_ObjectHideFlags: 0
@@ -364,7 +364,7 @@ Terrain:
   m_GameObject: {fileID: 62897407}
   m_Enabled: 1
   serializedVersion: 6
-  m_TerrainData: {fileID: 15600000, guid: 483fbf1ff0a73114d8357b79d8a822ef, type: 2}
+  m_TerrainData: {fileID: 0}
   m_TreeDistance: 5000
   m_TreeBillboardDistance: 50
   m_TreeCrossFadeLength: 5
@@ -1326,6 +1326,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gridManager: {fileID: 583185674}
+  player: {fileID: 0}
   itemPrefabs:
   - {fileID: 2730217898877701263, guid: 423fc17d5b5a6e546893360ff0b0c487, type: 3}
   - {fileID: 7955408810436959778, guid: 0d28fb0a91ac03f46bd9e9728d66c13a, type: 3}
@@ -1489,7 +1490,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &474705219
 Transform:
   m_ObjectHideFlags: 0
@@ -1870,7 +1871,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &565857854
 Transform:
   m_ObjectHideFlags: 0
@@ -1915,7 +1916,7 @@ Terrain:
   m_GameObject: {fileID: 565857853}
   m_Enabled: 1
   serializedVersion: 6
-  m_TerrainData: {fileID: 15600000, guid: 521b483e7a3c72045a13a5d3ea72851b, type: 2}
+  m_TerrainData: {fileID: 0}
   m_TreeDistance: 5000
   m_TreeBillboardDistance: 50
   m_TreeCrossFadeLength: 5
@@ -4406,6 +4407,13 @@ MonoBehaviour:
   jumpTime: 0.85
   gravity: 9.8
   takeRange: 1
+  interactionKey: 102
+  tutorialManager: {fileID: 0}
+  interactionPrompt: {fileID: 0}
+  interactionPromptE: {fileID: 0}
+  interactionPromptArrow: {fileID: 0}
+  interactionPromptMouse: {fileID: 0}
+  interactionPromptSIRO: {fileID: 0}
 --- !u!114 &1527145822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4435,6 +4443,7 @@ MonoBehaviour:
   Beauty: 1
   Intelligence: 1
   Points: 10
+  Environment: "Khu Ph\u1ED1"
 --- !u!4 &1527145825 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3205889268017105130, guid: 6ad01ddb7837fe64c885bbc4d3c0e451, type: 3}
@@ -4728,7 +4737,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1651335793
 Transform:
   m_ObjectHideFlags: 0
@@ -4773,7 +4782,7 @@ Terrain:
   m_GameObject: {fileID: 1651335792}
   m_Enabled: 1
   serializedVersion: 6
-  m_TerrainData: {fileID: 15600000, guid: cd12d78e15631844b92266197c8eda89, type: 2}
+  m_TerrainData: {fileID: 0}
   m_TreeDistance: 5000
   m_TreeBillboardDistance: 50
   m_TreeCrossFadeLength: 5
@@ -22837,6 +22846,9 @@ MonoBehaviour:
   BtnCloseInventoryCart: {fileID: 8584028536039789197}
   BtnShowInventoryCraft: {fileID: 6626201120671562910}
   BtnCloseInventoryCraft: {fileID: 787347134661075750}
+  BtnAddBeauty: {fileID: 0}
+  BtnAddIntelligence: {fileID: 0}
+  BtnAddStrength: {fileID: 0}
 --- !u!224 &1968505718639934427
 RectTransform:
   m_ObjectHideFlags: 0
@@ -44888,7 +44900,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &4413236568049867339
 GameObject:
   m_ObjectHideFlags: 0
@@ -73780,7 +73792,7 @@ Terrain:
   m_GameObject: {fileID: 3091106152756558011}
   m_Enabled: 1
   serializedVersion: 6
-  m_TerrainData: {fileID: 15600000, guid: 383c52c5dd0b6304e950169f371ab10e, type: 2}
+  m_TerrainData: {fileID: 0}
   m_TreeDistance: 5000
   m_TreeBillboardDistance: 50
   m_TreeCrossFadeLength: 5
@@ -74289,6 +74301,7 @@ MonoBehaviour:
   beautyText: {fileID: 1787529741370299326}
   intelligenceText: {fileID: 261680909395218250}
   pointsText: {fileID: 3619595030081728916}
+  environmentText: {fileID: 0}
 --- !u!1 &7681756347558494839
 GameObject:
   m_ObjectHideFlags: 0
@@ -76312,7 +76325,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1001 &7897136029585233725
 PrefabInstance:
   m_ObjectHideFlags: 0
