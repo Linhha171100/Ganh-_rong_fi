@@ -15,31 +15,26 @@ using UnityEngine;
 public class CameraController : MonoBehaviour
 {
 
-    [Tooltip("Enable to move the camera by holding the right mouse button. Does not work with joysticks.")]
-    public bool clickToMoveCamera = false;
-    [Tooltip("Enable zoom in/out when scrolling the mouse wheel. Does not work with joysticks.")]
+    [Tooltip("Enable zoom in/out when scrolling the mouse wheel.")]
     public bool canZoom = true;
     [Space]
-    [Tooltip("The higher it is, the faster the camera moves. It is recommended to increase this value for games that uses joystick.")]
-    public float sensitivity = 5f;
-
-    [Tooltip("Camera Y rotation limits. The X axis is the maximum it can go up and the Y axis is the maximum it can go down.")]
-    public Vector2 cameraLimit = new Vector2(-45, 50);
+    [Tooltip("Fixed camera angle (rotation) that will not change during gameplay")]
+    public Vector3 fixedCameraRotation = new Vector3(0, 0, 0);
+    [Tooltip("Camera offset from player position (X, Y, Z)")]
+    public Vector3 cameraOffset = new Vector3(0, 5, -10);
+    [Tooltip("Speed of camera following player on X-axis")]
+    public float followSpeed = 5f;
+    [Tooltip("Zoom sensitivity when using mouse wheel")]
+    public float zoomSensitivity = 10f;
 
     [Tooltip("Tham chiếu trực tiếp đến player transform")]
     public Transform targetPlayer;
 
     [Header("Cursor Control")]
-    [Tooltip("Phím để toggle hiển thị/ẩn chuột")]
+    [Tooltip("Phím để bật/tắt hiển thị chuột")]
     public KeyCode toggleCursorKey = KeyCode.Tab;
-    [Tooltip("Chế độ giữ phím: true = giữ phím để hiển thị cursor, false = nhấn để toggle")]
-    public bool holdToShowCursor = false;
 
-    float mouseX;
-    float mouseY;
-    float offsetDistanceY;
-    bool isCursorVisible = false; // Trạng thái hiển thị chuột
-
+    bool isCursorVisible = true; // Trạng thái hiển thị chuột
     Transform player;
 
     void Start()
@@ -60,21 +55,16 @@ public class CameraController : MonoBehaviour
         }
 
         // Kiểm tra nếu tìm thấy player
-        if (player != null)
-        {
-            offsetDistanceY = transform.position.y - player.position.y;
-        }
-        else
+        if (player == null)
         {
             Debug.LogWarning("CameraController: Không tìm thấy player! Hãy gán targetPlayer trong Inspector hoặc đảm bảo có GameObject với tag 'Player'");
         }
 
-        // Lock and hide cursor with option isn't checked
-        if (!clickToMoveCamera)
-        {
-            SetCursorState(false); // Sử dụng method mới
-        }
+        // Set camera to fixed rotation
+        transform.rotation = Quaternion.Euler(fixedCameraRotation);
 
+        // Show cursor by default
+        SetCursorState(true);
     }
 
     // Method để toggle trạng thái cursor
@@ -103,70 +93,49 @@ public class CameraController : MonoBehaviour
 
     void Update()
     {
-        if (holdToShowCursor)
+        // Nhấn phím để bật/tắt cursor
+        if (Input.GetKeyDown(toggleCursorKey))
         {
-            // Chế độ giữ phím: hiển thị cursor khi giữ phím, ẩn khi thả
-            bool isKeyHeld = Input.GetKey(toggleCursorKey);
-            
-            if (isKeyHeld && !isCursorVisible)
-            {
-                SetCursorState(true);
-                Debug.Log("Cursor shown (holding key)");
-            }
-            else if (!isKeyHeld && isCursorVisible)
-            {
-                SetCursorState(false);
-                Debug.Log("Cursor hidden (released key)");
-            }
-        }
-        else
-        {
-            // Chế độ toggle: nhấn phím để chuyển đổi trạng thái
-            if (Input.GetKeyDown(toggleCursorKey))
-            {
-                ToggleCursor();
-            }
+            ToggleCursor();
         }
     }
 
 
-   
-    private void FixedUpdate() {
+
+    private void FixedUpdate()
+    {
         // Kiểm tra nếu player tồn tại
         if (player == null)
         {
             return;
         }
 
-        // Follow player - camera offset
-        Vector3 targetPos = player.position + new Vector3(0, offsetDistanceY, 0);
-        transform.position = Vector3.Lerp(transform.position, targetPos, Time.deltaTime * 5f);
+        // Camera chỉ di chuyển theo trục X của nhân vật, giữ nguyên Y và Z
+        Vector3 targetPos = new Vector3(
+            player.position.x + cameraOffset.x,  // Theo trục X của nhân vật
+            cameraOffset.y,                      // Giữ nguyên độ cao cố định
+            cameraOffset.z                       // Giữ nguyên khoảng cách Z cố định
+        );
 
+        transform.position = Vector3.Lerp(transform.position, targetPos, Time.deltaTime * followSpeed);
+
+        // Giữ camera ở góc cố định
+        transform.rotation = Quaternion.Euler(fixedCameraRotation);
 
         // Set camera zoom when mouse wheel is scrolled
         if (canZoom && Input.GetAxis("Mouse ScrollWheel") != 0)
-            Camera.main.fieldOfView -= Input.GetAxis("Mouse ScrollWheel") * sensitivity * 2;
-        // You can use Mathf.Clamp to set limits on the field of view
-
-        // Checker for right click to move camera
-        if (clickToMoveCamera)
-            if (Input.GetAxisRaw("Fire2") == 0)
-                return;
-
-        // Chỉ cho phép di chuyển camera khi cursor không hiển thị
-        if (isCursorVisible)
-            return;
-
-        
-
-        // Calculate new position
-        mouseX += Input.GetAxis("Mouse X") * sensitivity;
-        mouseY += Input.GetAxis("Mouse Y") * sensitivity;
-        // Apply camera limts
-        mouseY = Mathf.Clamp(mouseY, cameraLimit.x, cameraLimit.y);
-
-        Quaternion targetRotation = Quaternion.Euler(-mouseY, mouseX, 0);
-        transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, Time.deltaTime * 5f);
+        {
+            Camera.main.fieldOfView -= Input.GetAxis("Mouse ScrollWheel") * zoomSensitivity;
+            // Giới hạn zoom (Field of View từ 20 đến 80 độ)
+            Camera.main.fieldOfView = Mathf.Clamp(Camera.main.fieldOfView, 20f, 80f);
+        }
     }
+    
+    public void SetTarget(Transform newTarget)
+{
+    player = newTarget;
+    targetPlayer = newTarget;
+}
+
 }
 

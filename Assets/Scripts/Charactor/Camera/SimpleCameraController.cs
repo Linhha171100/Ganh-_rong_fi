@@ -42,9 +42,9 @@ public class SimpleCameraController : MonoBehaviour
             transform.rotation = Quaternion.Euler(currentRotationX, currentRotationY, 0);
         }
         
-        // Lock cursor for better control
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        // Show cursor by default
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
     
     void LateUpdate()

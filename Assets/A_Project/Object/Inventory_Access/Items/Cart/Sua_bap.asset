@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dc9310cf1cc1ce4795cae64236c388c, type: 3}
+  m_Name: Sua_bap
+  m_EditorClassIdentifier: 
+  id: Sua_bap
+  displayName: "Xe S\u1EEFa B\u1EAFp"
+  prefab: {fileID: 7955408810436959778, guid: 0d28fb0a91ac03f46bd9e9728d66c13a, type: 3}
+  thumbnail: {fileID: 21300000, guid: 3c2b9563701dba94d85e0e6c223f4204, type: 3}
+  maxStack: 1
+  stackable: 0
+  priceCart: 200
+  EXPCart: 200
+  activeDurationSeconds: 10
+  TimeCart: 20
+  AfterMoneyCart: 260
+  AfterEXPCart: 260

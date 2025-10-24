@@ -11,12 +11,16 @@ using Game.Inventory;
 /// </summary>
 public class InventoryItemAccess : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler
 {
+    // Property kiểm tra slot có item hay không
+    public bool HasItem => currentItem != null;
     [Header("UI References")]
     public Image itemIcon;              // Icon hiển thị hình ảnh item
     public TextMeshProUGUI quantityText; // Text hiển thị số lượng item
 
     [Header("Settings")]
     public bool isAccessorySlot = false; // Xác định slot này dành cho accessory hay material
+
+    public bool isCartSlot = false;      // Xác định slot này dành cho cart hay không
     public SimpleInventory inventory;    // Reference đến inventory manager
 
     // Dữ liệu item hiện tại trong slot
@@ -44,8 +48,25 @@ public class InventoryItemAccess : MonoBehaviour, IBeginDragHandler, IDragHandle
     /// <param name="quantity">Số lượng accessory</param>
     public void SetupAccessory(DBAccessory.AccessoryDefinition accessory, int quantity)
     {
+        // Nếu slot đã có item thì tìm slot trống khác để add
+        if (currentItem != null)
+        {
+            if (inventory != null)
+            {
+                foreach (var slot in inventory.GetComponentsInChildren<InventoryItemAccess>())
+                {
+                    if (slot != this && slot.currentItem == null && slot.isAccessorySlot)
+                    {
+                        slot.SetupAccessory(accessory, quantity);
+                        return;
+                    }
+                }
+            }
+            // Nếu không có slot trống thì không làm gì
+            return;
+        }
         currentItem = accessory;
-        currentQuantity = quantity;
+        currentQuantity = 1; // Luôn là 1
         UpdateUI();
     }
 
@@ -57,8 +78,23 @@ public class InventoryItemAccess : MonoBehaviour, IBeginDragHandler, IDragHandle
     /// <param name="quantity">Số lượng material</param>
     public void SetupMaterial(DBMaterial.MaterialDefinition material, int quantity)
     {
+        if (currentItem != null)
+        {
+            if (inventory != null)
+            {
+                foreach (var slot in inventory.GetComponentsInChildren<InventoryItemAccess>())
+                {
+                    if (slot != this && slot.currentItem == null && !slot.isAccessorySlot && !slot.isCartSlot)
+                    {
+                        slot.SetupMaterial(material, quantity);
+                        return;
+                    }
+                }
+            }
+            return;
+        }
         currentItem = material;
-        currentQuantity = quantity;
+        currentQuantity = 1;
         UpdateUI();
     }
 
@@ -70,8 +106,23 @@ public class InventoryItemAccess : MonoBehaviour, IBeginDragHandler, IDragHandle
     /// <param name="quantity">Số lượng cart (thường là 1)</param>
     public void SetupCart(DBCart.CartDefinition cart, int quantity)
     {
+        if (currentItem != null)
+        {
+            if (inventory != null)
+            {
+                foreach (var slot in inventory.GetComponentsInChildren<InventoryItemAccess>())
+                {
+                    if (slot != this && slot.currentItem == null && slot.isCartSlot)
+                    {
+                        slot.SetupCart(cart, quantity);
+                        return;
+                    }
+                }
+            }
+            return;
+        }
         currentItem = cart;
-        currentQuantity = quantity;
+        currentQuantity = 1;
         UpdateUI();
     }
 
@@ -118,7 +169,7 @@ public class InventoryItemAccess : MonoBehaviour, IBeginDragHandler, IDragHandle
             itemIcon.gameObject.SetActive(true);
         }
 
-        // Cập nhật text số lượng (chỉ hiện nếu > 1)
+        // Không hiển thị số lượng nếu chỉ có 1 item
         if (quantityText != null)
         {
             if (currentQuantity > 1)

@@ -10,7 +10,7 @@ public class EmissionOutlineManager : MonoBehaviour
     [Header("Emission Colors")]
     [SerializeField] private Color girlHoverColor = new Color(1f, 0.4f, 0.7f, 2f); // Pink với intensity
     [SerializeField] private Color boyHoverColor = new Color(0f, 0.5f, 1f, 2f);    // Blue với intensity
-    [SerializeField] private Color selectedColor = new Color(0f, 1f, 0f, 2f);      // Green với intensity
+
     [SerializeField] private float globalEmissionIntensity = 2f;
     
     [Header("Events")]
@@ -61,7 +61,7 @@ public class EmissionOutlineManager : MonoBehaviour
                 girlOutline = playerGirl.AddComponent<EmissionOutlineEffect>();
             }
             girlOutline.SetHoverColor(girlHoverColor);
-            girlOutline.SetSelectedColor(selectedColor);
+   
             girlOutline.SetEmissionIntensity(globalEmissionIntensity);
             
             Debug.Log("Setup EmissionOutlineEffect cho Player Girl - Material gốc được bảo toàn");
@@ -76,7 +76,7 @@ public class EmissionOutlineManager : MonoBehaviour
                 boyOutline = playerBoy.AddComponent<EmissionOutlineEffect>();
             }
             boyOutline.SetHoverColor(boyHoverColor);
-            boyOutline.SetSelectedColor(selectedColor);
+    
             boyOutline.SetEmissionIntensity(globalEmissionIntensity);
             
             Debug.Log("Setup EmissionOutlineEffect cho Player Boy - Material gốc được bảo toàn");
@@ -103,7 +103,7 @@ public class EmissionOutlineManager : MonoBehaviour
         currentSelected = selectedOutline;
         if (currentSelected != null)
         {
-            currentSelected.SetOutlineState(EmissionOutlineEffect.OutlineState.Selected);
+            // Không thay đổi visual, chỉ lưu trạng thái selection
             
             // Xác định loại character
             string characterType = GetCharacterType(currentSelected.gameObject);
@@ -181,12 +181,7 @@ public class EmissionOutlineManager : MonoBehaviour
     /// </summary>
     public void DeselectAll()
     {
-        if (currentSelected != null)
-        {
-            currentSelected.SetOutlineState(EmissionOutlineEffect.OutlineState.Normal);
-            currentSelected = null;
-        }
-        
+        currentSelected = null;
         Debug.Log("Đã bỏ chọn tất cả character");
     }
     
@@ -217,7 +212,7 @@ public class EmissionOutlineManager : MonoBehaviour
     {
         girlHoverColor = girlColor;
         boyHoverColor = boyColor;
-        this.selectedColor = selectedColor;
+      
         
         // Cập nhật cho các character
         if (playerGirl != null)
@@ -226,7 +221,7 @@ public class EmissionOutlineManager : MonoBehaviour
             if (girlOutline != null)
             {
                 girlOutline.SetHoverColor(girlHoverColor);
-                girlOutline.SetSelectedColor(selectedColor);
+          
             }
         }
         
@@ -236,7 +231,7 @@ public class EmissionOutlineManager : MonoBehaviour
             if (boyOutline != null)
             {
                 boyOutline.SetHoverColor(boyHoverColor);
-                boyOutline.SetSelectedColor(selectedColor);
+           
             }
         }
     }
@@ -284,6 +279,53 @@ public class EmissionOutlineManager : MonoBehaviour
         {
             currentSelected = null;
         }
+    }
+    
+    /// <summary>
+    /// Disable mouse input trong EmissionOutlineEffect để tránh conflict với EventScene_Choosen
+    /// </summary>
+    public void DisableMouseInputOnEffects()
+    {
+        if (allOutlineEffects != null)
+        {
+            foreach (EmissionOutlineEffect outline in allOutlineEffects)
+            {
+                if (outline != null)
+                {
+                    // Disable mouse events bằng cách disable collider tạm thời
+                    Collider col = outline.GetComponent<Collider>();
+                    if (col != null)
+                    {
+                        col.enabled = false;
+                    }
+                }
+            }
+        }
+        
+        Debug.Log("🔒 Disabled mouse input on EmissionOutlineEffects - EventScene_Choosen will handle mouse input");
+    }
+    
+    /// <summary>
+    /// Enable lại mouse input
+    /// </summary>
+    public void EnableMouseInputOnEffects()
+    {
+        if (allOutlineEffects != null)
+        {
+            foreach (EmissionOutlineEffect outline in allOutlineEffects)
+            {
+                if (outline != null)
+                {
+                    Collider col = outline.GetComponent<Collider>();
+                    if (col != null)
+                    {
+                        col.enabled = true;
+                    }
+                }
+            }
+        }
+        
+        Debug.Log("🔓 Enabled mouse input on EmissionOutlineEffects");
     }
     
     /// <summary>

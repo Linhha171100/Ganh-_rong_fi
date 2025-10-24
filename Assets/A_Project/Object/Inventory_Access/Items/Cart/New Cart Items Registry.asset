@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4dbee2692d81c64198985e27637b628, type: 3}
+  m_Name: New Cart Items Registry
+  m_EditorClassIdentifier: 
+  items:
+  - {fileID: 11400000, guid: 7a24f13475cac434eb91c4348a811c48, type: 2}
+  - {fileID: 11400000, guid: 44d539fc0a869ca4e9100a0b4f319c4b, type: 2}
+  - {fileID: 11400000, guid: 30a71b71586f69741989b7b2154f66f4, type: 2}

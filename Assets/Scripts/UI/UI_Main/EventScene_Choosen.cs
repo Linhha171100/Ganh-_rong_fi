@@ -7,7 +7,11 @@ public class EventScene_Choosen : MonoBehaviour
     [Header("Character Objects")]
     [SerializeField] private GameObject obj_PlayerGirl;
     [SerializeField] private GameObject obj_PlayerBoy;
-    
+
+    [Header("Lighting")]
+    [SerializeField] private GameObject LightGirl;
+    [SerializeField] private GameObject LightBoy;
+
     [Header("UI Panels")]
     [SerializeField] private GameObject panelLeft;  // Panel hiển thị khi chọn Girl
     [SerializeField] private GameObject panelRight; // Panel hiển thị khi chọn Boy
@@ -24,6 +28,9 @@ public class EventScene_Choosen : MonoBehaviour
     [Header("Events")]
     public UnityEvent OnPlayerGirlClicked;
     public UnityEvent OnPlayerBoyClicked;
+    
+    [Header("Integration")]
+    [SerializeField] private EmissionOutlineManager emissionOutlineManager;
     
     [Header("Settings")]
     [SerializeField] private LayerMask clickableLayer = -1; // Tất cả layers
@@ -45,6 +52,7 @@ public class EventScene_Choosen : MonoBehaviour
     private bool isCameraMoving = false;
     private bool isPanelAnimating = false;
     private string selectedCharacter = ""; // "Girl", "Boy", hoặc ""
+    private bool isHoverEnabled = true; // Điều khiển hover light
     
     void Start()
     {
@@ -64,6 +72,12 @@ public class EventScene_Choosen : MonoBehaviour
         
         // Kiểm tra các object có Collider không
         CheckColliders();
+        
+        // Setup integration với EmissionOutlineManager
+        SetupEmissionIntegration();
+        
+        // Setup Light system
+        SetupLightSystem();
     }
 
     void Update()
@@ -99,7 +113,7 @@ public class EventScene_Choosen : MonoBehaviour
         }
         else if (Input.GetMouseButtonDown(0) && (isCameraMoving || isPanelAnimating))
         {
-            Debug.Log("⏳ Vui lòng chờ animation hoàn thành...");
+            Debug.Log(" Vui lòng chờ animation hoàn thành...");
         }
     }
     
@@ -133,7 +147,16 @@ public class EventScene_Choosen : MonoBehaviour
     {
         Debug.Log(" Player Girl được chọn!");
         
-        // Chỉ di chuyển camera, panel sẽ được hiển thị trong MoveCameraToGirl()
+        // Bật Girl Light, tắt Boy Light
+        TurnOnGirlLight();
+        
+        // Áp dụng emission effect
+        if (emissionOutlineManager != null)
+        {
+            emissionOutlineManager.SelectCharacterByType("Girl");
+        }
+        
+        // Di chuyển camera, panel sẽ được hiển thị trong MoveCameraToGirl()
         MoveCameraToGirl();
         
         // Gọi UnityEvent
@@ -147,7 +170,16 @@ public class EventScene_Choosen : MonoBehaviour
     {
         Debug.Log(" Player Boy được chọn!");
         
-        // Chỉ di chuyển camera, panel sẽ được hiển thị trong MoveCameraToBoy()
+        // Bật Boy Light, tắt Girl Light
+        TurnOnBoyLight();
+        
+        // Áp dụng emission effect
+        if (emissionOutlineManager != null)
+        {
+            emissionOutlineManager.SelectCharacterByType("Boy");
+        }
+        
+        // Di chuyển camera, panel sẽ được hiển thị trong MoveCameraToBoy()
         MoveCameraToBoy();
         
         // Gọi UnityEvent
@@ -180,6 +212,317 @@ public class EventScene_Choosen : MonoBehaviour
         CheckColliders();
     }
     
+    #region Light Management
+    
+    /// <summary>
+    /// Setup Light system - Tắt tất cả lights ban đầu
+    /// </summary>
+    void SetupLightSystem()
+    {
+        // Auto find lights nếu chưa assign
+        AutoFindLights();
+        
+        // Tắt tất cả lights ban đầu
+        TurnOffAllLights();
+        
+        // Kiểm tra Light components
+        CheckLightComponents();
+        
+        Debug.Log("💡 Light system initialized - All lights OFF initially");
+    }
+    
+    /// <summary>
+    /// Tự động tìm Light objects
+    /// </summary>
+    void AutoFindLights()
+    {
+        if (LightGirl == null)
+        {
+            // Tìm theo nhiều tên có thể
+            string[] girlLightNames = { "LightGirl", "Light Girl", "Light_Girl", "GirlLight", "Girl_Light" };
+            foreach (string name in girlLightNames)
+            {
+                GameObject found = GameObject.Find(name);
+                if (found != null)
+                {
+                    LightGirl = found;
+                    Debug.Log($" Auto found LightGirl: {found.name}");
+                    break;
+                }
+            }
+        }
+        
+        if (LightBoy == null)
+        {
+            // Tìm theo nhiều tên có thể
+            string[] boyLightNames = { "LightBoy", "Light Boy", "Light_Boy", "BoyLight", "Boy_Light" };
+            foreach (string name in boyLightNames)
+            {
+                GameObject found = GameObject.Find(name);
+                if (found != null)
+                {
+                    LightBoy = found;
+                    Debug.Log($" Auto found LightBoy: {found.name}");
+                    break;
+                }
+            }
+        }
+    }
+    
+    /// <summary>
+    /// Kiểm tra Light components
+    /// </summary>
+    void CheckLightComponents()
+    {
+        if (LightGirl != null)
+        {
+            Light girlLight = LightGirl.GetComponent<Light>();
+            if (girlLight == null)
+            {
+                Debug.LogWarning(" LightGirl GameObject không có Light component!");
+            }
+            else
+            {
+                Debug.Log($" LightGirl Light component found - Type: {girlLight.type}, Intensity: {girlLight.intensity}");
+            }
+        }
+        else
+        {
+            Debug.LogWarning(" LightGirl GameObject chưa được assign!");
+        }
+        
+        if (LightBoy != null)
+        {
+            Light boyLight = LightBoy.GetComponent<Light>();
+            if (boyLight == null)
+            {
+                Debug.LogWarning(" LightBoy GameObject không có Light component!");
+            }
+            else
+            {
+                Debug.Log($" LightBoy Light component found - Type: {boyLight.type}, Intensity: {boyLight.intensity}");
+            }
+        }
+        else
+        {
+            Debug.LogWarning(" LightBoy GameObject chưa được assign!");
+        }
+    }
+    
+    /// <summary>
+    /// Tắt tất cả lights
+    /// </summary>
+    public void TurnOffAllLights()
+    {
+        if (LightGirl != null)
+        {
+            LightGirl.SetActive(false);
+        }
+        
+        if (LightBoy != null)
+        {
+            LightBoy.SetActive(false);
+        }
+        
+        Debug.Log(" All lights turned OFF");
+    }
+    
+    /// <summary>
+    /// Bật Light Girl, tắt Light Boy
+    /// </summary>
+    public void TurnOnGirlLight()
+    {
+        if (LightGirl != null)
+        {
+            LightGirl.SetActive(true);
+            Debug.Log(" Girl Light turned ON");
+        }
+        else
+        {
+            Debug.LogWarning(" Cannot turn on Girl Light - GameObject is null!");
+        }
+        
+        if (LightBoy != null)
+        {
+            LightBoy.SetActive(false);
+            Debug.Log(" Boy Light turned OFF");
+        }
+    }
+    
+    /// <summary>
+    /// Bật Light Boy, tắt Light Girl
+    /// </summary>
+    public void TurnOnBoyLight()
+    {
+        if (LightBoy != null)
+        {
+            LightBoy.SetActive(true);
+            Debug.Log(" Boy Light turned ON");
+        }
+        else
+        {
+            Debug.LogWarning("Cannot turn on Boy Light - GameObject is null!");
+        }
+        
+        if (LightGirl != null)
+        {
+            LightGirl.SetActive(false);
+            Debug.Log(" Girl Light turned OFF");
+        }
+    }
+    
+    /// <summary>
+    /// Bật Light Girl chỉ cho hover (không ảnh hưởng selection)
+    /// </summary>
+    public void ShowGirlHoverLight()
+    {
+        // Chỉ hoạt động khi hover được enable
+        if (!isHoverEnabled)
+        {
+            Debug.Log("🚫 Hover disabled - Girl light không thay đổi");
+            return;
+        }
+        
+        if (LightGirl != null)
+        {
+            LightGirl.SetActive(true);
+            Debug.Log("🔦 Girl Hover Light ON");
+        }
+    }
+    
+    /// <summary>
+    /// Bật Light Boy chỉ cho hover (không ảnh hưởng selection)
+    /// </summary>
+    public void ShowBoyHoverLight()
+    {
+        // Chỉ hoạt động khi hover được enable
+        if (!isHoverEnabled)
+        {
+            Debug.Log("🚫 Hover disabled - Boy light không thay đổi");
+            return;
+        }
+        
+        if (LightBoy != null)
+        {
+            LightBoy.SetActive(true);
+            Debug.Log("🔦 Boy Hover Light ON");
+        }
+    }
+    
+    /// <summary>
+    /// Tắt tất cả lights khi hover exit (không ảnh hưởng selection)
+    /// </summary>
+    public void HideHoverLights()
+    {
+        // Chỉ hoạt động khi hover được enable
+        if (!isHoverEnabled)
+        {
+            Debug.Log("� Hover disabled - Lights không thay đổi");
+            return;
+        }
+        
+        // Tắt tất cả lights (trạng thái mặc định)
+        TurnOffAllLights();
+        Debug.Log("🔦 Hover exit - Tắt tất cả lights");
+    }
+    
+    /// <summary>
+    /// Enable/Disable hover light system
+    /// </summary>
+    public void SetHoverEnabled(bool enabled)
+    {
+        isHoverEnabled = enabled;
+        Debug.Log($"🎛️ Hover light system: {(enabled ? "ENABLED" : "DISABLED")}");
+    }
+
+    /// <summary>
+    /// Toggle Light Girl
+    /// </summary>
+    public void ToggleGirlLight()
+    {
+        if (LightGirl != null)
+        {
+            bool currentState = LightGirl.activeSelf;
+            if (currentState)
+            {
+                TurnOffAllLights(); // Nếu đang bật thì tắt hết
+            }
+            else
+            {
+                TurnOnGirlLight(); // Nếu đang tắt thì bật Girl Light
+            }
+        }
+    }
+    
+    /// <summary>
+    /// Toggle Light Boy
+    /// </summary>
+    public void ToggleBoyLight()
+    {
+        if (LightBoy != null)
+        {
+            bool currentState = LightBoy.activeSelf;
+            if (currentState)
+            {
+                TurnOffAllLights(); // Nếu đang bật thì tắt hết
+            }
+            else
+            {
+                TurnOnBoyLight(); // Nếu đang tắt thì bật Boy Light
+            }
+        }
+    }
+    
+    /// <summary>
+    /// Thiết lập Light objects từ code
+    /// </summary>
+    public void SetLightObjects(GameObject lightGirl, GameObject lightBoy)
+    {
+        LightGirl = lightGirl;
+        LightBoy = lightBoy;
+        CheckLightComponents();
+    }
+    
+    /// <summary>
+    /// Lấy trạng thái Light hiện tại
+    /// </summary>
+    public string GetActiveLightState()
+    {
+        bool girlActive = LightGirl != null && LightGirl.activeSelf;
+        bool boyActive = LightBoy != null && LightBoy.activeSelf;
+        
+        if (girlActive && !boyActive) return "Girl";
+        if (!girlActive && boyActive) return "Boy";
+        if (!girlActive && !boyActive) return "None";
+        
+        return "Conflict"; // Cả hai đều bật (không nên xảy ra)
+    }
+    
+    #endregion
+    
+    /// <summary>
+    /// Setup integration với EmissionOutlineManager
+    /// </summary>
+    void SetupEmissionIntegration()
+    {
+        // Tự động tìm EmissionOutlineManager nếu chưa assign
+        if (emissionOutlineManager == null)
+        {
+            emissionOutlineManager = FindFirstObjectByType<EmissionOutlineManager>();
+        }
+        
+        if (emissionOutlineManager != null)
+        {
+            // Disable mouse input của EmissionOutlineEffect để tránh conflict
+            emissionOutlineManager.DisableMouseInputOnEffects();
+            Debug.Log(" Integrated with EmissionOutlineManager - Mouse input managed by EventScene_Choosen");
+        }
+        else
+        {
+            Debug.LogWarning(" EmissionOutlineManager not found - Visual effects may not work");
+        }
+    }
+    
     /// <summary>
     /// Public methods để gọi từ bên ngoài
     /// </summary>
@@ -191,7 +534,7 @@ public class EventScene_Choosen : MonoBehaviour
         }
         else
         {
-            Debug.Log("⏳ Không thể chọn Girl - animation đang chạy...");
+            Debug.Log(" Không thể chọn Girl - animation đang chạy...");
         }
     }
     
@@ -203,7 +546,7 @@ public class EventScene_Choosen : MonoBehaviour
         }
         else
         {
-            Debug.Log("⏳ Không thể chọn Boy - animation đang chạy...");
+            Debug.Log(" Không thể chọn Boy - animation đang chạy...");
         }
     }
     
@@ -326,7 +669,7 @@ public class EventScene_Choosen : MonoBehaviour
         }
         else
         {
-       
+            Debug.Log("⏳ Không thể Back - animation đang chạy...");
         }
     }
     
@@ -395,6 +738,74 @@ public class EventScene_Choosen : MonoBehaviour
             Debug.Log($"Select Boy Button component: {(btnSelectCharacterBoy.GetComponent<UnityEngine.UI.Button>() != null ? "✅" : "❌")}");
     }
     
+    /// <summary>
+    /// Test Light system từ Inspector
+    /// </summary>
+    [ContextMenu("💡 Test Light System")]
+    public void TestLightSystem()
+    {
+        Debug.Log("=== LIGHT SYSTEM TEST ===");
+        Debug.Log($"Current Light State: {GetActiveLightState()}");
+        
+        // Test Girl Light
+        Debug.Log("Testing Girl Light...");
+        TurnOnGirlLight();
+        
+        // Test Boy Light sau 2 giây
+        StartCoroutine(TestLightSequence());
+    }
+    
+    [ContextMenu("💖 Test Girl Light")]
+    public void TestGirlLightOnly()
+    {
+        TurnOnGirlLight();
+    }
+    
+    [ContextMenu("💙 Test Boy Light")]
+    public void TestBoyLightOnly()
+    {
+        TurnOnBoyLight();
+    }
+    
+    [ContextMenu("🔄 Turn Off All Lights")]
+    public void TestTurnOffAllLights()
+    {
+        TurnOffAllLights();
+    }
+    
+    [ContextMenu("📊 Check Light Status")]
+    public void CheckLightStatus()
+    {
+        Debug.Log("=== LIGHT STATUS ===");
+        Debug.Log($"Selected Character: '{selectedCharacter}'");
+        Debug.Log($"Hover Enabled: {isHoverEnabled}");
+        Debug.Log($"LightGirl: {(LightGirl != null ? $"{LightGirl.name} (Active: {LightGirl.activeSelf})" : "❌ NULL")}");
+        Debug.Log($"LightBoy: {(LightBoy != null ? $"{LightBoy.name} (Active: {LightBoy.activeSelf})" : "❌ NULL")}");
+        Debug.Log($"Active Light State: {GetActiveLightState()}");
+        Debug.Log("===================");
+    }
+    
+    [ContextMenu("🎛️ Toggle Hover System")]
+    public void ToggleHoverSystem()
+    {
+        SetHoverEnabled(!isHoverEnabled);
+    }
+    
+    private System.Collections.IEnumerator TestLightSequence()
+    {
+        yield return new WaitForSeconds(2f);
+        
+        Debug.Log("Testing Boy Light...");
+        TurnOnBoyLight();
+        
+        yield return new WaitForSeconds(2f);
+        
+        Debug.Log("Testing Turn Off All...");
+        TurnOffAllLights();
+        
+        Debug.Log(" Light system test completed!");
+    }
+    
     #endregion
     
     #region Camera Movement Methods
@@ -423,6 +834,12 @@ public class EventScene_Choosen : MonoBehaviour
         }
         else
         {
+            // Disable hover light system khi selection
+            SetHoverEnabled(false);
+            
+            // Set LightGirl ON cố định
+            TurnOnGirlLight();
+            
             // Bắt đầu sequence: Camera → Panel
             StartCoroutine(SelectGirlSequence());
         }
@@ -440,6 +857,12 @@ public class EventScene_Choosen : MonoBehaviour
         }
         else
         {
+            // Disable hover light system khi selection
+            SetHoverEnabled(false);
+            
+            // Set LightBoy ON cố định
+            TurnOnBoyLight();
+            
             // Bắt đầu sequence: Camera → Panel
             StartCoroutine(SelectBoySequence());
         }
@@ -554,14 +977,8 @@ public class EventScene_Choosen : MonoBehaviour
     /// <param name="characterType">"Girl" hoặc "Boy"</param>
     private void SelectCharacterAndLoadScene(string characterType)
     {
-        // Lưu lựa chọn nhân vật
-        CharacterSpawner.SetSelectedCharacter(characterType);
+          
         
-        // Log thông tin
-        Debug.Log($"🎮 Đã chọn nhân vật: {characterType}");
-        
-        // Chuyển đến Scene_home_1
-        CharacterSpawner.LoadSceneWithCharacter("Scene_home_1");
     }
     
     /// <summary>
@@ -573,15 +990,29 @@ public class EventScene_Choosen : MonoBehaviour
         StopAllCoroutines();
         isCameraMoving = false;
         selectedCharacter = "";
+        
+        // Reset camera position
         if (mainCamera != null)
         {
             mainCamera.transform.position = normalCameraPosition;
         }
         
+        // Tắt tất cả lights (trạng thái ban đầu)
+        TurnOffAllLights();
+        
+        // Deselect emission effects
+        if (emissionOutlineManager != null)
+        {
+            emissionOutlineManager.DeselectAll();
+        }
+        
         // Ẩn tất cả panels ngay lập tức khi reset
         HideAllPanelsImmediate();
         
-        Debug.Log(" Camera đã được reset về vị trí ban đầu");
+        // Enable lại hover system
+        SetHoverEnabled(true);
+        
+        Debug.Log("🔄 Camera và Light system đã được reset về trạng thái ban đầu - Hover enabled");
     }
     
     /// <summary>
@@ -645,6 +1076,12 @@ public class EventScene_Choosen : MonoBehaviour
     /// </summary>
     private IEnumerator SelectGirlSequence()
     {
+        // Bước 0: Khôi phục materials về trạng thái gốc
+        if (emissionOutlineManager != null)
+        {
+            emissionOutlineManager.RestoreAllOriginalMaterials();
+        }
+        
         // Bước 1: Di chuyển camera
         MoveCameraToPosition(girlCameraPosition, "Girl");
         
@@ -654,7 +1091,7 @@ public class EventScene_Choosen : MonoBehaviour
         // Bước 3: Hiển thị Panel Left
         ShowPanelLeft();
         
-        Debug.Log("✅ Girl selection sequence hoàn thành");
+        Debug.Log(" Girl selection sequence hoàn thành");
     }
     
     /// <summary>
@@ -662,6 +1099,12 @@ public class EventScene_Choosen : MonoBehaviour
     /// </summary>
     private IEnumerator SelectBoySequence()
     {
+        // Bước 0: Khôi phục materials về trạng thái gốc
+        if (emissionOutlineManager != null)
+        {
+            emissionOutlineManager.RestoreAllOriginalMaterials();
+        }
+        
         // Bước 1: Di chuyển camera
         MoveCameraToPosition(boyCameraPosition, "Boy");
         
@@ -679,16 +1122,28 @@ public class EventScene_Choosen : MonoBehaviour
     /// </summary>
     private IEnumerator BackToNormalSequence()
     {
-        // Bước 1: Ẩn tất cả panels trước
+        // Bước 0: Tắt tất cả lights
+        TurnOffAllLights();
+        
+        // Bước 1: Deselect emission effects
+        if (emissionOutlineManager != null)
+        {
+            emissionOutlineManager.DeselectAll();
+        }
+        
+        // Bước 2: Ẩn tất cả panels trước
         HideAllPanels();
         
-        // Bước 2: Đợi panel animation hoàn thành
+        // Bước 3: Đợi panel animation hoàn thành
         yield return new WaitWhile(() => isPanelAnimating);
         
-        // Bước 3: Di chuyển camera về vị trí ban đầu
+        // Bước 4: Di chuyển camera về vị trí ban đầu
         MoveCameraToPosition(normalCameraPosition, "");
         
-        Debug.Log("✅ Back to normal sequence hoàn thành");
+        // Bước 5: Enable lại hover light system
+        SetHoverEnabled(true);
+        
+        Debug.Log("🔄 Back to normal sequence hoàn thành - Hover enabled");
     }
     
     #endregion

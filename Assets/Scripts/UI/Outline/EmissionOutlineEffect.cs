@@ -6,7 +6,6 @@ public class EmissionOutlineEffect : MonoBehaviour
     [Header("Outline Settings")]
     [SerializeField] private Color normalEmissionColor = Color.black;
     [SerializeField] private Color hoverEmissionColor = new Color(0f, 0.5f, 1f, 2f); // Blue với intensity cao
-    [SerializeField] private Color selectedEmissionColor = new Color(0f, 1f, 0f, 2f); // Green với intensity cao
     [SerializeField] private float emissionIntensity = 2f;
     
     [Header("Animation")]
@@ -20,8 +19,7 @@ public class EmissionOutlineEffect : MonoBehaviour
     public enum OutlineState
     {
         Normal,
-        Hover,
-        Selected
+        Hover
     }
     
     private OutlineState currentState = OutlineState.Normal;
@@ -240,11 +238,6 @@ public class EmissionOutlineEffect : MonoBehaviour
                 targetEmissionColor = hoverEmissionColor * emissionIntensity;
                 targetScale = useScaleAnimation ? Vector3.Scale(originalScale, hoverScale) : originalScale;
                 break;
-                
-            case OutlineState.Selected:
-                targetEmissionColor = selectedEmissionColor * emissionIntensity;
-                targetScale = useScaleAnimation ? Vector3.Scale(originalScale, hoverScale) : originalScale;
-                break;
         }
     }
     
@@ -253,28 +246,27 @@ public class EmissionOutlineEffect : MonoBehaviour
     /// </summary>
     void OnMouseEnter()
     {
-        if (currentState != OutlineState.Selected)
-        {
-            SetOutlineState(OutlineState.Hover);
-        }
+        SetOutlineState(OutlineState.Hover);
         Debug.Log($"Mouse enter: {gameObject.name}");
+        
+        // Hiển thị hover light
+        HandleHoverLightEnter();
     }
     
     void OnMouseExit()
     {
-        if (currentState != OutlineState.Selected)
-        {
-            SetOutlineState(OutlineState.Normal);
-        }
+        SetOutlineState(OutlineState.Normal);
         Debug.Log($"Mouse exit: {gameObject.name}");
+        
+        // Ẩn hover light
+        HandleHoverLightExit();
     }
     
     void OnMouseDown()
     {
-        SetOutlineState(OutlineState.Selected);
-        Debug.Log($"Selected: {gameObject.name}");
+        Debug.Log($"Clicked: {gameObject.name}");
         
-        // Thông báo cho manager
+        // Thông báo cho manager (không thay đổi visual)
         EmissionOutlineManager manager = FindFirstObjectByType<EmissionOutlineManager>();
         if (manager != null)
         {
@@ -288,11 +280,6 @@ public class EmissionOutlineEffect : MonoBehaviour
     public void SetHoverColor(Color color)
     {
         hoverEmissionColor = color;
-    }
-    
-    public void SetSelectedColor(Color color)
-    {
-        selectedEmissionColor = color;
     }
     
     public void SetEmissionIntensity(float intensity)
@@ -363,6 +350,58 @@ public class EmissionOutlineEffect : MonoBehaviour
     public void TestRestore()
     {
         RestoreOriginalMaterials();
+    }
+    
+    /// <summary>
+    /// Xử lý hover light khi mouse enter
+    /// </summary>
+    private void HandleHoverLightEnter()
+    {
+        EventScene_Choosen eventScene = FindFirstObjectByType<EventScene_Choosen>();
+        if (eventScene != null)
+        {
+            string characterType = GetCharacterTypeFromName();
+            
+            if (characterType == "Girl")
+            {
+                eventScene.ShowGirlHoverLight();
+            }
+            else if (characterType == "Boy")
+            {
+                eventScene.ShowBoyHoverLight();
+            }
+        }
+    }
+    
+    /// <summary>
+    /// Xử lý hover light khi mouse exit
+    /// </summary>
+    private void HandleHoverLightExit()
+    {
+        EventScene_Choosen eventScene = FindFirstObjectByType<EventScene_Choosen>();
+        if (eventScene != null)
+        {
+            eventScene.HideHoverLights();
+        }
+    }
+    
+    /// <summary>
+    /// Lấy loại character từ tên GameObject
+    /// </summary>
+    private string GetCharacterTypeFromName()
+    {
+        string objName = gameObject.name.ToLower();
+        
+        if (objName.Contains("girl") || objName.Contains("female"))
+        {
+            return "Girl";
+        }
+        else if (objName.Contains("boy") || objName.Contains("male"))
+        {
+            return "Boy";
+        }
+        
+        return "";
     }
     
     void OnDestroy()

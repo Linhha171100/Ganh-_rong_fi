@@ -15,11 +15,11 @@ public class DBCart : ScriptableObject
         public string displayName;           // Tên hiển thị
 
         [Header("Visual")]
-        public GameObject prefab;           // Prefab của phụ kiện
+        public GameObject prefab;           // Prefab của Xe Hàng
         public Sprite thumbnail;            // Ảnh thumbnail
 
         [Header("Carts Settings")]
-        public CartKind cartKind;           // Loại xe hàng (Generic, DrinkCart, etc.)
+     
         public int maxStack;           // Số lượng tối đa có thể stack (1 cho xe hàng)
 
         [Header("Value Cart")]
@@ -54,10 +54,7 @@ public class DBCart : ScriptableObject
         return carts.Find(cart => cart.id == id);
     }
 
-    public List<CartDefinition> GetCartsBySlot(CartKind slot)
-    {
-        return carts.FindAll(cart => cart.cartKind == slot);
-    }
+  
 
     
 }

@@ -41,7 +41,7 @@ public class CharactorView : MonoBehaviour
             levelText.text = $"{character.Level}";
 
         if (expText != null)
-            expText.text = $"{character.Exp} / {character.ExpNext}";
+            expText.text = $"{Mathf.FloorToInt(character.Exp)} / {Mathf.FloorToInt(character.ExpNext)}";
 
         if (USDText != null)
             USDText.text = $"{character.USD}";

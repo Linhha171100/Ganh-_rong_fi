@@ -6,6 +6,17 @@ using System;
 [CreateAssetMenu(fileName = "UserInventoryDatabase", menuName = "Game/DB/UserInventoryDatabase")]
 public class UserInventoryDatabase : ScriptableObject
 {
+    // ScriptableObject quản lý kho đồ và xe đẩy của người chơi
+    // - Lưu danh sách item, số lượng, thời gian cập nhật
+    // - Lưu danh sách xe đẩy, trạng thái mở khóa, ngày mở khóa, độ bền
+    // - Quản lý level, coin, gem của người chơi
+    // - Thêm/xóa item, kiểm tra số lượng, kiểm tra đủ item
+    // - Mở khóa xe đẩy, kiểm tra xe đã mở, lấy danh sách xe đã mở
+    // - Xóa toàn bộ dữ liệu, lưu/tải dữ liệu
+    // - Tự động xóa item số lượng <= 0 khi cập nhật
+    //
+    // Sử dụng cho lưu trữ dữ liệu inventory của user trong game
+
     [System.Serializable]
     public class InventoryItem
     {
@@ -27,14 +38,14 @@ public class UserInventoryDatabase : ScriptableObject
         public string cartId;              // ID của cart trong CartDatabase
         public bool isUnlocked;            // Đã mở khóa chưa
         public DateTime unlockDate;        // Ngày mở khóa
-        public int currentDurability;      // Độ bền hiện tại
+
         
         public UserCart(string id, bool unlocked = false)
         {
             cartId = id;
             isUnlocked = unlocked;
             unlockDate = DateTime.Now;
-            currentDurability = 100;
+
         }
     }
     
@@ -48,6 +59,7 @@ public class UserInventoryDatabase : ScriptableObject
     public int totalGems = 100;
 
     // Item management methods
+    // Thêm item vào kho, nếu đã có thì tăng số lượng
     public void AddItem(string itemId, int quantity = 1)
     {
         var existingItem = userItems.Find(item => item.itemId == itemId);
@@ -61,14 +73,16 @@ public class UserInventoryDatabase : ScriptableObject
             userItems.Add(new InventoryItem(itemId, quantity));
         }
 
-        RefreshInventory();
+        RefreshInventory(); // Xóa item số lượng <= 0
     }
 
+    // Xóa các item có số lượng <= 0 khỏi kho
     public void RefreshInventory()
     {
         userItems.RemoveAll(item => item.quantity <= 0);
     }
 
+    // Xóa item khỏi kho, trả về true nếu xóa thành công
     public bool RemoveItem(string itemId, int quantity = 1)
     {
         var existingItem = userItems.Find(item => item.itemId == itemId);
@@ -76,7 +90,6 @@ public class UserInventoryDatabase : ScriptableObject
         {
             existingItem.quantity -= quantity;
             existingItem.lastUpdated = DateTime.Now;
-            
             // Xóa item nếu số lượng = 0
             if (existingItem.quantity <= 0)
             {
@@ -87,18 +100,21 @@ public class UserInventoryDatabase : ScriptableObject
         return false;
     }
     
+    // Lấy số lượng item theo id
     public int GetItemQuantity(string itemId)
     {
         var item = userItems.Find(i => i.itemId == itemId);
         return item != null ? item.quantity : 0;
     }
     
+    // Kiểm tra có đủ số lượng item không
     public bool HasItem(string itemId, int requiredQuantity = 1)
     {
         return GetItemQuantity(itemId) >= requiredQuantity;
     }
     
     // Cart management methods
+    // Mở khóa xe đẩy cho user
     public void UnlockCart(string cartId)
     {
         var existingCart = userCarts.Find(cart => cart.cartId == cartId);
@@ -113,12 +129,14 @@ public class UserInventoryDatabase : ScriptableObject
         }
     }
     
+    // Kiểm tra xe đẩy đã mở khóa chưa
     public bool IsCartUnlocked(string cartId)
     {
         var cart = userCarts.Find(c => c.cartId == cartId);
         return cart != null && cart.isUnlocked;
     }
     
+    // Lấy danh sách id các xe đẩy đã mở khóa
     public List<string> GetUnlockedCartIds()
     {
         var unlockedCarts = new List<string>();
@@ -133,6 +151,7 @@ public class UserInventoryDatabase : ScriptableObject
     }
     
     // Utility methods
+    // Xóa toàn bộ dữ liệu inventory và cart của user
     public void ClearAllData()
     {
         userItems.Clear();
@@ -142,12 +161,14 @@ public class UserInventoryDatabase : ScriptableObject
         totalGems = 100;
     }
     
+    // Lưu dữ liệu (chưa implement)
     public void SaveData()
     {
         // Implement save to file/cloud
         Debug.Log("Saving user inventory data...");
     }
     
+    // Tải dữ liệu (chưa implement)
     public void LoadData()
     {
         // Implement load from file/cloud

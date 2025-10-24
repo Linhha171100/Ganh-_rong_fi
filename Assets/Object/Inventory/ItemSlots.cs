@@ -31,15 +31,69 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     public void SetupAccessory(DBAccessory.AccessoryDefinition accessory, int quantity)
     {
+        // Nếu slot đã có item thì tìm slot trống khác để add
+        if (currentItem != null)
+        {
+            if (inventory != null)
+            {
+                foreach (var slot in inventory.GetComponentsInChildren<ItemSlot>())
+                {
+                    if (slot != this && slot.currentItem == null && slot.isAccessorySlot)
+                    {
+                        slot.SetupAccessory(accessory, quantity);
+                        return;
+                    }
+                }
+            }
+            // Nếu không có slot trống thì không làm gì
+            return;
+        }
         currentItem = accessory;
-        currentQuantity = quantity;
+        currentQuantity = 1; // Luôn là 1
         UpdateUI();
     }
 
     public void SetupMaterial(DBMaterial.MaterialDefinition material, int quantity)
     {
+        if (currentItem != null)
+        {
+            if (inventory != null)
+            {
+                foreach (var slot in inventory.GetComponentsInChildren<ItemSlot>())
+                {
+                    if (slot != this && slot.currentItem == null && !slot.isAccessorySlot)
+                    {
+                        slot.SetupMaterial(material, quantity);
+                        return;
+                    }
+                }
+            }
+            return;
+        }
         currentItem = material;
-        currentQuantity = quantity;
+        currentQuantity = 1;
+        UpdateUI();
+    }
+
+    public void SetupCart(DBCart.CartDefinition cart, int quantity)
+    {
+        if (currentItem != null)
+        {
+            if (inventory != null)
+            {
+                foreach (var slot in inventory.GetComponentsInChildren<ItemSlot>())
+                {
+                    if (slot != this && slot.currentItem == null)
+                    {
+                        slot.SetupCart(cart, quantity);
+                        return;
+                    }
+                }
+            }
+            return;
+        }
+        currentItem = cart;
+        currentQuantity = 1;
         UpdateUI();
     }
 
@@ -68,6 +122,10 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         {
             thumbnail = material.thumbnail;
         }
+        else if (currentItem is DBCart.CartDefinition cart)
+        {
+            thumbnail = cart.thumbnail;
+        }
 
         if (itemIcon != null && thumbnail != null)
         {
@@ -75,6 +133,7 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
             itemIcon.gameObject.SetActive(true);
         }
 
+        // Không hiển thị số lượng nếu chỉ có 1 item
         if (quantityText != null)
         {
             if (currentQuantity > 1)
@@ -94,7 +153,14 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     {
         if (currentItem == null || itemIcon == null) return;
         
-        // Chỉ tắt raycast, không thay đổi parent
+        // Lưu parent hiện tại để trả về sau
+        parentAfterDrag = itemIcon.transform.parent;
+        
+        // Chuyển icon lên Canvas để có thể di chuyển không bị giới hạn bởi slot
+        itemIcon.transform.SetParent(canvas.transform);
+        itemIcon.transform.SetAsLastSibling();
+        
+        // Tắt raycast để không cản trở việc detect drop target
         itemIcon.raycastTarget = false;
     }
 
@@ -111,9 +177,6 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
         // Bật lại raycast
         itemIcon.raycastTarget = true;
-        
-        // Trả icon về vị trí ban đầu trong slot
-        itemIcon.transform.localPosition = Vector3.zero;
 
         // Tìm slot đích
         var results = new List<RaycastResult>();
@@ -139,11 +202,19 @@ public class ItemSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
             {
                 targetSlot.SetupMaterial(material, currentQuantity);
             }
+            else if (currentItem is DBCart.CartDefinition cart)
+            {
+                targetSlot.SetupCart(cart, currentQuantity);
+            }
             
             // Clear slot cũ
             ClearSlot();
         }
-        // Nếu không thả vào slot hợp lệ, giữ nguyên - không cần làm gì thêm
+        
+        // Luôn trả icon về parent ban đầu (slot gốc)
+        itemIcon.transform.SetParent(parentAfterDrag);
+        itemIcon.transform.localPosition = Vector3.zero;
+        itemIcon.transform.SetAsFirstSibling();
     }
 
     public void OnDrop(PointerEventData eventData) {

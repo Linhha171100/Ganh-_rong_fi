@@ -21,6 +21,16 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     public GameObject panelInventoryCraft;
 
     public GameObject panelCharacter;
+
+    public GameObject panelTutorial;
+
+    public GameObject panelShopMoney;
+
+    public GameObject panelShopCart;
+
+    public GameObject panelShopInventory;
+
+
     
     [Header("Inventory Sync")]
     public InventoryMaterialSync materialSyncManager; // Reference tới sync manager
@@ -48,6 +58,24 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     public Button BtnShowInventoryCraft;
 
     public Button BtnCloseInventoryCraft;
+
+    public Button BtnShowTutorial;
+
+    public Button BtnCloseTutorial;
+
+    public Button BtnShowShopMoney;
+
+    public Button BtnCloseShopMoney;
+
+    public Button BtnShowShopCart;
+
+    public Button BtnCloseShopCart;
+
+    public Button BtnShowShopInventory;
+
+    public Button BtnCloseShopInventory;
+
+    
 
 
     [Header("Buttons Scene Inventory")]
@@ -78,6 +106,18 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         BtnShowInventoryCraft.onClick.AddListener(ShowInventoryCraft);
         BtnCloseInventoryCraft.onClick.AddListener(HideInventoryCraft);
 
+        BtnShowTutorial.onClick.AddListener(() => panelTutorial.SetActive(true));
+        BtnCloseTutorial.onClick.AddListener(() => panelTutorial.SetActive(false));
+
+        BtnShowShopMoney.onClick.AddListener(() => panelShopMoney.SetActive(true));
+        BtnCloseShopMoney.onClick.AddListener(() => panelShopMoney.SetActive(false));
+
+        BtnShowShopCart.onClick.AddListener(() => panelShopCart.SetActive(true));
+        BtnCloseShopCart.onClick.AddListener(() => panelShopCart.SetActive(false));
+
+        BtnShowShopInventory.onClick.AddListener(() => panelShopInventory.SetActive(true));
+        BtnCloseShopInventory.onClick.AddListener(() => panelShopInventory.SetActive(false));
+
         // Gán sự kiện cho buttons tăng chỉ số
         BtnAddBeauty.onClick.AddListener(AddBeauty);
         BtnAddIntelligence.onClick.AddListener(AddIntelligence);
@@ -90,6 +130,10 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         HideInventoryPanel();
         HideInventoryCart();
         HideInventoryCraft();
+        HidePanelTutorial();
+        HidePanelShopMoney();
+        HidePanelShopCart();
+        HidePanelShopInventory();
         
         // Khởi tạo UI character stats
         RefreshCharacterUI();
@@ -169,7 +213,7 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         // Sync lại khi ẩn Panel Inventory
         if (materialSyncManager != null)
         {
-            materialSyncManager.ForceSyncNow();
+            materialSyncManager.ForceSyncMaterial();
         }
     }
     private void HideInventoryCraft()
@@ -194,7 +238,7 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         // Sync lại khi ẩn Panel Kho Hàng
         if (materialSyncManager != null)
         {
-            materialSyncManager.ForceSyncNow();
+            materialSyncManager.ForceSyncMaterial();
         }
     }
 
@@ -209,6 +253,45 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         }
     }
     
+    private void ShowPanelTutorial()
+    {
+        panelTutorial.SetActive(true);
+    }
+
+    private void HidePanelTutorial()
+    {
+        panelTutorial.SetActive(false);
+    }
+
+    private void HidePanelShopMoney()
+    {
+        panelShopMoney.SetActive(false);
+    }
+
+    private void ShowPanelShopMoney()
+    {
+        panelShopMoney.SetActive(true);
+    }
+
+    private void HidePanelShopCart()
+    {
+        panelShopCart.SetActive(false);
+    }
+
+    private void ShowPanelShopCart()
+    {
+        panelShopCart.SetActive(true);
+    }
+
+    private void HidePanelShopInventory()
+    {
+        panelShopInventory.SetActive(false);
+    }
+    private void ShowPanelShopInventory()
+    {
+        panelShopInventory.SetActive(true);
+    }
+    
     #region Character Stats Methods
     /// <summary>
     /// Tăng chỉ số Beauty
@@ -220,16 +303,16 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
             Debug.LogError("[UIManager] CharacterManager.Instance không tồn tại!");
             return;
         }
-        
+
         // Kiểm tra có đủ Points không
         if (CharacterManager.Instance.Points >= 1f)
         {
             // Tăng Beauty và trừ Points
             CharacterManager.Instance.Beauty += 1f;
             CharacterManager.Instance.Points -= 1f;
-            
+
             Debug.Log($"[UIManager] ✓ Tăng Beauty! Beauty: {CharacterManager.Instance.Beauty}, Points còn lại: {CharacterManager.Instance.Points}");
-            
+
             // Cập nhật UI
             UpdateStatsUI();
         }

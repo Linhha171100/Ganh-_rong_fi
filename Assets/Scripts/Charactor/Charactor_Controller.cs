@@ -39,6 +39,22 @@ namespace stater.ThirdPersonCharacter
         bool inputSprint;
         private bool inputTake;
         private bool inputInteract;
+        
+        // Mouse click movement
+        [Header("Mouse Movement")]
+        [Tooltip("Enable right click to move character")]
+        public bool enableMouseMovement = true;
+        [Tooltip("Distance threshold to stop moving")]
+        public float stopDistance = 1.5f;
+        [Tooltip("Time window for detecting double click (seconds)")]
+        public float doubleClickTime = 0.5f;
+        
+        private Vector3 targetPosition;
+        private bool isMovingToTarget = false;
+        private bool isRunningToTarget = false;
+        private float lastRightClickTime = 0f;
+        private int rightClickCount = 0;
+        private bool shouldSprint = false;
 
         Animator animator;
         CharacterController cc;
@@ -133,6 +149,15 @@ namespace stater.ThirdPersonCharacter
             inputTake = Input.GetKeyDown(KeyCode.E);
             inputInteract = Input.GetKeyDown(interactionKey);
             
+            // Handle mouse right click movement
+            HandleMouseMovement();
+            
+            // Reset right click counter after timeout
+            if (Time.time - lastRightClickTime > doubleClickTime)
+            {
+                rightClickCount = 0;
+            }
+            
             // Debug input detection
             if (inputInteract)
             {
@@ -170,8 +195,8 @@ namespace stater.ThirdPersonCharacter
                 float minimumSpeed = 0.9f;
                 animator.SetBool("run", cc.velocity.magnitude > minimumSpeed);
 
-                // Sprint
-                isSprinting = cc.velocity.magnitude > minimumSpeed && inputSprint;
+                // Sprint - use unified sprint logic
+                isSprinting = cc.velocity.magnitude > minimumSpeed && shouldSprint;
                 animator.SetBool("sprint", isSprinting);
 
                 animator.SetBool("Take", isTakeing);
@@ -192,22 +217,136 @@ namespace stater.ThirdPersonCharacter
             HeadHittingDetect();
         }
 
+        // Handle mouse right click movement
+        private void HandleMouseMovement()
+        {
+            if (!enableMouseMovement) return;
+            
+            // Check for right mouse button click
+            if (Input.GetMouseButtonDown(1)) // Right mouse button = 1
+            {
+                float currentTime = Time.time;
+                
+                // Check if this is a double click
+                if (currentTime - lastRightClickTime <= doubleClickTime)
+                {
+                    rightClickCount++;
+                }
+                else
+                {
+                    rightClickCount = 1; // Reset count for new click sequence
+                }
+                
+                lastRightClickTime = currentTime;
+                
+                // Cast a ray from camera to mouse position
+                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+                RaycastHit hit;
+                
+                // Check if ray hits something on ground layer or any collider
+                if (Physics.Raycast(ray, out hit))
+                {
+                    targetPosition = hit.point;
+                    targetPosition.y = transform.position.y; // Keep same Y level
+                    isMovingToTarget = true;
+                    
+                    // Determine if running or walking based on click count
+                    if (rightClickCount >= 2)
+                    {
+                        isRunningToTarget = true;
+                        Debug.Log($"[MouseMovement] RUNNING to target: {targetPosition}, Distance: {Vector3.Distance(transform.position, targetPosition)}, Speed: {velocity + sprintAdittion}");
+                        // Draw debug line in green for running
+                        Debug.DrawLine(transform.position, targetPosition, Color.green, 2f);
+                    }
+                    else
+                    {
+                        isRunningToTarget = false;
+                        Debug.Log($"[MouseMovement] Walking to target: {targetPosition}, Distance: {Vector3.Distance(transform.position, targetPosition)}, Speed: {velocity}");
+                        // Draw debug line in red for walking
+                        Debug.DrawLine(transform.position, targetPosition, Color.red, 2f);
+                    }
+                }
+            }
+            
+            // Distance check is now handled in FixedUpdate
+        }
 
         // With the inputs and animations defined, FixedUpdate is responsible for applying movements and actions to the player
         private void FixedUpdate()
         {
 
+            // Determine if character should sprint (keyboard input OR mouse running)
+            shouldSprint = (inputSprint && (inputHorizontal != 0 || inputVertical != 0)) || isRunningToTarget;
+            
             // Sprinting velocity boost or crounching desacelerate
             float velocityAdittion = 0;
-            if (isSprinting)
+            if (shouldSprint)
                 velocityAdittion = sprintAdittion;
             if (isCrouching)
                 velocityAdittion = -(velocity * 0.50f); // -50% velocity
+                
+            // Debug speed information
+            if (shouldSprint && (inputHorizontal != 0 || inputVertical != 0 || isMovingToTarget))
+            {
+                float totalSpeed = velocity + velocityAdittion;
+                Debug.Log($"[SpeedDebug] Sprinting - Total Speed: {totalSpeed} (Base: {velocity} + Sprint: {sprintAdittion})");
+            }
 
-            // Direction movement
-            float directionX = inputHorizontal * (velocity + velocityAdittion) * Time.deltaTime;
-            float directionZ = inputVertical * (velocity + velocityAdittion) * Time.deltaTime;
+            // Direction movement - handle both keyboard and mouse input
+            float directionX = 0;
+            float directionZ = 0;
             float directionY = 0;
+            
+            // Mouse movement takes priority over keyboard input
+            if (isMovingToTarget && enableMouseMovement)
+            {
+                // Check if we reached the target first
+                float distanceToTarget = Vector3.Distance(transform.position, targetPosition);
+                if (distanceToTarget <= stopDistance)
+                {
+                    isMovingToTarget = false;
+                    isRunningToTarget = false; // Reset running state
+                    Debug.Log($"[MouseMovement] Reached target position. Final distance: {distanceToTarget}");
+                    directionX = 0;
+                    directionZ = 0;
+                }
+                else
+                {
+                    // Calculate direction to target in world space, then convert to camera space
+                    Vector3 worldDirection = (targetPosition - transform.position).normalized;
+                    
+                    // Convert world direction to camera-relative direction
+                    Vector3 cameraForward = Camera.main.transform.forward;
+                    Vector3 cameraRight = Camera.main.transform.right;
+                    
+                    cameraForward.y = 0;
+                    cameraRight.y = 0;
+                    cameraForward.Normalize();
+                    cameraRight.Normalize();
+                    
+                    // Project world direction onto camera axes
+                    float forwardAmount = Vector3.Dot(worldDirection, cameraForward);
+                    float rightAmount = Vector3.Dot(worldDirection, cameraRight);
+                    
+                    // Use the same speed calculation as keyboard input
+                    directionX = rightAmount * (velocity + velocityAdittion) * Time.deltaTime;
+                    directionZ = forwardAmount * (velocity + velocityAdittion) * Time.deltaTime;
+                }
+            }
+            else
+            {
+                // Use keyboard input
+                directionX = inputHorizontal * (velocity + velocityAdittion) * Time.deltaTime;
+                directionZ = inputVertical * (velocity + velocityAdittion) * Time.deltaTime;
+                
+                // Cancel mouse movement if player uses keyboard
+                if ((inputHorizontal != 0 || inputVertical != 0) && isMovingToTarget)
+                {
+                    isMovingToTarget = false;
+                    isRunningToTarget = false; // Reset running state
+                    Debug.Log("[MouseMovement] Cancelled by keyboard input");
+                }
+            }
 
             // Jump handler
             if (isJumping)

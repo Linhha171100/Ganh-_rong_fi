@@ -18,9 +18,9 @@ namespace IdyllicFantasyNature
         // Start is called before the first frame update
         private void Start()
         {
-            // locks cursor and makes it invisible
-            Cursor.lockState = Cursor.lockState;
-            Cursor.visible = false;
+            // Show cursor by default
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
 
         // Update is called once per frame

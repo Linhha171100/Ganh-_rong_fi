@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class LoginSignUpManager : MonoBehaviour
 {
@@ -15,6 +18,7 @@ public class LoginSignUpManager : MonoBehaviour
     [Header("Button References")]
     [SerializeField] private Button createAccountButton;
     [SerializeField] private Button loginButton;
+    [SerializeField] private Button exitButton;
     
     private FirebaseManager firebaseManager;
     
@@ -37,6 +41,9 @@ public class LoginSignUpManager : MonoBehaviour
             
         if (loginButton != null)
             loginButton.onClick.AddListener(ShowLoginPanel);
+            
+        if (exitButton != null)
+            exitButton.onClick.AddListener(ExitGame);
         
         // Khởi tạo UI
         InitializeUI();
@@ -56,6 +63,9 @@ public class LoginSignUpManager : MonoBehaviour
             
         if (loginButton != null)
             loginButton.onClick.RemoveListener(ShowLoginPanel);
+            
+        if (exitButton != null)
+            exitButton.onClick.RemoveListener(ExitGame);
     }
     
     private void InitializeUI()
@@ -178,5 +188,55 @@ public class LoginSignUpManager : MonoBehaviour
         }
     }
     
+    /// <summary>
+    /// Thoát game
+    /// </summary>
+    public void ExitGame()
+    {
+        Debug.Log("Thoát game...");
+        
+        // Lưu dữ liệu trước khi thoát (nếu có)
+        SaveGameData();
+        
+        // Thoát game
+        QuitApplication();
+    }
+    
+    /// <summary>
+    /// Lưu dữ liệu game trước khi thoát
+    /// </summary>
+    private void SaveGameData()
+    {
+        try
+        {
+            // Lưu character data nếu có
+            if (CharacterManager.Instance != null)
+            {
+                CharacterManager.Instance.SaveCharacter();
+                Debug.Log("✓ Đã lưu dữ liệu nhân vật");
+            }
+            
+            // Có thể thêm lưu inventory, settings, etc. ở đây
+            Debug.Log("✓ Đã lưu tất cả dữ liệu game");
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"Lỗi khi lưu dữ liệu: {e.Message}");
+        }
+    }
+    
+    /// <summary>
+    /// Thoát ứng dụng
+    /// </summary>
+    private void QuitApplication()
+    {
+        #if UNITY_EDITOR
+            // Trong Unity Editor
+            EditorApplication.isPlaying = false;
+        #else
+            // Trong build game
+            Application.Quit();
+        #endif
+    }
 
 }

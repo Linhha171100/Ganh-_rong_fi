@@ -102,12 +102,11 @@ MonoBehaviour:
   EnegyMax: 100
   Distance: 50
   EnegyConsumptionRate: 1
-  EnegyRecoveryRate: 5
   Level: 1
   Exp: 0
   ExpBase: 100
   ExpNext: 1000
-  K: 1
+  K: 1.5
   Money: 100
   USD: 0
   Strength: 100
@@ -132,7 +131,17 @@ MonoBehaviour:
   jumpForce: 18
   jumpTime: 0.6
   gravity: 10
+  enableMouseMovement: 1
+  stopDistance: 1.5
+  doubleClickTime: 0.5
   takeRange: 1
+  interactionKey: 102
+  tutorialManager: {fileID: 0}
+  interactionPrompt: {fileID: 0}
+  interactionPromptE: {fileID: 0}
+  interactionPromptArrow: {fileID: 0}
+  interactionPromptMouse: {fileID: 0}
+  interactionPromptSIRO: {fileID: 0}
 --- !u!114 &5725062655303817638
 MonoBehaviour:
   m_ObjectHideFlags: 0
