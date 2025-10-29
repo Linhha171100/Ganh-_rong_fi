@@ -1,7 +1,9 @@
 using UnityEngine;
+using System;
 
 public class PlacementPoint : MonoBehaviour
 {
+    public static event Action<PlacementPoint> OnHighDangerPlaced;
     [Header("Point Settings")]
     public bool isOccupied = false; // Điểm đã được sử dụng chưa
     public GameObject placedObject; // Object đã được đặt tại điểm này
@@ -13,6 +15,11 @@ public class PlacementPoint : MonoBehaviour
     public Color previewColor = Color.yellow;
     public float gizmoSize = 1f;
     
+    [Header("Danger Settings")]
+    [Range(0, 100)]
+    [Tooltip("Mức độ nguy hiểm của điểm đặt (0% - 100%).")]
+    public int dangerLevelPercent = 0;
+    
     [Header("Placement Rotation")]
     public Vector3 placeRotationOffset = new Vector3(0, 0, 0); // Offset cộng thêm khi đặt
     
@@ -21,6 +28,11 @@ public class PlacementPoint : MonoBehaviour
     public int pointID = 0;
     
     private bool isInPreview = false;
+
+    public float GetDanger01()
+    {
+        return dangerLevelPercent / 100f;
+    }
     
     void Start()
     {
@@ -54,6 +66,12 @@ public class PlacementPoint : MonoBehaviour
         isOccupied = true;
         
         Debug.Log($"Placed object at point {pointName} (ID: {pointID})");
+
+        // Thông báo cho NPC nếu đây là điểm 100% nguy hiểm
+        if (dangerLevelPercent >= 100)
+        {
+            OnHighDangerPlaced?.Invoke(this);
+        }
         return true;
     }
     
@@ -118,6 +136,11 @@ public class PlacementPoint : MonoBehaviour
         
         // Vẽ line chỉ hướng
         Gizmos.DrawRay(transform.position, transform.forward * gizmoSize);
+
+        // Vẽ vòng màu biểu thị mức độ nguy hiểm (xanh -> đỏ theo %)
+        Color dangerColor = Color.Lerp(Color.green, Color.red, GetDanger01());
+        Gizmos.color = dangerColor;
+        Gizmos.DrawWireSphere(transform.position, gizmoSize * 1.1f);
     }
     
     void OnDrawGizmosSelected()
@@ -131,7 +154,7 @@ public class PlacementPoint : MonoBehaviour
         // Vẽ text label (chỉ trong Scene view)
         #if UNITY_EDITOR
         UnityEditor.Handles.Label(transform.position + Vector3.up * 0.5f, 
-            $"{pointName}\nID: {pointID}\nStatus: {(isOccupied ? "Occupied" : "Available")}");
+            $"{pointName}\nID: {pointID}\nStatus: {(isOccupied ? "Occupied" : "Available")}\nDanger: {dangerLevelPercent}%");
         #endif
     }
     
@@ -148,5 +171,19 @@ public class PlacementPoint : MonoBehaviour
     void OnTriggerExit(Collider other)
     {
         // Logic xử lý khi object rời khỏi vùng điểm
+    }
+    
+    // Xóa object theo runtime, an toàn trong Play Mode
+    public bool RemoveObjectRuntime()
+    {
+        if (!isOccupied || placedObject == null)
+        {
+            return false;
+        }
+        Destroy(placedObject);
+        placedObject = null;
+        isOccupied = false;
+        Debug.Log($"Runtime removed object at point {pointName} (ID: {pointID})");
+        return true;
     }
 }

@@ -6,7 +6,7 @@ public class PlayerSpawner : MonoBehaviour
     public GameObject playerBoyPrefab;
     public GameObject playerGirlPrefab;
 
-    void Start()
+    private void Start()
     {
         if (UI_ChoosenManager.Instance == null) return;
 
