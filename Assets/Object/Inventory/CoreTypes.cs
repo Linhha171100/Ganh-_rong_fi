@@ -20,7 +20,9 @@ namespace Game.Inventory
         Pants,       // Quần
         Shoes,       // Giày
         Accessory,   // Phụ kiện tổng quát (vòng cổ, nhẫn...)
-        Weapon       // Vũ khí/công cụ
+        Weapon,       // Vũ khí/công cụ
+        Hair,         // Tóc
+        SpecialDocument // Tài liệu đặc biệt
     }
 
     // 3 kiểu phương tiện kinh doanh chính

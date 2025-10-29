@@ -25,12 +25,14 @@ public class CharacterItems : ScriptableObject
 
         
     }
-    public enum AccessoryType
-        {
-            Hat,
-            Shirt,
-            Pants,
-            Shoes,
-            Accessory, // Vòng cổ, nhẫn, v.v.
-            Weapon // Vũ khí/Công cụ
-        }
+public enum AccessoryType
+{
+    Hat,
+    Shirt,
+    Pants,
+    Shoes,
+    Accessory, // Vòng cổ, nhẫn, v.v.
+    Weapon, // Vũ khí/Công cụ
+    Hair,// Tóc
+    SpecialDocument // Tài liệu đặc biệt
+}

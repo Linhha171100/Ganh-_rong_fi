@@ -49,6 +49,8 @@ public class DBAccessory : ScriptableObject
     {
         switch (slot)
         {
+            case AccessorySlot.Hair:
+                return "Tóc";
             case AccessorySlot.Hat:
                 return "Mũ";
             case AccessorySlot.Shirt:
@@ -61,6 +63,8 @@ public class DBAccessory : ScriptableObject
                 return "Phụ kiện (vòng cổ, nhẫn...)";
             case AccessorySlot.Weapon:
                 return "Vũ khí/Công cụ";
+            case AccessorySlot.SpecialDocument:
+                return "Tài liệu đặc biệt";
             default:
                 return slot.ToString();
         }

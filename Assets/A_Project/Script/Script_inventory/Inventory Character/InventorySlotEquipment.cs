@@ -10,6 +10,10 @@ public class InventorySlotEquipment : MonoBehaviour, IDropHandler
 
     [Header("UI")]
     public Image equippedImage; // Image hiển thị vật phẩm đã trang bị
+    [Tooltip("Image nền/slot để đổi sprite khi trang bị (để trống sẽ dùng equippedImage)")]
+    public Image slotImage;
+    [Tooltip("Sprite hiển thị khi slot trống (empty state)")]
+    public Sprite emptySlotSprite;
 
     [HideInInspector] public CharacterItems equippedItem;
 
@@ -38,10 +42,12 @@ public class InventorySlotEquipment : MonoBehaviour, IDropHandler
     public void EquipItem(CharacterItems item)
     {
         equippedItem = item;
-        if (equippedImage != null)
+        // Đổi ảnh slot (ưu tiên slotImage nếu có, nếu không dùng equippedImage)
+        Image targetImage = slotImage != null ? slotImage : equippedImage;
+        if (targetImage != null)
         {
-            equippedImage.sprite = item.image;
-            equippedImage.enabled = true;
+            targetImage.sprite = item.image;
+            targetImage.enabled = true;
         }
         // Cộng bonus khi trang bị
         if (CharacterManager.Instance != null)
@@ -55,10 +61,19 @@ public class InventorySlotEquipment : MonoBehaviour, IDropHandler
         if (equippedItem != null && CharacterManager.Instance != null)
             CharacterManager.Instance.RemoveItemBonus(equippedItem);
         equippedItem = null;
-        if (equippedImage != null)
+        Image targetImage = slotImage != null ? slotImage : equippedImage;
+        if (targetImage != null)
         {
-            equippedImage.sprite = null;
-            equippedImage.enabled = false;
+            if (emptySlotSprite != null)
+            {
+                targetImage.sprite = emptySlotSprite;
+                targetImage.enabled = true;
+            }
+            else
+            {
+                targetImage.sprite = null;
+                targetImage.enabled = false;
+            }
         }
     }
 }
