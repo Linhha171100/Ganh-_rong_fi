@@ -21,9 +21,11 @@ public class CharacterItems : ScriptableObject
     public int intelligenceBonus; // Tăng thông minh  
     public int beautyBonus;       // Tăng sắc đẹp
 
- 
+    [Header("Special document settings")]
 
-        
+    public bool isSpecialDocument; // Có phải là tài liệu đặc biệt không
+    public string documentID;      // ID của tài liệu đặc biệt
+
     }
 public enum AccessoryType
 {

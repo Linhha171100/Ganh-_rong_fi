@@ -28,6 +28,10 @@ public class InventoryMaterialSync : MonoBehaviour
     public bool hideOriginalWhenInKhoXe = false; // Ẩn gốc khi hiện trong Kho xe
     public bool startInOriginalPanel = true; // Bắt đầu game ở Panel gốc
     
+    [Header("Responsive Settings")]
+    [Tooltip("Khoảng cách từ đáy màn hình đến Quick Slot (theo anchor), đơn vị pixel trên canvas")] 
+    public float quickSlotBottomOffset = 48f;
+    
     private Transform originalMaterialParent; // Parent gốc của Inventory-Material
     private Transform originalQuickSlotParent; // Parent gốc của Panel_slot_quick
     private bool isCurrentlyInKhoHang = false; // Inventory-Material state
@@ -170,9 +174,8 @@ public class InventoryMaterialSync : MonoBehaviour
         if (originalMaterialInventory == null || targetParentInKhoHang == null) return;
         
         // Di chuyển Inventory-Material vào Panel Kho Hàng
-        originalMaterialInventory.transform.SetParent(targetParentInKhoHang);
-        originalMaterialInventory.transform.localPosition = Vector3.zero;
-        originalMaterialInventory.transform.localScale = Vector3.one;
+        originalMaterialInventory.transform.SetParent(targetParentInKhoHang, false);
+        ApplyStretchToParent(originalMaterialInventory);
         
         // Ẩn Panel Inventory gốc nếu cần
         if (hideOriginalWhenInKhoHang && panelInventory != null)
@@ -189,9 +192,8 @@ public class InventoryMaterialSync : MonoBehaviour
         if (originalMaterialInventory == null || originalMaterialParent == null) return;
         
         // Di chuyển Inventory-Material về Panel gốc
-        originalMaterialInventory.transform.SetParent(originalMaterialParent);
-        originalMaterialInventory.transform.localPosition = Vector3.zero;
-        originalMaterialInventory.transform.localScale = Vector3.one;
+        originalMaterialInventory.transform.SetParent(originalMaterialParent, false);
+        ApplyStretchToParent(originalMaterialInventory);
         
         // Hiện lại Panel Inventory gốc nếu đã ẩn
         if (hideOriginalWhenInKhoHang && panelInventory != null)
@@ -208,9 +210,8 @@ public class InventoryMaterialSync : MonoBehaviour
         if (originalQuickSlotPanel == null || targetParentInKhoXe == null) return;
         
         // Di chuyển Panel_slot_quick vào Panel Kho xe
-        originalQuickSlotPanel.transform.SetParent(targetParentInKhoXe);
-        originalQuickSlotPanel.transform.localPosition = new Vector3(0, -450, 0);
-        originalQuickSlotPanel.transform.localScale = Vector3.one;
+        originalQuickSlotPanel.transform.SetParent(targetParentInKhoXe, false);
+        ApplyBottomCenter(originalQuickSlotPanel, quickSlotBottomOffset);
         
         // Ẩn Panel Main gốc nếu cần
         if (hideOriginalWhenInKhoXe && panelMain != null)
@@ -227,9 +228,8 @@ public class InventoryMaterialSync : MonoBehaviour
         if (originalQuickSlotPanel == null || originalQuickSlotParent == null) return;
         
         // Di chuyển Panel_slot_quick về Panel gốc
-        originalQuickSlotPanel.transform.SetParent(originalQuickSlotParent);
-        originalQuickSlotPanel.transform.localPosition = new Vector3(0, -450, 0);
-        originalQuickSlotPanel.transform.localScale = Vector3.one;
+        originalQuickSlotPanel.transform.SetParent(originalQuickSlotParent, false);
+        ApplyBottomCenter(originalQuickSlotPanel, quickSlotBottomOffset);
         
         // Hiện lại Panel Main gốc nếu đã ẩn
         if (hideOriginalWhenInKhoXe && panelMain != null)
@@ -248,9 +248,8 @@ public class InventoryMaterialSync : MonoBehaviour
     {
         if (originalMaterialInventory != null && originalMaterialParent != null)
         {
-            originalMaterialInventory.transform.SetParent(originalMaterialParent);
-            originalMaterialInventory.transform.localPosition = Vector3.zero;
-            originalMaterialInventory.transform.localScale = Vector3.one;
+            originalMaterialInventory.transform.SetParent(originalMaterialParent, false);
+            ApplyStretchToParent(originalMaterialInventory);
             isCurrentlyInKhoHang = false;
             Debug.Log("Inventory-Material ensured to start in original panel");
         }
@@ -261,12 +260,36 @@ public class InventoryMaterialSync : MonoBehaviour
     {
         if (originalQuickSlotPanel != null && originalQuickSlotParent != null)
         {
-            originalQuickSlotPanel.transform.SetParent(originalQuickSlotParent);
-            originalQuickSlotPanel.transform.localPosition = new Vector3(0, -450, 0);
-            originalQuickSlotPanel.transform.localScale = Vector3.one;
+            originalQuickSlotPanel.transform.SetParent(originalQuickSlotParent, false);
+            ApplyBottomCenter(originalQuickSlotPanel, quickSlotBottomOffset);
             isCurrentlyInKhoXe = false;
             Debug.Log("Panel_slot_quick ensured to start in original panel");
         }
+    }
+
+    // === Helpers: Anchor-based responsive layout ===
+    void ApplyStretchToParent(GameObject go)
+    {
+        var rt = go.GetComponent<RectTransform>();
+        if (rt == null) return;
+        rt.anchorMin = new Vector2(0f, 0f);
+        rt.anchorMax = new Vector2(1f, 1f);
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = Vector2.zero;
+        rt.sizeDelta = Vector2.zero;
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+    }
+
+    void ApplyBottomCenter(GameObject go, float bottomOffset)
+    {
+        var rt = go.GetComponent<RectTransform>();
+        if (rt == null) return;
+        rt.anchorMin = new Vector2(0.5f, 0f);
+        rt.anchorMax = new Vector2(0.5f, 0f);
+        rt.pivot = new Vector2(0.5f, 0f);
+        rt.anchoredPosition = new Vector2(0f, bottomOffset);
+        // giữ nguyên sizeDelta hiện có để không phá layout nội dung quick slot
     }
     
     // Method để toggle giữa 2 panels cho Material

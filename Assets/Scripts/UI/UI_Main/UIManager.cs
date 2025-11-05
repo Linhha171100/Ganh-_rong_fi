@@ -30,6 +30,10 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
 
     public GameObject panelShopInventory;
 
+    public GameObject panelInventoryCharacterItems;
+
+    public GameObject panelInventoryCharactermaterial;
+
 
     
     [Header("Inventory Sync")]
@@ -75,7 +79,11 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
 
     public Button BtnCloseShopInventory;
 
-    
+    [Header("Buttons change Inventory Character")]
+
+    public Button BtnShowInventoryCharacterItems;
+
+    public Button BtnShowInventoryCharactermaterial;
 
 
     [Header("Buttons Scene Inventory")]
@@ -118,6 +126,10 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         BtnShowShopInventory.onClick.AddListener(() => panelShopInventory.SetActive(true));
         BtnCloseShopInventory.onClick.AddListener(() => panelShopInventory.SetActive(false));
 
+        BtnShowInventoryCharacterItems.onClick.AddListener(showInventoryCharacterItems);
+        BtnShowInventoryCharactermaterial.onClick.AddListener(showInventoryCharactermaterial);
+
+
         // Gán sự kiện cho buttons tăng chỉ số
         BtnAddBeauty.onClick.AddListener(AddBeauty);
         BtnAddIntelligence.onClick.AddListener(AddIntelligence);
@@ -126,6 +138,7 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         // Mặc định hiển thị Panel GanhRong
         ShowBar();
         ShowGanhRong();
+        showInventoryCharacterItems();
         HidePanelQuick();
         HideInventoryPanel();
         HideInventoryCart();
@@ -134,7 +147,8 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         HidePanelShopMoney();
         HidePanelShopCart();
         HidePanelShopInventory();
-        
+        hideInventoryCharactermaterial();
+
         // Khởi tạo UI character stats
         RefreshCharacterUI();
 
@@ -144,6 +158,28 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     void Update()
     {
 
+    }
+
+    void showInventoryCharacterItems()
+    {
+        panelInventoryCharacterItems.SetActive(true);
+        hideInventoryCharactermaterial();
+    }
+
+    void showInventoryCharactermaterial()
+    {
+        panelInventoryCharactermaterial.SetActive(true);
+        hideInventoryCharacterItems();
+    }
+
+    void hideInventoryCharacterItems()
+    {
+        panelInventoryCharacterItems.SetActive(false);
+    }
+
+    void hideInventoryCharactermaterial()
+    {
+        panelInventoryCharactermaterial.SetActive(false);
     }
 
     void ShowGanhRong()

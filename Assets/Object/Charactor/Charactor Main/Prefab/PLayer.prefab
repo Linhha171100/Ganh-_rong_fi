@@ -2060,8 +2060,17 @@ MonoBehaviour:
   jumpForce: 15
   jumpTime: 0.85
   gravity: 9.8
-  myText: {fileID: 0}
+  enableMouseMovement: 1
+  stopDistance: 1.5
+  doubleClickTime: 0.5
   takeRange: 1
+  interactionKey: 102
+  tutorialManager: {fileID: 0}
+  interactionPrompt: {fileID: 0}
+  interactionPromptE: {fileID: 0}
+  interactionPromptArrow: {fileID: 0}
+  interactionPromptMouse: {fileID: 0}
+  interactionPromptSIRO: {fileID: 0}
 --- !u!114 &5284222843273922513
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2075,6 +2084,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Username: 
+  Enegy: 100
+  EnegyMax: 100
+  Distance: 50
+  EnegyConsumptionRate: 1
   Level: 0
   Exp: 0
   ExpBase: 100
@@ -2085,6 +2098,8 @@ MonoBehaviour:
   Strength: 100
   Beauty: 100
   Intelligence: 100
+  Points: 10
+  Environment: "Khu Ph\u1ED1"
 --- !u!143 &420701009475947938
 CharacterController:
   m_ObjectHideFlags: 0
@@ -2127,7 +2142,6 @@ MonoBehaviour:
   Flags: 131073
   NestedObjects: []
   NetworkedBehaviours:
-  - {fileID: 6112242358550548218}
   - {fileID: 4779493946241789648}
   ForceRemoteRenderTimeframe: 0
 --- !u!114 &4779493946241789648

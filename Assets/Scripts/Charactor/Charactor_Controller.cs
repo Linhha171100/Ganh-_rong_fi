@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 namespace stater.ThirdPersonCharacter
 {
-    public class Charactor_Controller : NetworkBehaviour
+    public class Charactor_Controller : MonoBehaviour
     {
 
 

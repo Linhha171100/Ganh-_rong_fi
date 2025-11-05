@@ -1504,7 +1504,6 @@ MonoBehaviour:
   EnegyMax: 100
   Distance: 10
   EnegyConsumptionRate: 0.1
-  EnegyRecoveryRate: 0
   Level: 1
   Exp: 500
   ExpBase: 100
@@ -1559,7 +1558,6 @@ MonoBehaviour:
   Flags: 131073
   NestedObjects: []
   NetworkedBehaviours:
-  - {fileID: 5573347904040249724}
   - {fileID: 4984955885072155562}
   ForceRemoteRenderTimeframe: 0
 --- !u!114 &4984955885072155562

@@ -9,15 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d402e40bb1c8d02419dfdcb25ed3a207, type: 3}
-  m_Name: Paint
+  m_Script: {fileID: 11500000, guid: adba5c8dbbbf2ce4ab3dd49b6dec9591, type: 3}
+  m_Name: Mia
   m_EditorClassIdentifier: 
-  id: Pant_001
-  displayName: "Qu\u1EA7n"
-  image: {fileID: 21300000, guid: ac191be35373f3848bfdfef756076dfe, type: 3}
-  AccessoryType: 2
-  maxStack: 1
+  id: mia_001
+  displayName: "M\xEDa"
+  image: {fileID: 21300000, guid: fb94550ecb837f444842a5667e677825, type: 3}
+  maxStack: 99
   stackable: 1
-  healthBonus: 20
-  intelligenceBonus: 20
-  beautyBonus: 20
+  buyPrice: 0
+  sellPrice: 0

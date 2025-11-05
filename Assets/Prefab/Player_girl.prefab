@@ -3037,7 +3037,17 @@ MonoBehaviour:
   jumpForce: 18
   jumpTime: 0.6
   gravity: 10
+  enableMouseMovement: 1
+  stopDistance: 1.5
+  doubleClickTime: 0.5
   takeRange: 1
+  interactionKey: 102
+  tutorialManager: {fileID: 0}
+  interactionPrompt: {fileID: 0}
+  interactionPromptE: {fileID: 0}
+  interactionPromptArrow: {fileID: 0}
+  interactionPromptMouse: {fileID: 0}
+  interactionPromptSIRO: {fileID: 0}
 --- !u!114 &1776937766005947849
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3054,8 +3064,7 @@ MonoBehaviour:
   ObjectInterest: 1
   Flags: 262145
   NestedObjects: []
-  NetworkedBehaviours:
-  - {fileID: 108433900962799466}
+  NetworkedBehaviours: []
   ForceRemoteRenderTimeframe: 0
 --- !u!114 &4768056171118529267
 MonoBehaviour:
@@ -3074,7 +3083,6 @@ MonoBehaviour:
   EnegyMax: 100
   Distance: 50
   EnegyConsumptionRate: 1
-  EnegyRecoveryRate: 5
   Level: 1
   Exp: 0
   ExpBase: 100
