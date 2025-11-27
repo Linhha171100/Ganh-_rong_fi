@@ -3087,7 +3087,7 @@ MonoBehaviour:
   Exp: 0
   ExpBase: 100
   ExpNext: 1000
-  K: 1
+  K: 1.5
   Money: 100
   USD: 10
   Strength: 10
