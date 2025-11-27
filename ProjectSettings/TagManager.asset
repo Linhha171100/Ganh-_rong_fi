@@ -11,7 +11,9 @@ TagManager:
   - NPC_SIRO
   - NPC_MERCHANT
   - NPC_GUARD
-  - Ganh_Rong
+  - kho_xe
+  - NPC_BANHANG_GANHRONG
+  - GANH_RONG
   layers:
   - Default
   - TransparentFX
@@ -20,7 +22,7 @@ TagManager:
   - Water
   - UI
   - Grid
-  - 
+  - object
   - 
   - 
   - 

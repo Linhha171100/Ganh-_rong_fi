@@ -12,12 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d402e40bb1c8d02419dfdcb25ed3a207, type: 3}
   m_Name: Special_Document
   m_EditorClassIdentifier: 
-  id: 
-  displayName: 
-  image: {fileID: 0}
+  id: sd001
+  displayName: "t\xE0i li\u1EC7u \u0111\u1EB7c bi\u1EC7t"
+  image: {fileID: 21300000, guid: d0e97f32e31a50e45a9946bf3a3b4865, type: 3}
   AccessoryType: 7
   maxStack: 1
   stackable: 1
   healthBonus: 0
   intelligenceBonus: 0
   beautyBonus: 0
+  isSpecialDocument: 1
+  documentID: 

@@ -8,6 +8,11 @@ public class CharacterManager : MonoBehaviour
         Strength += item.healthBonus;
         Intelligence += item.intelligenceBonus;
         Beauty += item.beautyBonus;
+
+        if (item.isSpecialDocument && PlacementPointManager.Instance != null)
+        {
+            PlacementPointManager.Instance.SetAllDangerLevels(0);
+        }
     }
 
     // Trừ bonus khi bỏ trang bị
@@ -16,6 +21,11 @@ public class CharacterManager : MonoBehaviour
         Strength -= item.healthBonus;
         Intelligence -= item.intelligenceBonus;
         Beauty -= item.beautyBonus;
+
+        if (item.isSpecialDocument && PlacementPointManager.Instance != null)
+        {
+            PlacementPointManager.Instance.ResetAllDangerLevelsToDefault();
+        }
     }
     public static CharacterManager Instance { get; private set; }
 

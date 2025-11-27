@@ -31,6 +31,28 @@ public class CartPlacementTimer : MonoBehaviour
         }
     }
 
+    public void PrepareTimer(float seconds)
+    {
+        durationSeconds = seconds;
+        remaining = Mathf.Max(0f, seconds);
+        isRunning = false;
+
+        onTimerTick?.Invoke(remaining);
+
+        var ui = GetComponentInChildren<CartTimerUI>();
+        if (ui != null)
+        {
+            ui.SendMessage("HandleTick", remaining, SendMessageOptions.DontRequireReceiver);
+            ui.SendMessage("UpdateVisibility", SendMessageOptions.DontRequireReceiver);
+        }
+
+        var harvestable = GetComponent<CartHarvestable>();
+        if (harvestable != null)
+        {
+            harvestable.SetReady(false);
+        }
+    }
+
     void Update()
     {
         if (!isRunning) return;

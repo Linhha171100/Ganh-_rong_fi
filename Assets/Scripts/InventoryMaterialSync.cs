@@ -15,7 +15,11 @@ public class InventoryMaterialSync : MonoBehaviour
     
     [Header("Material Inventory References")]
     public GameObject originalMaterialInventory; // Inventory-Material gốc trong Panel Inventory
+    [Tooltip("Parent mặc định của Inventory-Material trong Panel Inventory (ví dụ InventoryFrame_BG)")]
+    public Transform defaultMaterialParentInInventory;
     public Transform targetParentInKhoHang; // Vị trí trong Panel Kho Hàng để hiện Inventory-Material
+    [Tooltip("RectTransform tham chiếu để copy layout khi Inventory-Material nằm trong Panel Kho Hàng")]
+    public RectTransform khoHangLayoutReference;
     
     [Header("Quick Slot Panel References")]
     public GameObject originalQuickSlotPanel; // Panel_slot_quick gốc trong Panel Main
@@ -38,12 +42,47 @@ public class InventoryMaterialSync : MonoBehaviour
     private bool isCurrentlyInKhoXe = false; // Panel_slot_quick state
     private bool hasInitialized = false; // Đảm bảo chỉ init 1 lần
     
+    // Lưu trạng thái RectTransform để khôi phục layout khi chuyển panel
+    private RectTransformState inventoryRectState;
+    private bool hasInventoryRectState = false;
+    private RectTransformState khoHangRectState;
+    private bool hasKhoHangRectState = false;
+    private bool materialPreviousActiveState = true;
+    
     void Start()
     {
         // Lưu parent gốc của Material Inventory
         if (originalMaterialInventory != null)
         {
-            originalMaterialParent = originalMaterialInventory.transform.parent;
+            Transform currentParent = originalMaterialInventory.transform.parent;
+
+            // Nếu inventory đang nằm trong Panel Kho Hàng (do lưu scene), chuyển về Panel Inventory
+            if (currentParent != null && panelKhoHang != null && IsChildOf(currentParent, panelKhoHang.transform))
+            {
+                Debug.LogWarning("[InventoryMaterialSync] Inventory-Material đang nằm trong Panel Kho Hàng khi bắt đầu game. Sẽ chuyển về Panel Inventory.");
+                originalMaterialParent = GetDefaultInventoryParent();
+                originalMaterialInventory.transform.SetParent(originalMaterialParent, false);
+            }
+            else if (currentParent != null)
+            {
+                originalMaterialParent = currentParent;
+            }
+            else
+            {
+                originalMaterialParent = GetDefaultInventoryParent();
+            }
+
+            if (originalMaterialParent == null)
+            {
+                Debug.LogError("[InventoryMaterialSync] ⚠️ Không tìm thấy parent hợp lệ cho Inventory-Material. Hãy gán defaultMaterialParentInInventory hoặc panelInventory.");
+            }
+
+            var rect = originalMaterialInventory.GetComponent<RectTransform>();
+            if (rect != null)
+            {
+                inventoryRectState = RectTransformState.From(rect);
+                hasInventoryRectState = true;
+            }
         }
         
         // Lưu parent gốc của Quick Slot Panel
@@ -58,6 +97,8 @@ public class InventoryMaterialSync : MonoBehaviour
             EnsureInventoryInOriginalPanel();
             EnsureQuickSlotInOriginalPanel();
         }
+        EnsureKhoHangTargetParent();
+        InitKhoHangRectState();
         
         // Setup listeners cho panel state changes
         SetupPanelListeners();
@@ -171,11 +212,22 @@ public class InventoryMaterialSync : MonoBehaviour
     
     public void ShowMaterialInKhoHang()
     {
+        EnsureKhoHangTargetParent();
+
+        EnsureKhoHangTargetParent();
+
         if (originalMaterialInventory == null || targetParentInKhoHang == null) return;
         
         // Di chuyển Inventory-Material vào Panel Kho Hàng
         originalMaterialInventory.transform.SetParent(targetParentInKhoHang, false);
-        ApplyStretchToParent(originalMaterialInventory);
+        ApplyMaterialRectForKhoHang();
+
+        // Luôn đảm bảo Inventory-Material hiển thị khi ở panel kho hàng
+        materialPreviousActiveState = originalMaterialInventory.activeSelf;
+        if (!originalMaterialInventory.activeSelf)
+        {
+            originalMaterialInventory.SetActive(true);
+        }
         
         // Ẩn Panel Inventory gốc nếu cần
         if (hideOriginalWhenInKhoHang && panelInventory != null)
@@ -193,7 +245,10 @@ public class InventoryMaterialSync : MonoBehaviour
         
         // Di chuyển Inventory-Material về Panel gốc
         originalMaterialInventory.transform.SetParent(originalMaterialParent, false);
-        ApplyStretchToParent(originalMaterialInventory);
+        ApplyInventoryRectState();
+
+        // Khôi phục trạng thái active trước đó
+        originalMaterialInventory.SetActive(materialPreviousActiveState);
         
         // Hiện lại Panel Inventory gốc nếu đã ẩn
         if (hideOriginalWhenInKhoHang && panelInventory != null)
@@ -249,9 +304,13 @@ public class InventoryMaterialSync : MonoBehaviour
         if (originalMaterialInventory != null && originalMaterialParent != null)
         {
             originalMaterialInventory.transform.SetParent(originalMaterialParent, false);
-            ApplyStretchToParent(originalMaterialInventory);
+            ApplyInventoryRectState();
             isCurrentlyInKhoHang = false;
             Debug.Log("Inventory-Material ensured to start in original panel");
+        }
+        else
+        {
+            Debug.LogWarning("[InventoryMaterialSync] ⚠️ Không thể đảm bảo Inventory-Material ở panel gốc vì chưa gán originalMaterialInventory hoặc originalMaterialParent.");
         }
     }
     
@@ -268,19 +327,6 @@ public class InventoryMaterialSync : MonoBehaviour
     }
 
     // === Helpers: Anchor-based responsive layout ===
-    void ApplyStretchToParent(GameObject go)
-    {
-        var rt = go.GetComponent<RectTransform>();
-        if (rt == null) return;
-        rt.anchorMin = new Vector2(0f, 0f);
-        rt.anchorMax = new Vector2(1f, 1f);
-        rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.anchoredPosition = Vector2.zero;
-        rt.sizeDelta = Vector2.zero;
-        rt.offsetMin = Vector2.zero;
-        rt.offsetMax = Vector2.zero;
-    }
-
     void ApplyBottomCenter(GameObject go, float bottomOffset)
     {
         var rt = go.GetComponent<RectTransform>();
@@ -371,5 +417,171 @@ public class InventoryMaterialSync : MonoBehaviour
     public void ShowInKhoXePanel()
     {
         ShowQuickSlotInKhoXe();
+    }
+
+    /// <summary>
+    /// Đặt lại Layout cho Inventory-Material khi trở về panel Inventory
+    /// </summary>
+    void ApplyInventoryRectState()
+    {
+        if (!hasInventoryRectState) return;
+        var rect = originalMaterialInventory.GetComponent<RectTransform>();
+        if (rect == null) return;
+        inventoryRectState.Apply(rect);
+    }
+
+    /// <summary>
+    /// Đặt layout cho Inventory-Material khi nằm trong panel Kho Hàng (stretch full area)
+    /// </summary>
+    void ApplyMaterialRectForKhoHang()
+    {
+        var rect = originalMaterialInventory.GetComponent<RectTransform>();
+        if (rect == null) return;
+
+        InitKhoHangRectState();
+        if (!hasKhoHangRectState)
+            return;
+
+        khoHangRectState.Apply(rect);
+    }
+
+    void InitKhoHangRectState()
+    {
+        if (hasKhoHangRectState)
+            return;
+
+        if (khoHangLayoutReference != null)
+        {
+            khoHangRectState = RectTransformState.From(khoHangLayoutReference);
+            hasKhoHangRectState = true;
+            return;
+        }
+
+        khoHangRectState = RectTransformState.CreateStretch();
+        hasKhoHangRectState = true;
+    }
+
+    /// <summary>
+    /// Tìm transform con theo tên (duyệt đệ quy)
+    /// </summary>
+    Transform FindChildRecursive(Transform parent, string name)
+    {
+        if (parent == null) return null;
+
+        foreach (Transform child in parent)
+        {
+            if (child.name == name)
+                return child;
+
+            Transform found = FindChildRecursive(child, name);
+            if (found != null)
+                return found;
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Đảm bảo target parent trong panel kho hàng luôn được gán (tương tự quick slot)
+    /// </summary>
+    void EnsureKhoHangTargetParent()
+    {
+        if (panelKhoHang == null)
+            return;
+
+        if (targetParentInKhoHang != null && targetParentInKhoHang != panelKhoHang.transform)
+            return;
+
+        Transform found = FindChildRecursive(panelKhoHang.transform, "Panel Kho Hàng ---");
+        if (found != null)
+        {
+            targetParentInKhoHang = found;
+        }
+        else
+        {
+            targetParentInKhoHang = panelKhoHang.transform;
+            Debug.LogWarning("[InventoryMaterialSync] ⚠️ Không tìm thấy 'Panel Kho Hàng ---' trong panelKhoHang. Sử dụng trực tiếp panelKhoHang làm parent.");
+        }
+    }
+
+    Transform GetDefaultInventoryParent()
+    {
+        if (defaultMaterialParentInInventory != null)
+            return defaultMaterialParentInInventory;
+        if (panelInventory != null)
+            return panelInventory.transform;
+        return null;
+    }
+
+    bool IsChildOf(Transform node, Transform potentialParent)
+    {
+        if (node == null || potentialParent == null)
+            return false;
+
+        Transform current = node;
+        while (current != null)
+        {
+            if (current == potentialParent)
+                return true;
+            current = current.parent;
+        }
+        return false;
+    }
+    
+    /// <summary>
+    /// Helper lưu trạng thái RectTransform
+    /// </summary>
+    struct RectTransformState
+    {
+        public Vector2 anchorMin;
+        public Vector2 anchorMax;
+        public Vector2 pivot;
+        public Vector2 anchoredPosition;
+        public Vector2 sizeDelta;
+        public Vector2 offsetMin;
+        public Vector2 offsetMax;
+        public Vector3 localScale;
+
+        public static RectTransformState From(RectTransform rect)
+        {
+            return new RectTransformState
+            {
+                anchorMin = rect.anchorMin,
+                anchorMax = rect.anchorMax,
+                pivot = rect.pivot,
+                anchoredPosition = rect.anchoredPosition,
+                sizeDelta = rect.sizeDelta,
+                offsetMin = rect.offsetMin,
+                offsetMax = rect.offsetMax,
+                localScale = rect.localScale
+            };
+        }
+
+        public static RectTransformState CreateStretch()
+        {
+            return new RectTransformState
+            {
+                anchorMin = Vector2.zero,
+                anchorMax = Vector2.one,
+                pivot = new Vector2(0.5f, 0.5f),
+                anchoredPosition = Vector2.zero,
+                sizeDelta = Vector2.zero,
+                offsetMin = Vector2.zero,
+                offsetMax = Vector2.zero,
+                localScale = Vector3.one
+            };
+        }
+
+        public void Apply(RectTransform rect)
+        {
+            rect.anchorMin = anchorMin;
+            rect.anchorMax = anchorMax;
+            rect.pivot = pivot;
+            rect.anchoredPosition = anchoredPosition;
+            rect.sizeDelta = sizeDelta;
+            rect.offsetMin = offsetMin;
+            rect.offsetMax = offsetMax;
+            rect.localScale = localScale;
+        }
     }
 }

@@ -26,6 +26,53 @@ public class PlacementPointManager : MonoBehaviour
             return instance;
         }
     }
+
+    public void SetAllDangerLevels(int targetPercent)
+    {
+        int clampedValue = Mathf.Clamp(targetPercent, 0, 100);
+
+        if (placementPoints.Count == 0 && autoFindPoints)
+        {
+            FindAllPlacementPoints();
+        }
+
+        foreach (PlacementPoint point in placementPoints)
+        {
+            point.EnsureDefaultDangerInitialized();
+
+            if (point.dangerLevelPercent != clampedValue)
+            {
+                point.dangerLevelPercent = clampedValue;
+            }
+        }
+
+        if (enableDebugLogs)
+        {
+            Debug.Log($"All placement point danger levels set to {clampedValue}%");
+        }
+    }
+
+    public void ResetAllDangerLevelsToDefault()
+    {
+        if (placementPoints.Count == 0 && autoFindPoints)
+        {
+            FindAllPlacementPoints();
+        }
+
+        foreach (PlacementPoint point in placementPoints)
+        {
+            point.EnsureDefaultDangerInitialized();
+            if (point.dangerLevelPercent != point.defaultDangerLevelPercent)
+            {
+                point.dangerLevelPercent = point.defaultDangerLevelPercent;
+            }
+        }
+
+        if (enableDebugLogs)
+        {
+            Debug.Log("All placement point danger levels reset to their defaults");
+        }
+    }
     
     void Awake()
     {
@@ -68,6 +115,7 @@ public class PlacementPointManager : MonoBehaviour
             if (!placementPoints.Contains(point))
             {
                 placementPoints.Add(point);
+                point.EnsureDefaultDangerInitialized();
             }
         }
         

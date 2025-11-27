@@ -19,6 +19,8 @@ public class PlacementPoint : MonoBehaviour
     [Range(0, 100)]
     [Tooltip("Mức độ nguy hiểm của điểm đặt (0% - 100%).")]
     public int dangerLevelPercent = 0;
+    [NonSerialized] public int defaultDangerLevelPercent = 0;
+    [NonSerialized] private bool hasCapturedDefaultDanger = false;
     
     [Header("Placement Rotation")]
     public Vector3 placeRotationOffset = new Vector3(0, 0, 0); // Offset cộng thêm khi đặt
@@ -34,6 +36,11 @@ public class PlacementPoint : MonoBehaviour
         return dangerLevelPercent / 100f;
     }
     
+    void Awake()
+    {
+        CaptureDefaultDangerLevel();
+    }
+
     void Start()
     {
         // Đảm bảo có collider để detect
@@ -44,6 +51,28 @@ public class PlacementPoint : MonoBehaviour
             collider.size = Vector3.one * 2f; // Kích thước phù hợp
         }
     }
+
+    public void EnsureDefaultDangerInitialized()
+    {
+        if (!hasCapturedDefaultDanger)
+        {
+            CaptureDefaultDangerLevel();
+        }
+    }
+
+    private void CaptureDefaultDangerLevel()
+    {
+        defaultDangerLevelPercent = dangerLevelPercent;
+        hasCapturedDefaultDanger = true;
+    }
+
+#if UNITY_EDITOR
+    void OnValidate()
+    {
+        if (!Application.isPlaying)
+            CaptureDefaultDangerLevel();
+    }
+#endif
     
     public bool CanPlaceObject()
     {

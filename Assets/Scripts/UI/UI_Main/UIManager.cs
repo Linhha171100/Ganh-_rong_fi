@@ -252,13 +252,13 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
             materialSyncManager.ForceSyncMaterial();
         }
     }
-    private void HideInventoryCraft()
+    public void HideInventoryCraft()
     {
         panelInventoryCraft.SetActive(false);
         panelCharacter.SetActive(true);
     }
 
-    private void ShowInventoryCraft()
+    public void ShowInventoryCraft()
     {
         panelInventoryCraft.SetActive(true);
         panelCharacter.SetActive(false);
@@ -267,7 +267,7 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         RefreshCharacterUI();
     }
 
-    private void HideInventoryCart()
+    public void HideInventoryCart()
     {
         panelInventoryCart.SetActive(false);
         
@@ -278,7 +278,7 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         }
     }
 
-    private void ShowInventoryCart()
+    public void ShowInventoryCart()
     {
         panelInventoryCart.SetActive(true);
         

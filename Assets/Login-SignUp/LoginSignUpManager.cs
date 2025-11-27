@@ -14,6 +14,7 @@ public class LoginSignUpManager : MonoBehaviour
     [Header("Panel References")]
     [SerializeField] private GameObject loginPanel;
     [SerializeField] private GameObject signUpPanel;
+    [SerializeField] private LoadingPanel loadingPanel;
     
     [Header("Button References")]
     [SerializeField] private Button createAccountButton;
@@ -103,14 +104,22 @@ public class LoginSignUpManager : MonoBehaviour
     }
     
     /// <summary>
-    /// Chuyển sang scene game
+    /// Chuyển sang scene game với loading panel
     /// </summary>
     private void LoadGameScene()
     {
-        
         if (!string.IsNullOrEmpty(gameSceneName))
         {
-            SceneManager.LoadScene(gameSceneName);
+            // Sử dụng LoadingPanel nếu có
+            if (loadingPanel != null)
+            {
+                loadingPanel.LoadScene(gameSceneName);
+            }
+            else
+            {
+                // Fallback về cách load cũ nếu không có LoadingPanel
+                SceneManager.LoadScene(gameSceneName);
+            }
         }
         else
         {

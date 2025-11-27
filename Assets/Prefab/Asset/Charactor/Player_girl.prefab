@@ -141,6 +141,7 @@ GameObject:
   - component: {fileID: 8974580626980567195}
   - component: {fileID: 3376591652219788905}
   - component: {fileID: 2477063394415311743}
+  - component: {fileID: 5377578729740277292}
   m_Layer: 0
   m_Name: Player_girl
   m_TagString: Untagged
@@ -269,6 +270,22 @@ MonoBehaviour:
   interactionPromptArrow: {fileID: 0}
   interactionPromptMouse: {fileID: 0}
   interactionPromptSIRO: {fileID: 0}
+--- !u!114 &5377578729740277292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1619239145752049519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 594bc17aff3a83e4d9d0a7208e2f1ed5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ganhRongTag: GANH_RONG
+  interactKey: 101
+  autoCloseWhenExit: 1
+  uiManager: {fileID: 0}
 --- !u!1 &5027160122400897183
 GameObject:
   m_ObjectHideFlags: 0

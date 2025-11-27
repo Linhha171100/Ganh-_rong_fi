@@ -2260,9 +2260,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 323f9028f80996b45974aee1c8279d80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dbMaterial: {fileID: 11400000, guid: 3596cd72785a99249bfbec763c375b19, type: 2}
-  dbCart: {fileID: 11400000, guid: 83df21f1d053baa4c8cbaacac313bdb1, type: 2}
-  defaultCartName: "G\xE1nh H\xE0ng M\u1EB7c \u0110\u1ECBnh"
 --- !u!4 &859796078
 Transform:
   m_ObjectHideFlags: 0
@@ -2288,6 +2285,47 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6983262550692983886, guid: 04edc0bffc5bee54eb107fcc8ce4385a, type: 3}
   m_PrefabInstance: {fileID: 4957921154855219113}
   m_PrefabAsset: {fileID: 0}
+--- !u!21 &878696796
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI/RoundedRawImage
+  m_Shader: {fileID: 4800000, guid: 22a32d146a82fb2478f3fa871620237b, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BorderWidth: 0.02
+    - _ColorMask: 15
+    - _Radius: 1
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    m_Colors:
+    - _BorderColor: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!4 &886168535 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6983262550692983886, guid: 04edc0bffc5bee54eb107fcc8ce4385a, type: 3}
@@ -12432,6 +12470,12 @@ MonoBehaviour:
   panelInventoryCart: {fileID: 2635312426560999418}
   panelInventoryCraft: {fileID: 2890807402928105683}
   panelCharacter: {fileID: 5260942867421090359}
+  panelTutorial: {fileID: 0}
+  panelShopMoney: {fileID: 0}
+  panelShopCart: {fileID: 0}
+  panelShopInventory: {fileID: 0}
+  panelInventoryCharacterItems: {fileID: 0}
+  panelInventoryCharactermaterial: {fileID: 0}
   materialSyncManager: {fileID: 7785886459649154424}
   btnGanhRong: {fileID: 8692837720893374833}
   btnMission: {fileID: 4118231086541166705}
@@ -12444,6 +12488,16 @@ MonoBehaviour:
   BtnCloseInventoryCart: {fileID: 7828513292768213412}
   BtnShowInventoryCraft: {fileID: 8277801612695349297}
   BtnCloseInventoryCraft: {fileID: 1784271040710704609}
+  BtnShowTutorial: {fileID: 0}
+  BtnCloseTutorial: {fileID: 0}
+  BtnShowShopMoney: {fileID: 0}
+  BtnCloseShopMoney: {fileID: 0}
+  BtnShowShopCart: {fileID: 0}
+  BtnCloseShopCart: {fileID: 0}
+  BtnShowShopInventory: {fileID: 0}
+  BtnCloseShopInventory: {fileID: 0}
+  BtnShowInventoryCharacterItems: {fileID: 0}
+  BtnShowInventoryCharactermaterial: {fileID: 0}
   BtnAddBeauty: {fileID: 4803927717000441757}
   BtnAddIntelligence: {fileID: 1366016947197080636}
   BtnAddStrength: {fileID: 2629489118030491327}
@@ -13328,7 +13382,6 @@ MonoBehaviour:
   EnegyMax: 100
   Distance: 10
   EnegyConsumptionRate: 0.1
-  EnegyRecoveryRate: 0
   Level: 1
   Exp: 500
   ExpBase: 100
@@ -27239,6 +27292,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2650526353345234794}
     m_Modifications:
+    - target: {fileID: 576859207646935987, guid: 52a6aa27015be9440a0ad8e1e05ba338, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 576859207646935987, guid: 52a6aa27015be9440a0ad8e1e05ba338, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4178633389518215311, guid: 52a6aa27015be9440a0ad8e1e05ba338, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -27322,6 +27383,34 @@ PrefabInstance:
     - target: {fileID: 5696443837251851015, guid: 52a6aa27015be9440a0ad8e1e05ba338, type: 3}
       propertyPath: m_Name
       value: Panel Inventory
+      objectReference: {fileID: 0}
+    - target: {fileID: 6453653026710462060, guid: 52a6aa27015be9440a0ad8e1e05ba338, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6453653026710462060, guid: 52a6aa27015be9440a0ad8e1e05ba338, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6453653026710462060, guid: 52a6aa27015be9440a0ad8e1e05ba338, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6453653026710462060, guid: 52a6aa27015be9440a0ad8e1e05ba338, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6453653026710462060, guid: 52a6aa27015be9440a0ad8e1e05ba338, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6453653026710462060, guid: 52a6aa27015be9440a0ad8e1e05ba338, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8482127319705790356, guid: 52a6aa27015be9440a0ad8e1e05ba338, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 494.04004
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -37899,10 +37988,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: --- Panel Main ---
       objectReference: {fileID: 0}
+    - target: {fileID: 5268882115725992711, guid: 522d4c6eafaf79740afa939134d981c9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268882115725992711, guid: 522d4c6eafaf79740afa939134d981c9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268882115725992711, guid: 522d4c6eafaf79740afa939134d981c9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6324665027308905897, guid: 522d4c6eafaf79740afa939134d981c9, type: 3}
       propertyPath: uiManager
       value: 
       objectReference: {fileID: 1326742791297062320}
+    - target: {fileID: 6457365328116341733, guid: 522d4c6eafaf79740afa939134d981c9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 97.79529
+      objectReference: {fileID: 0}
     - target: {fileID: 9151701085176912646, guid: 522d4c6eafaf79740afa939134d981c9, type: 3}
       propertyPath: uiManager
       value: 
@@ -41830,11 +41935,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   panelInventory: {fileID: 2832232846811675866}
   panelKhoHang: {fileID: 2635312426560999418}
+  panelMain: {fileID: 0}
+  panelKhoXe: {fileID: 0}
   originalMaterialInventory: {fileID: 5853234808823409497}
   targetParentInKhoHang: {fileID: 4796028705093575200}
+  originalQuickSlotPanel: {fileID: 0}
+  targetParentInKhoXe: {fileID: 0}
   autoSyncWhenKhoHangShown: 1
+  autoSyncWhenKhoXeShown: 1
   hideOriginalWhenInKhoHang: 0
+  hideOriginalWhenInKhoXe: 0
   startInOriginalPanel: 1
+  quickSlotBottomOffset: 48
 --- !u!1 &7789598392627958886
 GameObject:
   m_ObjectHideFlags: 0
@@ -49495,7 +49607,6 @@ MonoBehaviour:
   Flags: 131073
   NestedObjects: []
   NetworkedBehaviours:
-  - {fileID: 719496513796998387}
   - {fileID: 2268417992404493529}
   ForceRemoteRenderTimeframe: 0
 --- !u!23 &9111810242692155565

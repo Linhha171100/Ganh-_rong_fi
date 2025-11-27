@@ -377,12 +377,21 @@ public class CartPreviewManager : MonoBehaviour
     void InitialisePlacementTimer(GameObject cart)
     {
         if (cart == null || currentCartItem == null) return;
+
         var timer = cart.GetComponent<CartPlacementTimer>();
         if (timer == null)
         {
             timer = cart.AddComponent<CartPlacementTimer>();
         }
-        timer.StartTimer(currentCartItem.activeDurationSeconds);
+        // Chỉ chuẩn bị timer, không chạy tự động
+        timer.PrepareTimer(currentCartItem.activeDurationSeconds);
+
+        // Spawn mô hình 3D preview tại Point_Spawner_cart (nếu có)
+        var spawner = FindObjectOfType<CartPlacedPreviewSpawner>();
+        if (spawner != null)
+        {
+            spawner.SpawnPreview(currentCartItem);
+        }
     }
     
     void ApplyPreviewMaterial(GameObject preview)
