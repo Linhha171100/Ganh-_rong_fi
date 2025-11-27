@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using Fusion;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,20 +5,11 @@ using UnityEngine.SceneManagement;
 namespace Starter
 {
 	/// <summary>
-	/// Shows in-game menu, handles player connecting/disconnecting to the network game and cursor locking.
+	/// Shows in-game menu and handles cursor locking.
+	/// Note: Network functionality has been removed. This is now a simple UI menu.
 	/// </summary>
 	public class UIGameMenu : MonoBehaviour
 	{
-		[Header("Start Game Setup")]
-		[Tooltip("Specifies which game mode player should join - e.g. Platformer, ThirdPersonCharacter")]
-		public string GameModeIdentifier;
-		public NetworkRunner RunnerPrefab;
-		public int MaxPlayerCount = 8;
-
-		[Header("Debug")]
-		[Tooltip("For debug purposes it is possible to force single-player game (starts faster)")]
-		public bool ForceSinglePlayer;
-
 		[Header("UI Setup")]
 		public CanvasGroup PanelGroup;
 		public TMP_InputField RoomText;
@@ -29,71 +17,6 @@ namespace Starter
 		public TextMeshProUGUI StatusText;
 		public GameObject StartGroup;
 		public GameObject DisconnectGroup;
-
-		private NetworkRunner _runnerInstance;
-		private static string _shutdownStatus;
-
-		public async void StartGame()
-		{
-			await Disconnect();
-
-			PlayerPrefs.SetString("PlayerName", NicknameText.text);
-
-			_runnerInstance = Instantiate(RunnerPrefab);
-
-			// Add listener for shutdowns so we can handle unexpected shutdowns
-			var events = _runnerInstance.GetComponent<NetworkEvents>();
-			events.OnShutdown.AddListener(OnShutdown);
-
-			var sceneInfo = new NetworkSceneInfo();
-			sceneInfo.AddSceneRef(SceneRef.FromIndex(1));
-
-			var startArguments = new StartGameArgs()
-			{
-				GameMode = Application.isEditor && ForceSinglePlayer ? GameMode.Single : GameMode.AutoHostOrClient,
-				SessionName = RoomText.text,
-				PlayerCount = MaxPlayerCount,
-				// We need to specify a session property for matchmaking to decide where the player wants to join.
-				// Otherwise players from Platformer scene could connect to ThirdPersonCharacter game etc.
-				SessionProperties = new Dictionary<string, SessionProperty> {["GameMode"] = GameModeIdentifier},
-				Scene = sceneInfo,
-			};
-
-			StatusText.text = startArguments.GameMode == GameMode.Single ? "Starting single-player..." : "Connecting...";
-
-			var startTask = _runnerInstance.StartGame(startArguments);
-			await startTask;
-
-			if (startTask.Result.Ok)
-			{
-				StatusText.text = "";
-				PanelGroup.gameObject.SetActive(false);
-			}
-			else
-			{
-				StatusText.text = $"Connection Failed: {startTask.Result.ShutdownReason}";
-			}
-		}
-
-		public async void DisconnectClicked()
-		{
-			await Disconnect();
-		}
-
-		public async void BackToMenu()
-		{
-			await Disconnect();
-
-			SceneManager.LoadScene(0);
-		}
-
-		public void TogglePanelVisibility()
-		{
-			if (PanelGroup.gameObject.activeSelf && _runnerInstance == null)
-				return; // Panel cannot be hidden if the game is not running
-
-			PanelGroup.gameObject.SetActive(!PanelGroup.gameObject.activeSelf);
-		}
 
 		private void OnEnable()
 		{
@@ -105,32 +28,41 @@ namespace Starter
 				nickname = "Player" + Random.Range(10000, 100000);
 			}
 
-			NicknameText.text = nickname;
+			if (NicknameText != null)
+			{
+				NicknameText.text = nickname;
+			}
 
-			// Try to load previous shutdown status
-			StatusText.text = _shutdownStatus != null ? _shutdownStatus : string.Empty;
-			_shutdownStatus = null;
+			if (StatusText != null)
+			{
+				StatusText.text = string.Empty;
+			}
 		}
 
 		private void Update()
 		{
-            if (PanelGroup != null) {
-        // logic với PanelGroup
-    } else {
-        Debug.LogWarning("PanelGroup chưa được gán trong Inspector!");
-    }
+			if (PanelGroup == null)
+			{
+				Debug.LogWarning("PanelGroup chưa được gán trong Inspector!");
+				return;
+			}
+
 			// Enter/Esc key is used for locking/unlocking cursor in game view.
-            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Escape))
-            {
-                TogglePanelVisibility();
-            }
+			if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Escape))
+			{
+				TogglePanelVisibility();
+			}
 
 			if (PanelGroup.gameObject.activeSelf)
 			{
-				StartGroup.SetActive(_runnerInstance == null);
-				DisconnectGroup.SetActive(_runnerInstance != null);
-				RoomText.interactable = _runnerInstance == null;
-				NicknameText.interactable = _runnerInstance == null;
+				if (StartGroup != null)
+					StartGroup.SetActive(true);
+				if (DisconnectGroup != null)
+					DisconnectGroup.SetActive(false);
+				if (RoomText != null)
+					RoomText.interactable = true;
+				if (NicknameText != null)
+					NicknameText.interactable = true;
 
 				Cursor.lockState = CursorLockMode.None;
 				Cursor.visible = true;
@@ -142,35 +74,15 @@ namespace Starter
 			}
 		}
 
-		public async Task Disconnect()
+		public void TogglePanelVisibility()
 		{
-			if (_runnerInstance == null)
-				return;
-
-			StatusText.text = "Disconnecting...";
-			PanelGroup.interactable = false;
-
-			// Remove shutdown listener since we are disconnecting deliberately
-			var events = _runnerInstance.GetComponent<NetworkEvents>();
-			events.OnShutdown.RemoveListener(OnShutdown);
-
-			await _runnerInstance.Shutdown();
-			_runnerInstance = null;
-
-			// Reset of scene network objects is needed, reload the whole scene
-			SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+			if (PanelGroup == null) return;
+			PanelGroup.gameObject.SetActive(!PanelGroup.gameObject.activeSelf);
 		}
 
-		private void OnShutdown(NetworkRunner runner, ShutdownReason reason)
+		public void BackToMenu()
 		{
-			// Unexpected shutdown happened (e.g. Host disconnected)
-
-			// Save status into static variable, it will be used in OnEnable after scene load
-			_shutdownStatus = $"Shutdown: {reason}";
-			Debug.LogWarning(_shutdownStatus);
-
-			// Reset of scene network objects is needed, reload the whole scene
-			SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+			SceneManager.LoadScene(0);
 		}
 	}
 }

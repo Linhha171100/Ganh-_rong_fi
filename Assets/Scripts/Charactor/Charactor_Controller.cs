@@ -2,7 +2,6 @@
 //using UnityEditor.VersionControl;
 using System.Collections;
 using System.Collections.Generic;
-using Fusion;
 using TMPro.Examples;
 using UnityEngine;
 using UnityEngine.UI;

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: Ganh_rong
   displayName: "G\xE1nh Rong"
-  prefab: {fileID: 2242000117576524387, guid: 1ea44feea233ac14789f110e496a24b5, type: 3}
+  prefab: {fileID: 4507429675269503842, guid: 96fa6e1a9b17861419cb674509b25611, type: 3}
   thumbnail: {fileID: 21300000, guid: 1d970d78c0e363946a57936a63a5a863, type: 3}
   maxStack: 1
   stackable: 0
