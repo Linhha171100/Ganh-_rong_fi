@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: nuoc_mia
   displayName: "Xe N\u01B0\u1EDBc M\xEDa"
-  prefab: {fileID: 2730217898877701263, guid: 423fc17d5b5a6e546893360ff0b0c487, type: 3}
+  prefab: {fileID: 9205275810328825959, guid: 6368fd78f2a51ae4d97372c16ca0a080, type: 3}
   thumbnail: {fileID: 21300000, guid: e9fc2dfb2eefe3442b0167d579024c1e, type: 3}
   maxStack: 1
   stackable: 0

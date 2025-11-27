@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: Sua_bap
   displayName: "Xe S\u1EEFa B\u1EAFp"
-  prefab: {fileID: 7955408810436959778, guid: 0d28fb0a91ac03f46bd9e9728d66c13a, type: 3}
+  prefab: {fileID: 8933617474222622720, guid: 4d763ee5e37cdb44d9656e3bb0d52005, type: 3}
   thumbnail: {fileID: 21300000, guid: 3c2b9563701dba94d85e0e6c223f4204, type: 3}
   maxStack: 1
   stackable: 0
