@@ -38,9 +38,6 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     
     [Header("Inventory Sync")]
     public InventoryMaterialSync materialSyncManager; // Reference tới sync manager
-    
-    [Header("Cart Preview Spawner")]
-    public CartPlacedPreviewSpawner cartPreviewSpawner; // Reference tới spawner để hiển thị model 3D gánh rong
 
     [Header("Buttons")]
 
@@ -157,10 +154,6 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
 
     }
 
-    private void ShowInventoryCart()
-    {
-        throw new NotImplementedException();
-    }
 
     void Update()
     {
@@ -278,12 +271,6 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
     {
         panelInventoryCart.SetActive(false);
         
-        // Clear preview model 3D khi đóng panel
-        if (cartPreviewSpawner != null)
-        {
-            cartPreviewSpawner.ClearPreview();
-        }
-        
         // Sync lại khi ẩn Panel Kho Hàng
         if (materialSyncManager != null)
         {
@@ -291,24 +278,9 @@ public class UIManager : MonoBehaviour, IPointerEnterHandler, IPointerExitHandle
         }
     }
 
-    /// <summary>
-    /// Hiển thị panel inventory cart với model 3D của gánh rong đang tương tác
-    /// </summary>
-    /// <param name="cartItem">CartItems của gánh rong đang tương tác (null nếu không có)</param>
-    public void ShowInventoryCart(CartItems cartItem = null)
+    public void ShowInventoryCart()
     {
         panelInventoryCart.SetActive(true);
-        
-        // Spawn model 3D của gánh rong đang tương tác
-        if (cartPreviewSpawner != null && cartItem != null)
-        {
-            cartPreviewSpawner.SpawnPreview(cartItem);
-            Debug.Log($"[UIManager] Đã spawn preview cho gánh rong: {cartItem.displayName}");
-        }
-        else if (cartItem == null)
-        {
-            Debug.LogWarning("[UIManager] ShowInventoryCart được gọi nhưng không có CartItems - không thể spawn preview");
-        }
         
         // Tự động sync material inventory khi mở Panel Kho Hàng
         if (materialSyncManager != null)
