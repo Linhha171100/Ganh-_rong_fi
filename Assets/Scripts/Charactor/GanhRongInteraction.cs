@@ -70,54 +70,12 @@ public class GanhRongInteraction : MonoBehaviour
 
         if (show)
         {
-            // Lấy CartItems từ gánh rong đang tương tác
-            CartItems cartItem = GetCartItemFromGanhRong(currentGanhRong);
-            uiManager.ShowInventoryCart(cartItem);
+            uiManager.ShowInventoryCart();
         }
         else
         {
             uiManager.HideInventoryCart();
         }
-    }
-
-    /// <summary>
-    /// Lấy CartItems từ GameObject gánh rong đang tương tác
-    /// </summary>
-    private CartItems GetCartItemFromGanhRong(Collider ganhRongCollider)
-    {
-        if (ganhRongCollider == null)
-            return null;
-
-        // Tìm CartPlacedContext trên GameObject của collider
-        CartPlacedContext context = ganhRongCollider.GetComponent<CartPlacedContext>();
-        if (context != null && context.cartItem != null)
-        {
-            Debug.Log($"[GanhRongInteraction] Tìm thấy CartItems: {context.cartItem.displayName}");
-            return context.cartItem;
-        }
-
-        // Nếu không tìm thấy trên collider, tìm trên parent hoặc children
-        Transform parent = ganhRongCollider.transform.parent;
-        if (parent != null)
-        {
-            context = parent.GetComponent<CartPlacedContext>();
-            if (context != null && context.cartItem != null)
-            {
-                Debug.Log($"[GanhRongInteraction] Tìm thấy CartItems trên parent: {context.cartItem.displayName}");
-                return context.cartItem;
-            }
-        }
-
-        // Tìm trong children
-        context = ganhRongCollider.GetComponentInChildren<CartPlacedContext>();
-        if (context != null && context.cartItem != null)
-        {
-            Debug.Log($"[GanhRongInteraction] Tìm thấy CartItems trong children: {context.cartItem.displayName}");
-            return context.cartItem;
-        }
-
-        Debug.LogWarning($"[GanhRongInteraction] Không tìm thấy CartItems từ gánh rong: {ganhRongCollider.name}");
-        return null;
     }
 }
 
