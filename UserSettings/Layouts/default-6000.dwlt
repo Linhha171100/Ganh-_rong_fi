@@ -1324,7 +1324,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 134}
     m_SelectedIDs: ca3b0100
     m_LastClickedID: 80842
-    m_ExpandedIDs: 00000000f0340100
+    m_ExpandedIDs: 00000000b2cd0000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1353,7 +1353,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 00000000f0340100
+    m_ExpandedIDs: 00000000b2cd0000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
