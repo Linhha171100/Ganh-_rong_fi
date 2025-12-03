@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.Video;
 using TMPro;
 using System.Collections;
 
@@ -46,6 +47,26 @@ public class LoadingPanel : MonoBehaviour
     [Tooltip("Tốc độ fill progress bar (0-1 per second)")]
     [Range(0.1f, 5f)]
     public float progressFillSpeed = 2f;
+    
+    [Header("Video Intro Settings")]
+    [Tooltip("Video Player component để phát video intro")]
+    public VideoPlayer videoPlayer;
+    
+    [Tooltip("RawImage để hiển thị video")]
+    public RawImage videoRawImage;
+    
+    [Tooltip("GameObject chứa UI loading (progress bar, text) - sẽ ẩn khi phát video")]
+    public GameObject loadingUI;
+    
+    [Tooltip("GameObject chứa video player - sẽ hiển thị khi phát video")]
+    public GameObject videoUI;
+    
+    [Tooltip("Có phát video intro sau khi loading xong không")]
+    public bool playVideoIntro = true;
+    
+    [Header("Scene Transition Settings")]
+    [Tooltip("Thời gian delay sau khi loading đạt 100% trước khi chuyển scene (giây)")]
+    public float delayAfterLoadingComplete = 53f;
     
     private AsyncOperation asyncOperation;
     private float currentProgress = 0f;
@@ -227,46 +248,11 @@ public class LoadingPanel : MonoBehaviour
         }
         else
         {
-            // Không dùng fake loading, đợi một chút trước khi activate
+            // Không dùng fake loading, đợi một chút để đảm bảo progress hiển thị 100%
             yield return new WaitForSeconds(0.1f);
         }
         
-        // Activate scene
-        asyncOperation.allowSceneActivation = true;
-        
-        // Đợi scene được activate hoàn toàn
-        // Progress sẽ từ 90% lên 100% trong quá trình activation (nếu không dùng fake loading)
-        float activationStartTime = Time.time;
-        const float maxActivationTime = 3f; // Thời gian tối đa cho activation (3 giây)
-        
-        while (!asyncOperation.isDone)
-        {
-            if (!useFakeLoading)
-            {
-                // Tính progress activation: từ 90% đến 100%
-                // Nếu activation nhanh, progress sẽ tăng nhanh
-                // Nếu activation chậm, progress sẽ tăng chậm nhưng không quá 3 giây
-                float activationElapsed = Time.time - activationStartTime;
-                float activationProgress = Mathf.Clamp01(activationElapsed / maxActivationTime);
-                
-                // Map từ 0-1 thành 90%-100%
-                targetProgress = 0.9f + (activationProgress * 0.1f);
-                
-                if (smoothProgress)
-                {
-                    UpdateProgress();
-                }
-                else
-                {
-                    UpdateProgressUI(targetProgress);
-                }
-            }
-            // Nếu dùng fake loading, progress đã được cập nhật bởi FakeLoadingProgress coroutine
-            
-            yield return null;
-        }
-        
-        // Activation hoàn tất, đảm bảo hiển thị 100%
+        // Đảm bảo progress hiển thị 100% trước khi phát video
         targetProgress = 1f;
         if (smoothProgress)
         {
@@ -280,7 +266,82 @@ public class LoadingPanel : MonoBehaviour
         // Đợi một frame cuối để UI cập nhật
         yield return null;
         
-        // Scene đã được load, ẩn panel loading
+        // Loading đã hoàn thành 100%
+        // Hiển thị panel video và phát video ngay
+        if (playVideoIntro && videoPlayer != null && videoPlayer.clip != null)
+        {
+            // Ẩn UI loading (progress bar, text) bằng CanvasGroup hoặc SetActive
+            // Lưu ý: Không inactive GameObject chứa script này
+            if (loadingUI != null)
+            {
+                // Sử dụng CanvasGroup nếu có để ẩn mà không inactive GameObject
+                CanvasGroup canvasGroup = loadingUI.GetComponent<CanvasGroup>();
+                if (canvasGroup != null)
+                {
+                    canvasGroup.alpha = 0f;
+                    canvasGroup.blocksRaycasts = false;
+                }
+                else if (loadingUI != gameObject && loadingUI != loadingPanel)
+                {
+                    // Chỉ inactive nếu không phải là GameObject chứa script này
+                    loadingUI.SetActive(false);
+                }
+            }
+            
+            // Hiển thị video UI
+            if (videoUI != null)
+            {
+                videoUI.SetActive(true);
+            }
+            
+            // Đảm bảo loadingPanel và GameObject chứa script này vẫn active
+            if (loadingPanel != null && !loadingPanel.activeSelf)
+            {
+                loadingPanel.SetActive(true);
+            }
+            if (!gameObject.activeSelf)
+            {
+                gameObject.SetActive(true);
+            }
+            
+            // Phát video ngay
+            yield return StartCoroutine(StartVideoPlayback());
+            
+            // Đợi 53 giây trong khi video đang phát
+            if (delayAfterLoadingComplete > 0f)
+            {
+                Debug.Log($"[LoadingPanel] Video đang phát, đợi {delayAfterLoadingComplete} giây trước khi chuyển scene...");
+                yield return new WaitForSeconds(delayAfterLoadingComplete);
+            }
+            
+            // Dừng video (nếu vẫn đang phát)
+            if (videoPlayer != null && videoPlayer.isPlaying)
+            {
+                videoPlayer.Stop();
+            }
+        }
+        else
+        {
+            // Không có video, đợi delay nếu có
+            if (delayAfterLoadingComplete > 0f)
+            {
+                yield return new WaitForSeconds(delayAfterLoadingComplete);
+            }
+        }
+        
+        // Sau khi video kết thúc (hoặc không có video), activate scene
+        if (asyncOperation != null)
+        {
+            asyncOperation.allowSceneActivation = true;
+            
+            // Đợi scene được activate hoàn toàn
+            while (!asyncOperation.isDone)
+            {
+                yield return null;
+            }
+        }
+        
+        // Scene đã được load và activate, ẩn panel loading
         OnLoadingComplete();
     }
     
@@ -385,6 +446,32 @@ public class LoadingPanel : MonoBehaviour
             
             yield return new WaitForSeconds(loadingTextSpeed);
         }
+    }
+    
+    /// <summary>
+    /// Bắt đầu phát video (không đợi video kết thúc)
+    /// </summary>
+    private IEnumerator StartVideoPlayback()
+    {
+        // Setup video player
+        videoPlayer.Prepare();
+        
+        // Đợi video prepare xong
+        while (!videoPlayer.isPrepared)
+        {
+            yield return null;
+        }
+        
+        // Gán texture vào RawImage nếu có
+        if (videoRawImage != null && videoPlayer.texture != null)
+        {
+            videoRawImage.texture = videoPlayer.texture;
+        }
+        
+        // Phát video
+        videoPlayer.Play();
+        
+        Debug.Log("[LoadingPanel] Video đã bắt đầu phát");
     }
     
     /// <summary>

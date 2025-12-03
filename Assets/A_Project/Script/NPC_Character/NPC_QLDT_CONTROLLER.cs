@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class NPC_QLDT_CONTROLLER : MonoBehaviour
 {
+    
+
     [Header("Movement Settings")]
     public float moveSpeed = 3.5f;
     public float arriveDistance = 0.5f;
