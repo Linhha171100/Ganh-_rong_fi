@@ -24,7 +24,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 100}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 14998
+  controlID: 63
   draggingID: 0
 --- !u!114 &2
 MonoBehaviour:
@@ -151,7 +151,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 100}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 14999
+  controlID: 64
   draggingID: 0
 --- !u!114 &4
 MonoBehaviour:
@@ -177,7 +177,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 50}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 14946
+  controlID: 20n
   draggingID: 0
 --- !u!114 &5
 MonoBehaviour:
@@ -771,9 +771,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 23.93801, y: 3.9966702, z: -47.610172}
+    m_Target: {x: 107.104996, y: -92.78, z: -71.84}
     speed: 2
-    m_Value: {x: 23.93801, y: 3.9966702, z: -47.610172}
+    m_Value: {x: 107.104996, y: -92.78, z: -71.84}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -819,13 +819,13 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: 0.0039790277, y: 0.9599027, z: -0.28044173, w: 0.014487695}
+    m_Target: {x: 0.023921452, y: 0.9761768, z: -0.16401356, w: 0.14065205}
     speed: 2
-    m_Value: {x: 0.0036273452, y: 0.9597826, z: -0.28040633, w: 0.013283822}
+    m_Value: {x: 0.023919336, y: 0.97609043, z: -0.16399907, w: 0.1406396}
   m_Size:
-    m_Target: 3.0882277
+    m_Target: 26.245852
     speed: 2
-    m_Value: 3.0882277
+    m_Value: 26.245852
   m_Ortho:
     m_Target: 0
     speed: 2
@@ -1016,10 +1016,10 @@ MonoBehaviour:
     serializedVersion: 2
     x: 1204.5913
     y: 0
-    width: 348.9392
-    height: 719.58264
-  m_MinSize: {x: 202, y: 226}
-  m_MaxSize: {x: 4002, y: 4026}
+    width: 395
+    height: 654
+  m_MinSize: {x: 200, y: 200}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 9}
   m_Panes:
   - {fileID: 9}
@@ -1064,9 +1064,9 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: 1e2f0200
-      m_LastClickedID: 0
-      m_ExpandedIDs: 94d5fbffd4e6fcfffe20fdff6ec7fdff3248feffde66feffd6faffff10c50000505a0200185f02007a600200d6da0700d8de0700
+      m_SelectedIDs: c4f1ffff
+      m_LastClickedID: -3644
+      m_ExpandedIDs: c0adffffe0f1fffff2f1ffffdcfafffffec70000f2c9000054cb000040d10000
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: QLDT_Character@Neutral Idle
@@ -1115,7 +1115,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 50}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 15000
+  controlID: 65
   draggingID: 0
 --- !u!114 &11
 MonoBehaviour:
@@ -1153,24 +1153,24 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: ProjectBrowser
+  m_Name: ConsoleWindow
   m_EditorClassIdentifier: 
   m_Children: []
   m_Position:
     serializedVersion: 2
     x: 641.9479
     y: 0
-    width: 911.58264
-    height: 468.24353
-  m_MinSize: {x: 232, y: 276}
-  m_MaxSize: {x: 10002, y: 10026}
-  m_ActualView: {fileID: 13}
+    width: 819
+    height: 327
+  m_MinSize: {x: 102, y: 126}
+  m_MaxSize: {x: 4002, y: 4026}
+  m_ActualView: {fileID: 14}
   m_Panes:
   - {fileID: 13}
   - {fileID: 14}
   - {fileID: 15}
-  m_Selected: 0
-  m_LastSelected: 1
+  m_Selected: 1
+  m_LastSelected: 0
 --- !u!114 &13
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -1218,7 +1218,7 @@ MonoBehaviour:
     m_SkipHidden: 1
     m_SearchArea: 1
     m_Folders:
-    - Assets/HieuDepTrai_NoDeleted/Character_GanhRongFI/QLDT_Character
+    - Assets
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -1228,16 +1228,16 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 96
   m_LastFolders:
-  - Assets/HieuDepTrai_NoDeleted/Character_GanhRongFI/QLDT_Character
-  m_LastFoldersGridSize: 96
-  m_LastProjectPath: D:\Linhha\D\Unity\GANH_RONG_FI\Ganh-_rong_fi
+  - Assets
+  m_LastFoldersGridSize: 16
+  m_LastProjectPath: D:\DevGame\Ganh-_rong_fi
   m_LockTracker:
     m_IsLocked: 0
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 593.7565}
-    m_SelectedIDs: 1e2f0200
-    m_LastClickedID: 143134
-    m_ExpandedIDs: 00000000d4050200d6050200300802003208020034080200460802008208020098090200f82e020000ca9a3b
+    scrollPos: {x: 0, y: 79}
+    m_SelectedIDs: 02070200
+    m_LastClickedID: 132866
+    m_ExpandedIDs: 00000000020702000407020006070200080702000a0702000c0702000e07020000ca9a3bffffff7f
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1266,7 +1266,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 00000000d4050200d6050200300802003208020034080200820802009809020000ca9a3b
+    m_ExpandedIDs: 00000000020702000407020006070200080702000a0702000c0702000e070200
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1292,10 +1292,10 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: 1e2f0200
-    m_LastClickedInstanceID: 143134
-    m_HadKeyboardFocusLastEvent: 1
-    m_ExpandedInstanceIDs: c6230000c0b4000042c0000080814c0038854c0044854c006e8362005083620014c10000f80818003af9ddfff8a7deff66c703000000000048cc000026500c00f8b401004c3d0100563d0100e6c903004c0a22008ec90300d49d0300d89b06001c72070046720700d09b06004ac40700b0b7000018c507000cc5070062c407002ab50000
+    m_SelectedInstanceIDs: dcf1ffff
+    m_LastClickedInstanceID: -3620
+    m_HadKeyboardFocusLastEvent: 0
+    m_ExpandedInstanceIDs: c6230000c0b4000042c0000080814c0038854c0044854c006e8362005083620014c10000f80818003af9ddfff8a7deff66c703000000000048cc000026500c00f8b401004c3d0100563d0100e6c903004c0a22008ec90300d49d0300d89b06001c72070046720700d09b06004ac40700b0b7000018c507000cc5070062c407002ab50000147d00001a7d0000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1320,8 +1320,8 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
     m_NewAssetIndexInList: -1
-    m_ScrollPosition: {x: 0, y: 0}
-    m_GridSize: 96
+    m_ScrollPosition: {x: 0, y: 466}
+    m_GridSize: 16
   m_SkipHiddenPackages: 1
   m_DirectoriesAreaWidth: 257.4
 --- !u!114 &14

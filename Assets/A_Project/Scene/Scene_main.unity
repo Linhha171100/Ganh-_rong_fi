@@ -89879,6 +89879,14 @@ PrefabInstance:
       propertyPath: 'placePoints.Array.data[2]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 6511823327664884651, guid: 41cc31fcc26b8fd4d8333e160cac4a29, type: 3}
+      propertyPath: dangerLevelPercent
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 6684123419219551479, guid: 41cc31fcc26b8fd4d8333e160cac4a29, type: 3}
+      propertyPath: dangerLevelPercent
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 7156646513906368196, guid: 41cc31fcc26b8fd4d8333e160cac4a29, type: 3}
       propertyPath: placementPoints.Array.size
       value: 6
@@ -247811,6 +247819,7 @@ MonoBehaviour:
   rotationSpeed: 5
   ganhRongTag: 
   talkingDuration: 2
+  showDebugLog: 1
 --- !u!54 &5866666021769767269
 Rigidbody:
   m_ObjectHideFlags: 0

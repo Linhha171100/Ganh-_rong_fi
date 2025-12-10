@@ -19,8 +19,10 @@ public class NPC_QLDT_CONTROLLER : MonoBehaviour
     [Header("Collection")]
     [Tooltip("Tag của gánh rong")]
     public string ganhRongTag = "Ganhrong";
-    [Tooltip("Thời gian animation Talking")]
+    [Tooltip("Thời gian animation Talking (kiểm tra)")]
     public float talkingDuration = 2f;
+    [Tooltip("Hiển thị debug log khi kiểm tra")]
+    public bool showDebugLog = true;
     
     // Private variables
     private int currentWaypointIndex = 0;
@@ -51,10 +53,43 @@ public class NPC_QLDT_CONTROLLER : MonoBehaviour
             collectTimer += Time.deltaTime;
             if (collectTimer >= talkingDuration)
             {
-                // Thu gánh rong
+                // Kiểm tra độ nguy hiểm và quyết định có tịch thu không
                 if (targetGanhRong != null && targetGanhRong.isOccupied)
                 {
-                    targetGanhRong.RemoveObjectRuntime();
+                    int dangerLevel = targetGanhRong.dangerLevelPercent;
+                    bool shouldConfiscate = false;
+                    
+                    if (dangerLevel >= 100)
+                    {
+                        // 100% nguy hiểm -> chắc chắn bị tịch thu
+                        shouldConfiscate = true;
+                        if (showDebugLog)
+                            Debug.Log($"[NPC QLDT] Khu vực nguy hiểm 100% - Tịch thu gánh rong!");
+                    }
+                    else if (dangerLevel > 0)
+                    {
+                        // Có độ nguy hiểm -> tỉ lệ bị bắt = % nguy hiểm
+                        float randomChance = Random.Range(0f, 100f);
+                        shouldConfiscate = randomChance < dangerLevel;
+                        
+                        if (showDebugLog)
+                            Debug.Log($"[NPC QLDT] Khu vực nguy hiểm {dangerLevel}% - Random: {randomChance:F1} - {(shouldConfiscate ? "BỊ BẮT!" : "Qua được")}");
+                    }
+                    else
+                    {
+                        // 0% nguy hiểm -> an toàn, không bị bắt
+                        shouldConfiscate = false;
+                        if (showDebugLog)
+                            Debug.Log($"[NPC QLDT] Khu vực an toàn 0% - Bỏ qua");
+                    }
+                    
+                    // Thực hiện tịch thu nếu cần
+                    if (shouldConfiscate)
+                    {
+                        targetGanhRong.RemoveObjectRuntime();
+                        if (showDebugLog)
+                            Debug.Log($"[NPC QLDT] Đã tịch thu gánh rong tại {targetGanhRong.pointName}!");
+                    }
                 }
                 
                 // Quay lại waypoint
@@ -149,7 +184,7 @@ public class NPC_QLDT_CONTROLLER : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        // Kiểm tra gánh rong trong trigger
+        // Kiểm tra gánh rong trong trigger - NPC sẽ dừng lại kiểm tra mỗi gánh rong
         if (!isCollecting && (string.IsNullOrEmpty(ganhRongTag) || other.CompareTag(ganhRongTag)))
         {
             PlacementPoint point = other.GetComponentInParent<PlacementPoint>();
@@ -158,13 +193,16 @@ public class NPC_QLDT_CONTROLLER : MonoBehaviour
                 // Tìm waypoint gần nhất để quay lại sau
                 returnToWaypointIndex = FindNearestWaypointIndex();
                 
-                // Đi đến gánh rong
+                // Dừng lại kiểm tra gánh rong
                 targetGanhRong = point;
                 isCollecting = true;
                 isWaiting = false;
                 collectTimer = 0f;
                 
-                // Dừng Run, bật Talking
+                if (showDebugLog)
+                    Debug.Log($"[NPC QLDT] Phát hiện gánh rong tại {point.pointName} - Bắt đầu kiểm tra...");
+                
+                // Dừng Run, bật Talking (animation kiểm tra)
                 if (animator != null)
                 {
                     animator.SetBool("IsRun", false);
