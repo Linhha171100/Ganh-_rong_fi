@@ -45,6 +45,19 @@ public class NPC_QLDT_CONTROLLER : MonoBehaviour
 
     // Không tự ý chỉnh collider ở đây để tránh xung đột với điều khiển nhân vật
 
+    private void start()
+    {
+        // Đặt layer ban đầu
+        if (gameObject.layer != 2) // Ignore Raycast
+        {
+            originalLayer = gameObject.layer;
+        }
+        else
+        {
+            originalLayer = 0; // Lưu layer gốc nếu đã là Ignore Raycast
+        }
+    }
+
     private void OnEnable()
     {
         PlacementPoint.OnHighDangerPlaced += HandleHighDangerPlaced;
